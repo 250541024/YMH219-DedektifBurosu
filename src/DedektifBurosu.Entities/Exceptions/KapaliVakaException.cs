@@ -4,7 +4,7 @@ namespace DedektifBurosu.Entities.Exceptions;
 /// Kapanmış bir vaka üzerinde değişiklik yapılmak istendiğinde fırlatılır
 /// (ör. kapalı vakaya delil veya şüpheli eklemek).
 /// </summary>
-public class KapaliVakaException : InvalidOperationException
+public class KapaliVakaException : BuroException
 {
     public string VakaBasligi { get; }
 

@@ -36,7 +36,7 @@ public class Vaka : IVarlik, IRaporlanabilir
         set
         {
             if (value.Date > DateTime.Today)
-                throw new ArgumentOutOfRangeException(nameof(AcilisTarihi), value, "Açılış tarihi ileri bir tarih olamaz.");
+                throw new GecersizVeriException("Açılış tarihi", "Açılış tarihi ileri bir tarih olamaz.");
             _acilisTarihi = value;
         }
     }
@@ -90,7 +90,7 @@ public class Vaka : IVarlik, IRaporlanabilir
         AcikOlmali("şüpheli ekleme");
 
         if (_supheliler.Contains(supheli))
-            throw new InvalidOperationException($"{supheli.TamAd} zaten bu vakanın şüphelisi.");
+            throw new GecersizIslemException($"{supheli.TamAd} zaten bu vakanın şüphelisi.");
 
         _supheliler.Add(supheli);
         supheli.VakayaBagla(this);
@@ -101,7 +101,7 @@ public class Vaka : IVarlik, IRaporlanabilir
     {
         AcikOlmali("şüpheli çıkarma");
         if (!_supheliler.Remove(supheli))
-            throw new InvalidOperationException($"{supheli.TamAd} bu vakanın şüphelisi değil.");
+            throw new GecersizIslemException($"{supheli.TamAd} bu vakanın şüphelisi değil.");
 
         foreach (var delil in supheli.Deliller.ToList())
             delil.SupheliyeBagla(null);
@@ -117,7 +117,7 @@ public class Vaka : IVarlik, IRaporlanabilir
         SupheliBuVakadanOlmali(ilgiliSupheli);
 
         if (_deliller.Contains(delil))
-            throw new InvalidOperationException("Bu delil zaten vakaya eklenmiş.");
+            throw new GecersizIslemException("Bu delil zaten vakaya eklenmiş.");
 
         _deliller.Add(delil);
         delil.VakayaBagla(this);
@@ -128,7 +128,7 @@ public class Vaka : IVarlik, IRaporlanabilir
     {
         AcikOlmali("delil çıkarma");
         if (!_deliller.Remove(delil))
-            throw new InvalidOperationException("Bu delil bu vakaya ait değil.");
+            throw new GecersizIslemException("Bu delil bu vakaya ait değil.");
 
         delil.SupheliyeBagla(null);
     }
@@ -163,7 +163,7 @@ public class Vaka : IVarlik, IRaporlanabilir
         SupheliBuVakadanOlmali(suclu);
 
         if (Dedektif is null)
-            throw new InvalidOperationException("Dedektif atanmamış bir vaka kapatılamaz.");
+            throw new GecersizIslemException("Dedektif atanmamış bir vaka kapatılamaz.");
 
         SucluSupheli = suclu;
         SucluSupheliId = suclu.Id;
@@ -226,13 +226,13 @@ public class Vaka : IVarlik, IRaporlanabilir
     private void SupheliBuVakadanOlmali(Supheli? supheli)
     {
         if (supheli is not null && !_supheliler.Contains(supheli))
-            throw new ArgumentException($"{supheli.TamAd} bu vakanın şüphelisi değil.", nameof(supheli));
+            throw new GecersizIslemException($"{supheli.TamAd} bu vakanın şüphelisi değil.");
     }
 
     private void DelilBuVakadanOlmali(Delil delil)
     {
         ArgumentNullException.ThrowIfNull(delil);
         if (!_deliller.Contains(delil))
-            throw new ArgumentException("Bu delil bu vakaya ait değil.", nameof(delil));
+            throw new GecersizIslemException("Bu delil bu vakaya ait değil.");
     }
 }

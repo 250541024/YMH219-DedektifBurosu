@@ -36,7 +36,7 @@ public abstract class Delil : IVarlik
         set
         {
             if (value.Date > DateTime.Today)
-                throw new ArgumentOutOfRangeException(nameof(BulunmaTarihi), value, "Bulunma tarihi ileri bir tarih olamaz.");
+                throw new GecersizVeriException("Bulunma tarihi", "Bulunma tarihi ileri bir tarih olamaz.");
             _bulunmaTarihi = value;
         }
     }

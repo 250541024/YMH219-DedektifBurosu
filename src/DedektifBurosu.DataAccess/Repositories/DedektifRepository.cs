@@ -1,3 +1,4 @@
+using DedektifBurosu.Entities.Exceptions;
 using DedektifBurosu.Entities.Kisiler;
 using Microsoft.EntityFrameworkCore;
 
@@ -19,7 +20,7 @@ public class DedektifRepository : Repository<Dedektif>
     {
         bool vakasiVar = Context.Vakalar.Any(v => v.DedektifId == dedektif.Id);
         if (vakasiVar)
-            throw new InvalidOperationException(
+            throw new GecersizIslemException(
                 $"{dedektif.TamAd} adlı dedektife atanmış vakalar var; önce vakaları başka bir dedektife atayın.");
 
         base.Sil(dedektif);
