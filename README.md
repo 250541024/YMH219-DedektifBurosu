@@ -57,11 +57,23 @@ Vaka : IRaporlanabilir          └── KameraKaydi    → görüntü kalitesi
 | Çok biçimlilik | Her delil `GuvenilirlikHesapla()` metodunu kendi kuralıyla uygular |
 | Arayüz | `IRaporlanabilir` (Vaka ve Dedektif), `IVarlik` (generic repository kısıtı) |
 | Kapsülleme | Şüphe yüzdesi 0–100 dışına çıkamaz, kapalı vakaya delil eklenemez, listeler salt okunur |
-| İstisna | `KapaliVakaException`, Türkçe mesajlı doğrulama hataları |
+| Koleksiyon ve generic | `List<T>`, `Dictionary<Supheli, double>` (şüphe tablosu), `Repository<T>` |
+| İstisna | `BuroException` → `KapaliVakaException`, `GecersizVeriException`, `GecersizIslemException`, `KayitBulunamadiException` |
 
 **Şüphe puanlaması:** Şüphelinin skoru, ona bağlı delillerin güvenilirlik toplamıdır.
 Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe yüzdesi,
 şüphelinin skorunun tüm şüphelilerin toplam skoruna oranıdır.
+
+### İş Katmanı
+
+- **`BuroYonetimi`:** Arayüzün iş katmanına tek giriş noktası; veritabanını hazırlar ve
+  servisleri sunar.
+- **`VakaServisi`, `DedektifServisi`:** Kayıt işlemleri. Her işlem kendi veritabanı
+  bağlamıyla çalışır; yarıda hata oluşursa eksik kayıt yazılmaz.
+- **`SupheMotoru`:** Şüphe yüzdelerini hesaplar. Delil türlerini bilmez, her delilin kendi
+  hesapladığı puanı kullanır.
+- **Hata yönetimi:** Kural hataları (`BuroException`) kullanıcıya uyarı olarak, diğer
+  hatalar beklenmeyen hata olarak gösterilir.
 
 ## Veritabanı
 
@@ -144,7 +156,7 @@ Proje 9–20 Aralık 2026 arasında aşamalı olarak geliştirilmektedir.
 - [x] Çözüm iskeleti ve katmanlar
 - [x] Varlık sınıfları (OOP yapısı)
 - [x] Veritabanı (SQLite + EF Core)
-- [ ] İş katmanı ve şüphe hesaplama motoru
+- [x] İş katmanı ve şüphe hesaplama motoru
 - [ ] Arayüz ekranları (CRUD)
 - [ ] Kapanış raporu (PDF)
 - [ ] Yapay zeka destekli Vaka Asistanı
