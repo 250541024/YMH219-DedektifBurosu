@@ -20,7 +20,7 @@ yüzdesi** çıkarır. Vaka kapatılınca kapanış raporu üretilir.
 
 - Visual Studio 2026, C#, .NET 10 (Windows Forms)
 - DevExpress WinForms 26.1 (Ribbon, GridControl, LayoutControl, XtraReports)
-- SQLite + Entity Framework Core *(eklenecek)*
+- SQLite + Entity Framework Core 10 (code-first, migration)
 - Yapay zeka: bulut LLM ile "Vaka Asistanı" *(eklenecek)*
 
 ## Mimari
@@ -63,6 +63,68 @@ Vaka : IRaporlanabilir          └── KameraKaydi    → görüntü kalitesi
 Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe yüzdesi,
 şüphelinin skorunun tüm şüphelilerin toplam skoruna oranıdır.
 
+## Veritabanı
+
+SQLite veritabanı Entity Framework Core ile kod üzerinden (code-first) oluşturulur.
+Dosya repoda değil, `%LOCALAPPDATA%\YMH219-DedektifBurosu\dedektif-burosu.db` konumunda
+tutulur. Uygulama ilk açıldığında tablolar migration ile kurulur ve veritabanı boşsa
+hazır demo veri (ör. "Kayıp Tablo Vakası") yüklenir.
+
+```mermaid
+erDiagram
+    Dedektifler ||--o{ Vakalar : "yürütür"
+    Vakalar ||--o{ Supheliler : "içerir"
+    Vakalar ||--o{ Deliller : "içerir"
+    Supheliler |o--o{ Deliller : "ilişkilendirilir"
+    Supheliler |o--o| Vakalar : "suçlu olarak seçilir"
+
+    Dedektifler {
+        int Id PK
+        string Ad
+        string Soyad
+        int Yas
+        string Rutbe
+        int KapattigiVakaSayisi
+    }
+    Vakalar {
+        int Id PK
+        string Baslik
+        string Tur
+        datetime AcilisTarihi
+        string Durum
+        int DedektifId FK
+        int SucluSupheliId FK
+        datetime KapanisTarihi
+    }
+    Supheliler {
+        int Id PK
+        int VakaId FK
+        string Ad
+        string Soyad
+        int Yas
+        string Motivasyon
+        bool AlibiVarMi
+    }
+    Deliller {
+        int Id PK
+        int VakaId FK
+        int SupheliId FK
+        string DelilTuru
+        string Aciklama
+        bool SahteMi
+    }
+```
+
+- **TPH (Table-Per-Hierarchy):** Dört delil türü tek `Deliller` tablosunda saklanır.
+  `DelilTuru` sütunu satırın hangi sınıfa ait olduğunu belirtir; türe özel sütunlar
+  (`NetlikYuzdesi`, `OrijinalMi`, `Iliski`, `Kalite` …) diğer türlerde boş kalır.
+- **Kisi** soyut sınıfının tablosu yoktur; `Supheliler` ve `Dedektifler` ortak
+  sütunları (Ad, Soyad, Yas) kendi tablolarında taşır.
+- **Silme kuralları:** Vaka silinince şüphelileri ve delilleri de silinir; şüpheli
+  silinince delilleri vakada kalır; vakası olan dedektif silinemez.
+- **Erişim:** Generic `Repository<T>` (ekle / listele / güncelle / sil) ve vakayı
+  ilişkileriyle birlikte yükleyen `VakaRepository`, `DedektifRepository`.
+
 ## Kurulum ve Çalıştırma
 
 1. **DevExpress 26.1** kurulu olmalıdır (30 günlük deneme sürümü yeterlidir:
@@ -81,7 +143,7 @@ Proje 9–20 Aralık 2026 arasında aşamalı olarak geliştirilmektedir.
 
 - [x] Çözüm iskeleti ve katmanlar
 - [x] Varlık sınıfları (OOP yapısı)
-- [ ] Veritabanı (SQLite + EF Core)
+- [x] Veritabanı (SQLite + EF Core)
 - [ ] İş katmanı ve şüphe hesaplama motoru
 - [ ] Arayüz ekranları (CRUD)
 - [ ] Kapanış raporu (PDF)
