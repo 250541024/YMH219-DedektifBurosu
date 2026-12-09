@@ -1,0 +1,61 @@
+using System.Text;
+using DedektifBurosu.Entities.Enums;
+using DedektifBurosu.Entities.Interfaces;
+using DedektifBurosu.Entities.Vakalar;
+
+namespace DedektifBurosu.Entities.Kisiler;
+
+/// <summary>
+/// Büroda çalışan dedektif. Vakalara atanır, kapattığı vakaları sayar
+/// ve kendi performans raporunu üretir (IRaporlanabilir).
+/// </summary>
+public class Dedektif : Kisi, IRaporlanabilir
+{
+    private readonly List<Vaka> _vakalar = new();
+
+    public Rutbe Rutbe { get; set; }
+
+    /// <summary>Yalnızca bir vaka kapatıldığında artar; dışarıdan değiştirilemez.</summary>
+    public int KapattigiVakaSayisi { get; private set; }
+
+    public IReadOnlyCollection<Vaka> Vakalar => _vakalar;
+
+    public override string Rol => "Dedektif";
+
+    /// <summary>Dedektifler reşit olmalıdır.</summary>
+    protected override int EnKucukYas => 18;
+
+    protected Dedektif() { }
+
+    public Dedektif(string ad, string soyad, int yas, Rutbe rutbe)
+        : base(ad, soyad, yas)
+    {
+        Rutbe = rutbe;
+    }
+
+    internal void VakaAta(Vaka vaka)
+    {
+        if (!_vakalar.Contains(vaka))
+            _vakalar.Add(vaka);
+    }
+
+    internal void VakaBirak(Vaka vaka) => _vakalar.Remove(vaka);
+
+    internal void VakaKapatildi() => KapattigiVakaSayisi++;
+
+    public string RaporBasligi => $"Dedektif Performans Raporu — {TamAd}";
+
+    public string RaporOlustur()
+    {
+        int acik = _vakalar.Count(v => v.Durum == VakaDurumu.Acik);
+
+        var sb = new StringBuilder();
+        sb.AppendLine(RaporBasligi);
+        sb.AppendLine(new string('=', RaporBasligi.Length));
+        sb.AppendLine($"Rütbe            : {Rutbe}");
+        sb.AppendLine($"Yaş              : {Yas}");
+        sb.AppendLine($"Açık vaka        : {acik}");
+        sb.AppendLine($"Kapattığı vaka   : {KapattigiVakaSayisi}");
+        return sb.ToString();
+    }
+}
