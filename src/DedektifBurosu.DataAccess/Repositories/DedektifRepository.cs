@@ -1,3 +1,4 @@
+using DedektifBurosu.Entities.Enums;
 using DedektifBurosu.Entities.Exceptions;
 using DedektifBurosu.Entities.Kisiler;
 using Microsoft.EntityFrameworkCore;
@@ -15,13 +16,21 @@ public class DedektifRepository : Repository<Dedektif>
     public override List<Dedektif> HepsiniGetir() =>
         Set.Include(d => d.Vakalar).OrderBy(d => d.Ad).ThenBy(d => d.Soyad).ToList();
 
-    /// <summary>Üzerine vaka atanmış dedektif silinemez; önce vakaları başka dedektife atanmalıdır.</summary>
+    /// <summary>
+    /// Vakası olan dedektif silinemez. Açık vakalar başka dedektife atanabilir;
+    /// kapalı vakalar değiştirilemediği için onları çözen dedektifin kaydı korunur.
+    /// </summary>
     public override void Sil(Dedektif dedektif)
     {
-        bool vakasiVar = Context.Vakalar.Any(v => v.DedektifId == dedektif.Id);
-        if (vakasiVar)
+        var vakalari = Context.Vakalar.Where(v => v.DedektifId == dedektif.Id);
+
+        if (vakalari.Any(v => v.Durum == VakaDurumu.Kapali))
             throw new GecersizIslemException(
-                $"{dedektif.TamAd} adlı dedektife atanmış vakalar var; önce vakaları başka bir dedektife atayın.");
+                $"{dedektif.TamAd} silinemez: kapanmış vaka dosyalarında sorumlu dedektif olarak kayıtlı.");
+
+        if (vakalari.Any())
+            throw new GecersizIslemException(
+                $"{dedektif.TamAd} adlı dedektife atanmış açık vakalar var; önce vakaları başka bir dedektife atayın.");
 
         base.Sil(dedektif);
     }

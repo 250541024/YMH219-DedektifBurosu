@@ -15,6 +15,7 @@ namespace DedektifBurosu.Entities.Vakalar;
 public class Vaka : IVarlik, IRaporlanabilir
 {
     private string _baslik = string.Empty;
+    private VakaTuru _tur;
     private DateTime _acilisTarihi;
     private readonly List<Supheli> _supheliler = new();
     private readonly List<Delil> _deliller = new();
@@ -24,10 +25,22 @@ public class Vaka : IVarlik, IRaporlanabilir
     public string Baslik
     {
         get => _baslik;
-        set => _baslik = Dogrula.BosOlamaz(value, "Vaka başlığı", 150);
+        set
+        {
+            AcikOlmali("başlık değişikliği");
+            _baslik = Dogrula.BosOlamaz(value, "Vaka başlığı", 150);
+        }
     }
 
-    public VakaTuru Tur { get; set; }
+    public VakaTuru Tur
+    {
+        get => _tur;
+        set
+        {
+            AcikOlmali("tür değişikliği");
+            _tur = value;
+        }
+    }
 
     /// <summary>Vakanın açıldığı tarih; ileri bir tarih olamaz.</summary>
     public DateTime AcilisTarihi
@@ -35,6 +48,7 @@ public class Vaka : IVarlik, IRaporlanabilir
         get => _acilisTarihi;
         set
         {
+            AcikOlmali("tarih değişikliği");
             if (value.Date > DateTime.Today)
                 throw new GecersizVeriException("Açılış tarihi", "Açılış tarihi ileri bir tarih olamaz.");
             _acilisTarihi = value;
@@ -165,9 +179,12 @@ public class Vaka : IVarlik, IRaporlanabilir
         if (Dedektif is null)
             throw new GecersizIslemException("Dedektif atanmamış bir vaka kapatılamaz.");
 
+        // Not, vaka değiştirilmeden önce doğrulanır; hata olursa vaka açık kalır.
+        string? kapanisNotu = string.IsNullOrWhiteSpace(not) ? null : Dogrula.BosOlamaz(not, "Kapanış notu", 500);
+
         SucluSupheli = suclu;
         SucluSupheliId = suclu.Id;
-        KapanisNotu = string.IsNullOrWhiteSpace(not) ? null : not.Trim();
+        KapanisNotu = kapanisNotu;
         KapanisTarihi = DateTime.Now;
         Durum = VakaDurumu.Kapali;
         Dedektif.VakaKapatildi();
