@@ -1,8 +1,8 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/DedektifBurosu.UI/DedektifBurosu.UI.csproj" />
     <Project Path="src/DedektifBurosu.Business/DedektifBurosu.Business.csproj" />
     <Project Path="src/DedektifBurosu.DataAccess/DedektifBurosu.DataAccess.csproj" />
     <Project Path="src/DedektifBurosu.Entities/DedektifBurosu.Entities.csproj" />
-    <Project Path="src/DedektifBurosu.UI/DedektifBurosu.UI.csproj" />
   </Folder>
 </Solution>

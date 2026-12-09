@@ -9,6 +9,13 @@
     <PackageReference Include="DevExpress.Win.Design" Version="26.1.7" />
   </ItemGroup>
 
+  <!-- Visual Studio'nun formları tasarımcıda açabilmesi için form dosyaları işaretlenir. -->
+  <ItemGroup>
+    <Compile Update="Forms\AnaForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
