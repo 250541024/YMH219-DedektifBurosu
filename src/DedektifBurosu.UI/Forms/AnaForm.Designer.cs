@@ -76,9 +76,11 @@ partial class AnaForm
         //
         lblHosgeldin.Appearance.Font = new Font("Courier New", 18F, FontStyle.Bold);
         lblHosgeldin.Appearance.Options.UseFont = true;
-        lblHosgeldin.Location = new Point(24, 182);
+        lblHosgeldin.Dock = DockStyle.Top;
+        lblHosgeldin.Location = new Point(0, 158);
         lblHosgeldin.Name = "lblHosgeldin";
-        lblHosgeldin.Size = new Size(390, 27);
+        lblHosgeldin.Padding = new Padding(24, 16, 24, 16);
+        lblHosgeldin.Size = new Size(1200, 59);
         lblHosgeldin.Text = "DEDEKTİF BÜROSU — VAKA DOSYALARI";
         //
         // AnaForm

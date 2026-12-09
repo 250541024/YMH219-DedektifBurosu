@@ -1,3 +1,4 @@
+using DedektifBurosu.Business;
 using DevExpress.XtraBars.Ribbon;
 
 namespace DedektifBurosu.UI.Forms;
@@ -7,8 +8,25 @@ namespace DedektifBurosu.UI.Forms;
 /// </summary>
 public partial class AnaForm : RibbonForm
 {
-    public AnaForm()
+    private readonly BuroYonetimi _buro;
+
+    public AnaForm(BuroYonetimi buro)
     {
         InitializeComponent();
+        _buro = buro;
+    }
+
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+        OzetiYenile();
+    }
+
+    /// <summary>Durum çubuğundaki sayıları veritabanından yeniden okur.</summary>
+    private void OzetiYenile()
+    {
+        BuroOzeti ozet = _buro.OzetGetir();
+        barStaticDurum.Caption =
+            $"Açık vaka: {ozet.AcikVaka}   |   Çözülen vaka: {ozet.CozulenVaka}   |   Dedektif: {ozet.Dedektif}";
     }
 }

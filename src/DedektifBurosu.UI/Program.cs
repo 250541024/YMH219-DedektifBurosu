@@ -1,6 +1,8 @@
 using DevExpress.LookAndFeel;
 using DevExpress.XtraEditors;
+using DedektifBurosu.Business;
 using DedektifBurosu.UI.Forms;
+using DedektifBurosu.UI.Yardimcilar;
 
 namespace DedektifBurosu.UI;
 
@@ -18,6 +20,22 @@ static class Program
         WindowsFormsSettings.EnableFormSkins();
         UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
 
-        Application.Run(new AnaForm());
+        // Formlarda yakalanmayan hatalar uygulamayı kapatmak yerine mesaj olarak gösterilir.
+        Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+        Application.ThreadException += (_, e) => Mesaj.HataGoster(e.Exception);
+
+        var buro = new BuroYonetimi();
+        try
+        {
+            buro.Baslat();
+        }
+        catch (Exception hata)
+        {
+            // Veritabanı hazırlanamadıysa uygulama çalışamaz; nedeni gösterilip çıkılır.
+            Mesaj.HataGoster(hata);
+            return;
+        }
+
+        Application.Run(new AnaForm(buro));
     }
 }

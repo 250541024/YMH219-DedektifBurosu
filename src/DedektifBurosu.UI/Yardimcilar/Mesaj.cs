@@ -1,0 +1,26 @@
+using DedektifBurosu.Entities.Exceptions;
+using DevExpress.XtraEditors;
+
+namespace DedektifBurosu.UI.Yardimcilar;
+
+/// <summary>Hataların kullanıcıya tek bir biçimde gösterilmesini sağlar.</summary>
+public static class Mesaj
+{
+    /// <summary>
+    /// İş kuralı hataları (BuroException) uyarı olarak, beklenmeyen hatalar
+    /// teknik ayrıntısıyla birlikte hata olarak gösterilir.
+    /// </summary>
+    public static void HataGoster(Exception hata)
+    {
+        if (hata is BuroException)
+        {
+            XtraMessageBox.Show(hata.Message, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        // EF Core asıl nedeni iç hatada saklar (ör. "database is locked").
+        XtraMessageBox.Show(
+            $"Beklenmeyen bir hata oluştu.\n\nAyrıntı: {hata.GetBaseException().Message}",
+            "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+    }
+}
