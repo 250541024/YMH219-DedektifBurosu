@@ -19,7 +19,7 @@ yüzdesi** çıkarır. Vaka kapatılınca kapanış raporu üretilir.
 ## Kullanılan Teknolojiler
 
 - Visual Studio 2026, C#, .NET 10 (Windows Forms)
-- DevExpress WinForms 26.1 (Ribbon, GridControl, LayoutControl, XtraReports)
+- DevExpress WinForms 26.1 (şu an Ribbon; GridControl, form kontrolleri ve XtraReports *eklenecek*)
 - SQLite + Entity Framework Core 10 (code-first, migration)
 - Yapay zeka: bulut LLM ile "Vaka Asistanı" *(eklenecek)*
 
@@ -107,6 +107,7 @@ erDiagram
         int DedektifId FK
         int SucluSupheliId FK
         datetime KapanisTarihi
+        string KapanisNotu
     }
     Supheliler {
         int Id PK
@@ -123,6 +124,7 @@ erDiagram
         int SupheliId FK
         string DelilTuru
         string Aciklama
+        datetime BulunmaTarihi
         bool SahteMi
     }
 ```
@@ -133,7 +135,7 @@ erDiagram
 - **Kisi** soyut sınıfının tablosu yoktur; `Supheliler` ve `Dedektifler` ortak
   sütunları (Ad, Soyad, Yas) kendi tablolarında taşır.
 - **Silme kuralları:** Vaka silinince şüphelileri ve delilleri de silinir; şüpheli
-  silinince delilleri vakada kalır; vakası olan dedektif silinemez.
+  silinince delilleri vakada kalır; açık veya kapalı vakası olan dedektif silinemez.
 - **Erişim:** Generic `Repository<T>` (ekle / listele / güncelle / sil) ve vakayı
   ilişkileriyle birlikte yükleyen `VakaRepository`, `DedektifRepository`.
 
