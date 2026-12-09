@@ -1,0 +1,238 @@
+using System.Text;
+using DedektifBurosu.Entities.Deliller;
+using DedektifBurosu.Entities.Enums;
+using DedektifBurosu.Entities.Exceptions;
+using DedektifBurosu.Entities.Interfaces;
+using DedektifBurosu.Entities.Kisiler;
+
+namespace DedektifBurosu.Entities.Vakalar;
+
+/// <summary>
+/// Büronun soruşturduğu vaka. Şüpheli ve delil listelerini kendisi yönetir (kompozisyon):
+/// listeler dışarıya salt okunur verilir, ekleme ve çıkarma yalnızca bu sınıfın
+/// metotlarıyla yapılır. Kapanmış vakada hiçbir değişikliğe izin verilmez.
+/// </summary>
+public class Vaka : IVarlik, IRaporlanabilir
+{
+    private string _baslik = string.Empty;
+    private DateTime _acilisTarihi;
+    private readonly List<Supheli> _supheliler = new();
+    private readonly List<Delil> _deliller = new();
+
+    public int Id { get; private set; }
+
+    public string Baslik
+    {
+        get => _baslik;
+        set => _baslik = Dogrula.BosOlamaz(value, "Vaka başlığı", 150);
+    }
+
+    public VakaTuru Tur { get; set; }
+
+    /// <summary>Vakanın açıldığı tarih; ileri bir tarih olamaz.</summary>
+    public DateTime AcilisTarihi
+    {
+        get => _acilisTarihi;
+        set
+        {
+            if (value.Date > DateTime.Today)
+                throw new ArgumentOutOfRangeException(nameof(AcilisTarihi), value, "Açılış tarihi ileri bir tarih olamaz.");
+            _acilisTarihi = value;
+        }
+    }
+
+    /// <summary>Durum yalnızca Kapat() ile değişir; dışarıdan atanamaz.</summary>
+    public VakaDurumu Durum { get; private set; } = VakaDurumu.Acik;
+
+    public int? DedektifId { get; private set; }
+    public Dedektif? Dedektif { get; private set; }
+
+    public int? SucluSupheliId { get; private set; }
+    public Supheli? SucluSupheli { get; private set; }
+
+    public DateTime? KapanisTarihi { get; private set; }
+    public string? KapanisNotu { get; private set; }
+
+    public IReadOnlyCollection<Supheli> Supheliler => _supheliler;
+    public IReadOnlyCollection<Delil> Deliller => _deliller;
+
+    public bool AcikMi => Durum == VakaDurumu.Acik;
+
+    protected Vaka() { }
+
+    public Vaka(string baslik, VakaTuru tur, DateTime acilisTarihi, Dedektif? dedektif = null)
+    {
+        Baslik = baslik;
+        Tur = tur;
+        AcilisTarihi = acilisTarihi;
+        if (dedektif is not null)
+            DedektifAta(dedektif);
+    }
+
+    // ---------- Dedektif ----------
+
+    public void DedektifAta(Dedektif dedektif)
+    {
+        ArgumentNullException.ThrowIfNull(dedektif);
+        AcikOlmali("dedektif ataması");
+
+        Dedektif?.VakaBirak(this);
+        Dedektif = dedektif;
+        DedektifId = dedektif.Id;
+        dedektif.VakaAta(this);
+    }
+
+    // ---------- Şüpheliler ----------
+
+    public void SupheliEkle(Supheli supheli)
+    {
+        ArgumentNullException.ThrowIfNull(supheli);
+        AcikOlmali("şüpheli ekleme");
+
+        if (_supheliler.Contains(supheli))
+            throw new InvalidOperationException($"{supheli.TamAd} zaten bu vakanın şüphelisi.");
+
+        _supheliler.Add(supheli);
+        supheli.VakayaBagla(this);
+    }
+
+    /// <summary>Şüpheliyi çıkarır; ona bağlı deliller vakada kalır ama kimseyle ilişkili olmaz.</summary>
+    public void SupheliCikar(Supheli supheli)
+    {
+        AcikOlmali("şüpheli çıkarma");
+        if (!_supheliler.Remove(supheli))
+            throw new InvalidOperationException($"{supheli.TamAd} bu vakanın şüphelisi değil.");
+
+        foreach (var delil in supheli.Deliller.ToList())
+            delil.SupheliyeBagla(null);
+    }
+
+    // ---------- Deliller ----------
+
+    /// <summary>Vakaya delil ekler ve isteğe bağlı olarak bir şüpheliyle ilişkilendirir.</summary>
+    public void DelilEkle(Delil delil, Supheli? ilgiliSupheli = null)
+    {
+        ArgumentNullException.ThrowIfNull(delil);
+        AcikOlmali("delil ekleme");
+        SupheliBuVakadanOlmali(ilgiliSupheli);
+
+        if (_deliller.Contains(delil))
+            throw new InvalidOperationException("Bu delil zaten vakaya eklenmiş.");
+
+        _deliller.Add(delil);
+        delil.VakayaBagla(this);
+        delil.SupheliyeBagla(ilgiliSupheli);
+    }
+
+    public void DelilCikar(Delil delil)
+    {
+        AcikOlmali("delil çıkarma");
+        if (!_deliller.Remove(delil))
+            throw new InvalidOperationException("Bu delil bu vakaya ait değil.");
+
+        delil.SupheliyeBagla(null);
+    }
+
+    /// <summary>Delilin hangi şüpheliyle ilişkili olduğunu değiştirir.</summary>
+    public void DelilIliskilendir(Delil delil, Supheli? supheli)
+    {
+        AcikOlmali("delil ilişkilendirme");
+        DelilBuVakadanOlmali(delil);
+        SupheliBuVakadanOlmali(supheli);
+        delil.SupheliyeBagla(supheli);
+    }
+
+    /// <summary>"Sahte delil" butonu: işaretlenen delilin güvenilirliği 0'a düşer.</summary>
+    public void DelilSahteIsaretle(Delil delil, bool sahte = true)
+    {
+        AcikOlmali("delil işaretleme");
+        DelilBuVakadanOlmali(delil);
+        delil.SahteligiAyarla(sahte);
+    }
+
+    // ---------- Kapatma ----------
+
+    /// <summary>
+    /// Dedektif suçluyu seçerek vakayı kapatır. Vaka kapandıktan sonra değiştirilemez
+    /// ve atanmış dedektifin kapattığı vaka sayısı bir artar.
+    /// </summary>
+    public void Kapat(Supheli suclu, string? not = null)
+    {
+        ArgumentNullException.ThrowIfNull(suclu);
+        AcikOlmali("kapatma");
+        SupheliBuVakadanOlmali(suclu);
+
+        if (Dedektif is null)
+            throw new InvalidOperationException("Dedektif atanmamış bir vaka kapatılamaz.");
+
+        SucluSupheli = suclu;
+        SucluSupheliId = suclu.Id;
+        KapanisNotu = string.IsNullOrWhiteSpace(not) ? null : not.Trim();
+        KapanisTarihi = DateTime.Now;
+        Durum = VakaDurumu.Kapali;
+        Dedektif.VakaKapatildi();
+    }
+
+    // ---------- Rapor (IRaporlanabilir) ----------
+
+    public string RaporBasligi => AcikMi ? $"Vaka Ara Raporu — {Baslik}" : $"Vaka Kapanış Raporu — {Baslik}";
+
+    public string RaporOlustur()
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine(RaporBasligi);
+        sb.AppendLine(new string('=', RaporBasligi.Length));
+        sb.AppendLine($"Tür          : {Tur}");
+        sb.AppendLine($"Açılış       : {AcilisTarihi:dd.MM.yyyy}");
+        sb.AppendLine($"Dedektif     : {Dedektif?.TamAd ?? "Atanmadı"}");
+        sb.AppendLine($"Durum        : {(AcikMi ? "AÇIK" : "ÇÖZÜLDÜ")}");
+        if (!AcikMi)
+        {
+            sb.AppendLine($"Kapanış      : {KapanisTarihi:dd.MM.yyyy HH:mm}");
+            sb.AppendLine($"Suçlu        : {SucluSupheli?.TamAd}");
+            if (KapanisNotu is not null)
+                sb.AppendLine($"Not          : {KapanisNotu}");
+        }
+
+        sb.AppendLine();
+        sb.AppendLine("ŞÜPHELİLER");
+        foreach (var s in _supheliler.OrderByDescending(s => s.SupheYuzdesi))
+            sb.AppendLine($"  - {s.TamAd,-25} %{s.SupheYuzdesi,5:0.0}  {(s.AlibiVarMi ? "(alibi var)" : "")}");
+
+        sb.AppendLine();
+        sb.AppendLine("DELİLLER");
+        foreach (var d in _deliller)
+        {
+            string kime = d.Supheli?.TamAd ?? "ilişkisiz";
+            string sahte = d.SahteMi ? " [SAHTE]" : "";
+            sb.AppendLine($"  - {d.Ozetle()} → {kime}, puan {d.EtkinGuvenilirlik:0}{sahte}");
+        }
+
+        sb.AppendLine();
+        sb.AppendLine("Not: Şüphe yüzdeleri basit bir puanlama modeliyle hesaplanmıştır, adli bir model değildir.");
+        return sb.ToString();
+    }
+
+    public override string ToString() => $"{Baslik} ({(AcikMi ? "Açık" : "Kapalı")})";
+
+    // ---------- Yardımcılar ----------
+
+    private void AcikOlmali(string islem)
+    {
+        if (!AcikMi)
+            throw new KapaliVakaException(Baslik, islem);
+    }
+
+    private void SupheliBuVakadanOlmali(Supheli? supheli)
+    {
+        if (supheli is not null && !_supheliler.Contains(supheli))
+            throw new ArgumentException($"{supheli.TamAd} bu vakanın şüphelisi değil.", nameof(supheli));
+    }
+
+    private void DelilBuVakadanOlmali(Delil delil)
+    {
+        ArgumentNullException.ThrowIfNull(delil);
+        if (!_deliller.Contains(delil))
+            throw new ArgumentException("Bu delil bu vakaya ait değil.", nameof(delil));
+    }
+}

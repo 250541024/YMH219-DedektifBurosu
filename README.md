@@ -38,6 +38,31 @@ DedektifBurosu.slnx
 
 Bağımlılık yönü: `UI → Business → DataAccess → Entities`
 
+### Sınıf Yapısı ve OOP Kavramları
+
+```
+Kisi (abstract)                 Delil (abstract)
+├── Supheli                     ├── Parmakizi      → netlik yüzdesi
+└── Dedektif : IRaporlanabilir  ├── Belge          → orijinal mi, imzalı mı
+                                ├── TanikIfadesi   → şüpheliyle ilişki, görüş mesafesi
+Vaka : IRaporlanabilir          └── KameraKaydi    → görüntü kalitesi
+ ├── List<Supheli>
+ └── List<Delil>
+```
+
+| Kavram | Nerede |
+|---|---|
+| Soyutlama | `Kisi` ve `Delil` soyut sınıflar; doğrudan nesneleri oluşturulamaz |
+| Kalıtım | `Supheli`/`Dedektif` → `Kisi`, dört delil türü → `Delil` |
+| Çok biçimlilik | Her delil `GuvenilirlikHesapla()` metodunu kendi kuralıyla uygular |
+| Arayüz | `IRaporlanabilir` (Vaka ve Dedektif), `IVarlik` (generic repository kısıtı) |
+| Kapsülleme | Şüphe yüzdesi 0–100 dışına çıkamaz, kapalı vakaya delil eklenemez, listeler salt okunur |
+| İstisna | `KapaliVakaException`, Türkçe mesajlı doğrulama hataları |
+
+**Şüphe puanlaması:** Şüphelinin skoru, ona bağlı delillerin güvenilirlik toplamıdır.
+Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe yüzdesi,
+şüphelinin skorunun tüm şüphelilerin toplam skoruna oranıdır.
+
 ## Kurulum ve Çalıştırma
 
 1. **DevExpress 26.1** kurulu olmalıdır (30 günlük deneme sürümü yeterlidir:
@@ -55,7 +80,7 @@ Bağımlılık yönü: `UI → Business → DataAccess → Entities`
 Proje 9–20 Aralık 2026 arasında aşamalı olarak geliştirilmektedir.
 
 - [x] Çözüm iskeleti ve katmanlar
-- [ ] Varlık sınıfları (OOP yapısı)
+- [x] Varlık sınıfları (OOP yapısı)
 - [ ] Veritabanı (SQLite + EF Core)
 - [ ] İş katmanı ve şüphe hesaplama motoru
 - [ ] Arayüz ekranları (CRUD)
