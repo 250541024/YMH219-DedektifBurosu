@@ -52,7 +52,7 @@ public class Dedektif : Kisi, IRaporlanabilir
         var sb = new StringBuilder();
         sb.AppendLine(RaporBasligi);
         sb.AppendLine(new string('=', RaporBasligi.Length));
-        sb.AppendLine($"Rütbe            : {Rutbe}");
+        sb.AppendLine($"Rütbe            : {Rutbe.GorunenAd()}");
         sb.AppendLine($"Yaş              : {Yas}");
         sb.AppendLine($"Açık vaka        : {acik}");
         sb.AppendLine($"Kapattığı vaka   : {KapattigiVakaSayisi}");

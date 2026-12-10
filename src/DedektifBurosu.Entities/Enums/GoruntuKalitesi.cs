@@ -1,3 +1,5 @@
+using System.ComponentModel;
+
 namespace DedektifBurosu.Entities.Enums;
 
 /// <summary>
@@ -5,7 +7,7 @@ namespace DedektifBurosu.Entities.Enums;
 /// </summary>
 public enum GoruntuKalitesi
 {
-    Dusuk = 0,
-    Orta = 1,
-    Yuksek = 2
+    [Description("Düşük")] Dusuk = 0,
+    [Description("Orta")] Orta = 1,
+    [Description("Yüksek")] Yuksek = 2
 }

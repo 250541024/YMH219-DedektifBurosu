@@ -1,3 +1,5 @@
+using System.ComponentModel;
+
 namespace DedektifBurosu.Entities.Enums;
 
 /// <summary>
@@ -6,6 +8,6 @@ namespace DedektifBurosu.Entities.Enums;
 /// </summary>
 public enum VakaDurumu
 {
-    Acik = 0,
-    Kapali = 1
+    [Description("Açık")] Acik = 0,
+    [Description("Çözüldü")] Kapali = 1
 }

@@ -1,3 +1,5 @@
+using System.ComponentModel;
+
 namespace DedektifBurosu.Entities.Enums;
 
 /// <summary>
@@ -6,8 +8,8 @@ namespace DedektifBurosu.Entities.Enums;
 /// </summary>
 public enum TanikIliskisi
 {
-    Tanimiyor = 0,
-    Arkadas = 1,
-    Akraba = 2,
-    Rakip = 3
+    [Description("Tanımıyor")] Tanimiyor = 0,
+    [Description("Arkadaş")] Arkadas = 1,
+    [Description("Akraba")] Akraba = 2,
+    [Description("Rakip")] Rakip = 3
 }

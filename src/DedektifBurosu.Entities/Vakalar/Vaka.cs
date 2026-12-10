@@ -199,7 +199,7 @@ public class Vaka : IVarlik, IRaporlanabilir
         var sb = new StringBuilder();
         sb.AppendLine(RaporBasligi);
         sb.AppendLine(new string('=', RaporBasligi.Length));
-        sb.AppendLine($"Tür          : {Tur}");
+        sb.AppendLine($"Tür          : {Tur.GorunenAd()}");
         sb.AppendLine($"Açılış       : {AcilisTarihi:dd.MM.yyyy}");
         sb.AppendLine($"Dedektif     : {Dedektif?.TamAd ?? "Atanmadı"}");
         sb.AppendLine($"Durum        : {(AcikMi ? "AÇIK" : "ÇÖZÜLDÜ")}");

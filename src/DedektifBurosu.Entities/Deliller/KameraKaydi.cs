@@ -38,5 +38,5 @@ public class KameraKaydi : Delil
         _ => 35
     };
 
-    public override string Ozetle() => $"{base.Ozetle()} ({KameraKonumu}, {Kalite} kalite)";
+    public override string Ozetle() => $"{base.Ozetle()} ({KameraKonumu}, {Kalite.GorunenAd()} kalite)";
 }

@@ -76,5 +76,5 @@ public class TanikIfadesi : Delil
     };
 
     public override string Ozetle() =>
-        $"{base.Ozetle()} (tanık: {TanikAdi}, ilişki: {Iliski}, {GorusMesafesiMetre:0} m)";
+        $"{base.Ozetle()} (tanık: {TanikAdi}, ilişki: {Iliski.GorunenAd()}, {GorusMesafesiMetre:0} m)";
 }
