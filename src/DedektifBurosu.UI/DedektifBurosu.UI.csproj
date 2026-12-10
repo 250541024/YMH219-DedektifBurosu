@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\DedektifBurosu.Entities\DedektifBurosu.Entities.csproj" />
@@ -12,6 +12,15 @@
   <!-- Visual Studio'nun formları tasarımcıda açabilmesi için form dosyaları işaretlenir. -->
   <ItemGroup>
     <Compile Update="Forms\AnaForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\KayitFormu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\DedektifForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\VakaForm.cs">
       <SubType>Form</SubType>
     </Compile>
   </ItemGroup>

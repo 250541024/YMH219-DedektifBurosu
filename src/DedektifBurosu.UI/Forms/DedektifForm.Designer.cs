@@ -1,0 +1,145 @@
+namespace DedektifBurosu.UI.Forms;
+
+partial class DedektifForm
+{
+    /// <summary>
+    /// Required designer variable.
+    /// </summary>
+    private System.ComponentModel.IContainer components = null;
+
+    /// <summary>
+    /// Clean up any resources being used.
+    /// </summary>
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing && (components != null))
+        {
+            components.Dispose();
+        }
+        base.Dispose(disposing);
+    }
+
+    #region Windows Form Designer generated code
+
+    /// <summary>
+    /// Required method for Designer support - do not modify
+    /// the contents of this method with the code editor.
+    /// </summary>
+    private void InitializeComponent()
+    {
+        lblAd = new DevExpress.XtraEditors.LabelControl();
+        txtAd = new DevExpress.XtraEditors.TextEdit();
+        lblSoyad = new DevExpress.XtraEditors.LabelControl();
+        txtSoyad = new DevExpress.XtraEditors.TextEdit();
+        lblYas = new DevExpress.XtraEditors.LabelControl();
+        spnYas = new DevExpress.XtraEditors.SpinEdit();
+        lblRutbe = new DevExpress.XtraEditors.LabelControl();
+        cmbRutbe = new DevExpress.XtraEditors.LookUpEdit();
+        ((System.ComponentModel.ISupportInitialize)txtAd.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)txtSoyad.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)spnYas.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)cmbRutbe.Properties).BeginInit();
+        SuspendLayout();
+        // 
+        // lblAd
+        // 
+        lblAd.Location = new Point(24, 32);
+        lblAd.Name = "lblAd";
+        lblAd.Size = new Size(90, 16);
+        lblAd.TabIndex = 50;
+        lblAd.Text = "Ad";
+        // 
+        // txtAd
+        // 
+        txtAd.Location = new Point(150, 24);
+        txtAd.Name = "txtAd";
+        txtAd.Properties.MaxLength = 50;
+        txtAd.Size = new Size(290, 34);
+        txtAd.TabIndex = 0;
+        // 
+        // lblSoyad
+        // 
+        lblSoyad.Location = new Point(24, 82);
+        lblSoyad.Name = "lblSoyad";
+        lblSoyad.Size = new Size(90, 16);
+        lblSoyad.TabIndex = 51;
+        lblSoyad.Text = "Soyad";
+        // 
+        // txtSoyad
+        // 
+        txtSoyad.Location = new Point(150, 74);
+        txtSoyad.Name = "txtSoyad";
+        txtSoyad.Properties.MaxLength = 50;
+        txtSoyad.Size = new Size(290, 34);
+        txtSoyad.TabIndex = 1;
+        // 
+        // lblYas
+        // 
+        lblYas.Location = new Point(24, 132);
+        lblYas.Name = "lblYas";
+        lblYas.Size = new Size(90, 16);
+        lblYas.TabIndex = 52;
+        lblYas.Text = "Yaş";
+        // 
+        // spnYas
+        // 
+        spnYas.Location = new Point(150, 124);
+        spnYas.Name = "spnYas";
+        spnYas.EditValue = new decimal(new int[] { 30, 0, 0, 0 });
+        spnYas.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+        spnYas.Properties.IsFloatValue = false;
+        spnYas.Properties.MaskSettings.Set("mask", "N00");
+        spnYas.Properties.MaxValue = new decimal(new int[] { 150, 0, 0, 0 });
+        spnYas.Size = new Size(290, 34);
+        spnYas.TabIndex = 2;
+        // 
+        // lblRutbe
+        // 
+        lblRutbe.Location = new Point(24, 182);
+        lblRutbe.Name = "lblRutbe";
+        lblRutbe.Size = new Size(90, 16);
+        lblRutbe.TabIndex = 53;
+        lblRutbe.Text = "Rütbe";
+        // 
+        // cmbRutbe
+        // 
+        cmbRutbe.Location = new Point(150, 174);
+        cmbRutbe.Name = "cmbRutbe";
+        cmbRutbe.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+        cmbRutbe.Size = new Size(290, 34);
+        cmbRutbe.TabIndex = 3;
+        // 
+        // DedektifForm
+        // 
+        AutoScaleDimensions = new SizeF(7F, 16F);
+        AutoScaleMode = AutoScaleMode.Font;
+        ClientSize = new Size(480, 324);
+        Controls.Add(lblAd);
+        Controls.Add(txtAd);
+        Controls.Add(lblSoyad);
+        Controls.Add(txtSoyad);
+        Controls.Add(lblYas);
+        Controls.Add(spnYas);
+        Controls.Add(lblRutbe);
+        Controls.Add(cmbRutbe);
+        Name = "DedektifForm";
+        Text = "Dedektif";
+        ((System.ComponentModel.ISupportInitialize)txtAd.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)txtSoyad.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)spnYas.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)cmbRutbe.Properties).EndInit();
+        ResumeLayout(false);
+        PerformLayout();
+    }
+
+    #endregion
+
+    private DevExpress.XtraEditors.LabelControl lblAd;
+    private DevExpress.XtraEditors.TextEdit txtAd;
+    private DevExpress.XtraEditors.LabelControl lblSoyad;
+    private DevExpress.XtraEditors.TextEdit txtSoyad;
+    private DevExpress.XtraEditors.LabelControl lblYas;
+    private DevExpress.XtraEditors.SpinEdit spnYas;
+    private DevExpress.XtraEditors.LabelControl lblRutbe;
+    private DevExpress.XtraEditors.LookUpEdit cmbRutbe;
+}

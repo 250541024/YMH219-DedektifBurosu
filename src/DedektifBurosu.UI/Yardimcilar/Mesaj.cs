@@ -23,4 +23,9 @@ public static class Mesaj
             $"Beklenmeyen bir hata oluştu.\n\nAyrıntı: {hata.GetBaseException().Message}",
             "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
+
+    /// <summary>Silme gibi geri alınamayan işlemlerden önce onay ister; varsayılan cevap Hayır'dır.</summary>
+    public static bool OnayAl(string soru) =>
+        XtraMessageBox.Show(soru, "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+            MessageBoxDefaultButton.Button2) == DialogResult.Yes;
 }
