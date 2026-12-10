@@ -19,7 +19,7 @@ yüzdesi** çıkarır. Vaka kapatılınca kapanış raporu üretilir.
 ## Kullanılan Teknolojiler
 
 - Visual Studio 2026, C#, .NET 10 (Windows Forms)
-- DevExpress WinForms 26.1 (şu an Ribbon; GridControl, form kontrolleri ve XtraReports *eklenecek*)
+- DevExpress WinForms 26.1 (Ribbon, GridControl, LookUpEdit, DateEdit; XtraReports *eklenecek*)
 - SQLite + Entity Framework Core 10 (code-first, migration)
 - Yapay zeka: bulut LLM ile "Vaka Asistanı" *(eklenecek)*
 
@@ -53,7 +53,7 @@ Vaka : IRaporlanabilir          └── KameraKaydi    → görüntü kalitesi
 | Kavram | Nerede |
 |---|---|
 | Soyutlama | `Kisi` ve `Delil` soyut sınıflar; doğrudan nesneleri oluşturulamaz |
-| Kalıtım | `Supheli`/`Dedektif` → `Kisi`, dört delil türü → `Delil` |
+| Kalıtım | `Supheli`/`Dedektif` → `Kisi`, dört delil türü → `Delil`, `DedektifForm`/`VakaForm` → `KayitFormu` |
 | Çok biçimlilik | Her delil `GuvenilirlikHesapla()` metodunu kendi kuralıyla uygular |
 | Arayüz | `IRaporlanabilir` (Vaka ve Dedektif), `IVarlik` (generic repository kısıtı) |
 | Kapsülleme | Şüphe yüzdesi 0–100 dışına çıkamaz, kapalı vakaya delil eklenemez, listeler salt okunur |
@@ -74,6 +74,13 @@ Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe 
   hesapladığı puanı kullanır.
 - **Hata yönetimi:** Kural hataları (`BuroException`) kullanıcıya uyarı olarak, diğer
   hatalar beklenmeyen hata olarak gösterilir.
+
+### Arayüz
+
+- **Ana panel:** Vakalar ve dedektifler yan yana listelenir; vakalar açık veya çözülen
+  olarak süzülebilir. Satıra çift tıklanınca kayıt düzenlenir, silmeden önce onay istenir.
+- **`KayitFormu`:** Ekleme ve düzenleme formlarının temel sınıfı. Geçersiz alanı işaretler
+  ve nedenini yazar; alt formlar yalnızca kendi `Kaydet()` metodunu tanımlar.
 
 ## Veritabanı
 
@@ -159,6 +166,7 @@ Proje 9–20 Aralık 2026 arasında aşamalı olarak geliştirilmektedir.
 - [x] Varlık sınıfları (OOP yapısı)
 - [x] Veritabanı (SQLite + EF Core)
 - [x] İş katmanı ve şüphe hesaplama motoru
-- [ ] Arayüz ekranları (CRUD)
+- [x] Ana panel, dedektif ve vaka ekranları
+- [ ] Şüpheli ve delil ekranları
 - [ ] Kapanış raporu (PDF)
 - [ ] Yapay zeka destekli Vaka Asistanı
