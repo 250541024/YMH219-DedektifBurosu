@@ -6,6 +6,7 @@ namespace DedektifBurosu.UI.Yardimcilar;
 /// <summary>Butonlarda kullanılan, DevExpress ile gelen hazır simgeler.</summary>
 public static class Simgeler
 {
+    public static SvgImage VakaDosyasi => Getir("business%20objects/bo_folder");
     public static SvgImage YeniVaka => Getir("outlook%20inspired/new");
     public static SvgImage YeniDedektif => Getir("outlook%20inspired/newemployee");
     public static SvgImage Duzenle => Getir("dashboards/edit");

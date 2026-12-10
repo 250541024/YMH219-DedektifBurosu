@@ -1,0 +1,48 @@
+using DedektifBurosu.Entities.Exceptions;
+using DevExpress.Utils;
+using DevExpress.XtraGrid.Views.Base;
+using DevExpress.XtraGrid.Views.Grid;
+
+namespace DedektifBurosu.UI.Yardimcilar;
+
+/// <summary>Listelerin (GridView) ortak işlemleri. Satır sınıflarında Id alanı bulunmalıdır.</summary>
+public static class TabloUzantilari
+{
+    /// <summary>Listeyi yeniden doldurur ve seçili satırı korur.</summary>
+    public static void Doldur<T>(this GridView view, List<T> satirlar)
+    {
+        object? seciliId = view.GetFocusedRowCellValue("Id");
+        view.GridControl.DataSource = satirlar;
+        if (seciliId is int id)
+            view.SatiraGit(id);
+    }
+
+    public static void SatiraGit(this GridView view, int id)
+    {
+        for (int i = 0; i < view.DataRowCount; i++)
+        {
+            if (view.GetRowCellValue(i, "Id") is int satirId && satirId == id)
+            {
+                view.FocusedRowHandle = i;
+                return;
+            }
+        }
+    }
+
+    /// <summary>Seçili satırı döndürür; seçim yoksa kullanıcıya gösterilecek hatayı fırlatır.</summary>
+    public static T SeciliSatir<T>(this GridView view, string kayitTuru) where T : class =>
+        view.GetFocusedRow() as T ?? throw new GecersizIslemException($"Önce listeden bir {kayitTuru} seçin.");
+
+    /// <summary>Çift tıklamanın sütun başlığına veya boş alana değil, bir satıra yapıldığını denetler.</summary>
+    public static bool SatiraTiklandi(this GridView view, EventArgs e) =>
+        e is DXMouseEventArgs fare && view.CalcHitInfo(fare.Location).InRow;
+
+    /// <summary>Liste boşken tablonun ortasına açıklama yazar.</summary>
+    public static void BosListeYazisi(object sender, CustomDrawEventArgs e)
+    {
+        if (((GridView)sender).DataRowCount > 0)
+            return;
+        e.Appearance.DrawString(e.Cache, "Gösterilecek kayıt yok.", Rectangle.Inflate(e.Bounds, -12, -12));
+        e.Handled = true;
+    }
+}

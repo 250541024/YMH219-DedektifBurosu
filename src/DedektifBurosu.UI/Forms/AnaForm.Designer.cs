@@ -29,6 +29,7 @@ partial class AnaForm
     {
         ribbonControl = new DevExpress.XtraBars.Ribbon.RibbonControl();
         barStaticDurum = new DevExpress.XtraBars.BarStaticItem();
+        btnVakaDosya = new DevExpress.XtraBars.BarButtonItem();
         btnVakaYeni = new DevExpress.XtraBars.BarButtonItem();
         btnVakaDuzenle = new DevExpress.XtraBars.BarButtonItem();
         btnVakaSil = new DevExpress.XtraBars.BarButtonItem();
@@ -83,9 +84,9 @@ partial class AnaForm
         // 
         ribbonControl.EmptyAreaImageOptions.ImagePadding = new Padding(30, 32, 30, 32);
         ribbonControl.ExpandCollapseItem.Id = 0;
-        ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, barStaticDurum, btnVakaYeni, btnVakaDuzenle, btnVakaSil, btnDedektifYeni, btnDedektifDuzenle, btnDedektifSil, chkTumu, chkAcik, chkCozulen });
+        ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, barStaticDurum, btnVakaDosya, btnVakaYeni, btnVakaDuzenle, btnVakaSil, btnDedektifYeni, btnDedektifDuzenle, btnDedektifSil, chkTumu, chkAcik, chkCozulen });
         ribbonControl.Location = new Point(0, 0);
-        ribbonControl.MaxItemId = 11;
+        ribbonControl.MaxItemId = 12;
         ribbonControl.Name = "ribbonControl";
         ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPageBuro });
         ribbonControl.Size = new Size(1200, 193);
@@ -96,6 +97,14 @@ partial class AnaForm
         barStaticDurum.Caption = "Hazır";
         barStaticDurum.Id = 1;
         barStaticDurum.Name = "barStaticDurum";
+        // 
+        // btnVakaDosya
+        // 
+        btnVakaDosya.Caption = "Dosyayı Aç";
+        btnVakaDosya.Id = 11;
+        btnVakaDosya.Name = "btnVakaDosya";
+        btnVakaDosya.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+        btnVakaDosya.ItemClick += btnVakaDosya_ItemClick;
         // 
         // btnVakaYeni
         // 
@@ -184,6 +193,7 @@ partial class AnaForm
         // 
         // ribbonPageGroupVaka
         // 
+        ribbonPageGroupVaka.ItemLinks.Add(btnVakaDosya);
         ribbonPageGroupVaka.ItemLinks.Add(btnVakaYeni);
         ribbonPageGroupVaka.ItemLinks.Add(btnVakaDuzenle);
         ribbonPageGroupVaka.ItemLinks.Add(btnVakaSil);
@@ -269,7 +279,7 @@ partial class AnaForm
         viewVaka.OptionsSelection.EnableAppearanceFocusedCell = false;
         viewVaka.OptionsView.ShowGroupPanel = false;
         viewVaka.OptionsView.ShowIndicator = false;
-        viewVaka.CustomDrawEmptyForeground += Liste_CustomDrawEmptyForeground;
+        viewVaka.CustomDrawEmptyForeground += Yardimcilar.TabloUzantilari.BosListeYazisi;
         viewVaka.DoubleClick += viewVaka_DoubleClick;
         viewVaka.RowCellStyle += viewVaka_RowCellStyle;
         // 
@@ -369,7 +379,7 @@ partial class AnaForm
         viewDedektif.OptionsSelection.EnableAppearanceFocusedCell = false;
         viewDedektif.OptionsView.ShowGroupPanel = false;
         viewDedektif.OptionsView.ShowIndicator = false;
-        viewDedektif.CustomDrawEmptyForeground += Liste_CustomDrawEmptyForeground;
+        viewDedektif.CustomDrawEmptyForeground += Yardimcilar.TabloUzantilari.BosListeYazisi;
         viewDedektif.DoubleClick += viewDedektif_DoubleClick;
         // 
         // colDedektifTamAd
@@ -445,6 +455,7 @@ partial class AnaForm
 
     private DevExpress.XtraBars.Ribbon.RibbonControl ribbonControl;
     private DevExpress.XtraBars.BarStaticItem barStaticDurum;
+    private DevExpress.XtraBars.BarButtonItem btnVakaDosya;
     private DevExpress.XtraBars.BarButtonItem btnVakaYeni;
     private DevExpress.XtraBars.BarButtonItem btnVakaDuzenle;
     private DevExpress.XtraBars.BarButtonItem btnVakaSil;

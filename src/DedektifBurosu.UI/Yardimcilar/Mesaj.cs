@@ -28,4 +28,17 @@ public static class Mesaj
     public static bool OnayAl(string soru) =>
         XtraMessageBox.Show(soru, "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
             MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+
+    /// <summary>İşlemi çalıştırır; hata olursa uygulama kapanmaz, kullanıcıya mesaj gösterilir.</summary>
+    public static void Calistir(Action islem)
+    {
+        try
+        {
+            islem();
+        }
+        catch (Exception hata)
+        {
+            HataGoster(hata);
+        }
+    }
 }
