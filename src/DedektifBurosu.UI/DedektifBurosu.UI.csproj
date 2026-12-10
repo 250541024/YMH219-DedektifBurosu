@@ -23,6 +23,15 @@
     <Compile Update="Forms\VakaForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\SupheliForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\DelilForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\VakaDosyasiForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
   </ItemGroup>
 
   <PropertyGroup>

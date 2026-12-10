@@ -24,9 +24,15 @@ public partial class KayitFormu : XtraForm
     /// <summary>Doğrulama hatasındaki alan adını, yanında uyarı gösterilecek kutuyla eşler.</summary>
     protected void AlanEsle(string alanAdi, BaseEdit kutu) => _alanlar[alanAdi] = kutu;
 
-    private void btnKaydet_Click(object sender, EventArgs e)
+    protected void HatalariTemizle()
     {
         hataSaglayici.ClearErrors();
+        lblHata.Text = string.Empty;
+    }
+
+    private void btnKaydet_Click(object sender, EventArgs e)
+    {
+        HatalariTemizle();
         try
         {
             Kaydet();
@@ -41,7 +47,6 @@ public partial class KayitFormu : XtraForm
         }
         catch (Exception hata)
         {
-            lblHata.Text = string.Empty;
             Mesaj.HataGoster(hata);
         }
     }
