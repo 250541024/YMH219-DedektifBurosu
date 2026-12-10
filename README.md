@@ -53,8 +53,8 @@ Vaka : IRaporlanabilir          └── KameraKaydi    → görüntü kalitesi
 | Kavram | Nerede |
 |---|---|
 | Soyutlama | `Kisi` ve `Delil` soyut sınıflar; doğrudan nesneleri oluşturulamaz |
-| Kalıtım | `Supheli`/`Dedektif` → `Kisi`, dört delil türü → `Delil`, `DedektifForm`/`VakaForm` → `KayitFormu` |
-| Çok biçimlilik | Her delil `GuvenilirlikHesapla()` metodunu kendi kuralıyla uygular |
+| Kalıtım | `Supheli`/`Dedektif` → `Kisi`, dört delil türü → `Delil`, kayıt formları → `KayitFormu` |
+| Çok biçimlilik | Her delil `GuvenilirlikHesapla()` metodunu kendi kuralıyla uygular; delil formunun alanları `DelilAlanlariTabani` alt sınıflarından gelir |
 | Arayüz | `IRaporlanabilir` (Vaka ve Dedektif), `IVarlik` (generic repository kısıtı) |
 | Kapsülleme | Şüphe yüzdesi 0–100 dışına çıkamaz, kapalı vakaya delil eklenemez, listeler salt okunur |
 | Koleksiyon ve generic | `List<T>`, `Dictionary<Supheli, double>` (şüphe tablosu), `Repository<T>` |
@@ -78,7 +78,12 @@ Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe 
 ### Arayüz
 
 - **Ana panel:** Vakalar ve dedektifler yan yana listelenir; vakalar açık veya çözülen
-  olarak süzülebilir. Satıra çift tıklanınca kayıt düzenlenir, silmeden önce onay istenir.
+  olarak süzülebilir. Vakaya çift tıklanınca dosyası açılır, silmeden önce onay istenir.
+- **Vaka dosyası:** Şüpheliler şüphe yüzdesi çubuklarıyla, deliller puanlarıyla listelenir.
+  Bir delil sahte işaretlenince yüzdeler hemen yeniden hesaplanır. Kapanmış vakanın
+  dosyası yalnızca okunabilir.
+- **Delil formu:** Alt bölümü seçilen türe göre değişir (ör. parmak izinde netlik, tanıkta
+  ilişki ve görüş mesafesi).
 - **`KayitFormu`:** Ekleme ve düzenleme formlarının temel sınıfı. Geçersiz alanı işaretler
   ve nedenini yazar; alt formlar yalnızca kendi `Kaydet()` metodunu tanımlar.
 
@@ -167,6 +172,7 @@ Proje 9–20 Aralık 2026 arasında aşamalı olarak geliştirilmektedir.
 - [x] Veritabanı (SQLite + EF Core)
 - [x] İş katmanı ve şüphe hesaplama motoru
 - [x] Ana panel, dedektif ve vaka ekranları
-- [ ] Şüpheli ve delil ekranları
+- [x] Vaka dosyası, şüpheli ve delil ekranları
+- [ ] Vaka kapatma ekranı
 - [ ] Kapanış raporu (PDF)
 - [ ] Yapay zeka destekli Vaka Asistanı
