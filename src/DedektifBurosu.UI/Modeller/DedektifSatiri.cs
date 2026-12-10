@@ -1,0 +1,23 @@
+using DedektifBurosu.Entities.Enums;
+using DedektifBurosu.Entities.Kisiler;
+
+namespace DedektifBurosu.UI.Modeller;
+
+/// <summary>Dedektif listesinin bir satırı.</summary>
+public class DedektifSatiri
+{
+    public int Id { get; }
+    public string TamAd { get; }
+    public string Rutbe { get; }
+    public int AcikVaka { get; }
+    public int KapattigiVaka { get; }
+
+    public DedektifSatiri(Dedektif dedektif)
+    {
+        Id = dedektif.Id;
+        TamAd = dedektif.TamAd;
+        Rutbe = dedektif.Rutbe.GorunenAd();
+        AcikVaka = dedektif.Vakalar.Count(v => v.AcikMi);
+        KapattigiVaka = dedektif.KapattigiVakaSayisi;
+    }
+}

@@ -19,6 +19,7 @@ static class Program
         // DevExpress görünüm ayarları: tüm formlar aynı temayı kullanır.
         WindowsFormsSettings.EnableFormSkins();
         UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
+        TurkceMetinler.Uygula();
 
         // Formlarda yakalanmayan hatalar uygulamayı kapatmak yerine mesaj olarak gösterilir.
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
