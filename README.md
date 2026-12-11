@@ -19,7 +19,7 @@ yüzdesi** çıkarır. Vaka kapatılınca kapanış raporu üretilir.
 ## Kullanılan Teknolojiler
 
 - Visual Studio 2026, C#, .NET 10 (Windows Forms)
-- DevExpress WinForms 26.1 (Ribbon, GridControl, LookUpEdit, DateEdit; XtraReports *eklenecek*)
+- DevExpress WinForms 26.1 (Ribbon, GridControl, LookUpEdit, DateEdit, XtraReports)
 - SQLite + Entity Framework Core 10 (code-first, migration)
 - Yapay zeka: bulut LLM ile "Vaka Asistanı" *(eklenecek)*
 
@@ -82,6 +82,11 @@ Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe 
 - **Vaka dosyası:** Şüpheliler şüphe yüzdesi çubuklarıyla, deliller puanlarıyla listelenir.
   Bir delil sahte işaretlenince yüzdeler hemen yeniden hesaplanır. Kapanmış vakanın
   dosyası yalnızca okunabilir.
+- **Vaka kapatma:** Dedektif suçluyu seçer (en yüksek yüzdeli şüpheli önceden seçili gelir)
+  ve isteğe bağlı not yazar. Kapanan vaka "Çözüldü" olur ve bir daha değiştirilemez.
+- **Rapor:** Vaka raporu XtraReports ile hazırlanır; önizlemeden yazdırılabilir veya PDF
+  olarak kaydedilebilir. Kapalı vakada kapanış raporu ve "ÇÖZÜLDÜ" damgası, açık vakada
+  ara rapor üretilir.
 - **Delil formu:** Alt bölümü seçilen türe göre değişir (ör. parmak izinde netlik, tanıkta
   ilişki ve görüş mesafesi).
 - **`KayitFormu`:** Ekleme ve düzenleme formlarının temel sınıfı. Geçersiz alanı işaretler
@@ -173,6 +178,6 @@ Proje 9–20 Aralık 2026 arasında aşamalı olarak geliştirilmektedir.
 - [x] İş katmanı ve şüphe hesaplama motoru
 - [x] Ana panel, dedektif ve vaka ekranları
 - [x] Vaka dosyası, şüpheli ve delil ekranları
-- [ ] Vaka kapatma ekranı
-- [ ] Kapanış raporu (PDF)
+- [x] Vaka kapatma ekranı
+- [x] Kapanış raporu (PDF)
 - [ ] Yapay zeka destekli Vaka Asistanı
