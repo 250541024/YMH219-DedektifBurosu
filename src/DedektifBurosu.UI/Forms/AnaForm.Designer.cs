@@ -66,18 +66,18 @@ partial class AnaForm
         ((System.ComponentModel.ISupportInitialize)ribbonControl).BeginInit();
         ((System.ComponentModel.ISupportInitialize)splitListeler).BeginInit();
         ((System.ComponentModel.ISupportInitialize)splitListeler.Panel1).BeginInit();
+        splitListeler.Panel1.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)splitListeler.Panel2).BeginInit();
+        splitListeler.Panel2.SuspendLayout();
+        splitListeler.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)grpVakalar).BeginInit();
+        grpVakalar.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)gridVaka).BeginInit();
         ((System.ComponentModel.ISupportInitialize)viewVaka).BeginInit();
         ((System.ComponentModel.ISupportInitialize)grpDedektifler).BeginInit();
+        grpDedektifler.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)gridDedektif).BeginInit();
         ((System.ComponentModel.ISupportInitialize)viewDedektif).BeginInit();
-        splitListeler.SuspendLayout();
-        splitListeler.Panel1.SuspendLayout();
-        splitListeler.Panel2.SuspendLayout();
-        grpVakalar.SuspendLayout();
-        grpDedektifler.SuspendLayout();
         SuspendLayout();
         // 
         // ribbonControl
@@ -156,9 +156,10 @@ partial class AnaForm
         // 
         // chkTumu
         // 
+        chkTumu.BindableChecked = true;
         chkTumu.Caption = "Tüm Vakalar";
-        chkTumu.Checked = true;
         chkTumu.CheckBoxVisibility = DevExpress.XtraBars.CheckBoxVisibility.BeforeText;
+        chkTumu.Checked = true;
         chkTumu.CheckStyle = DevExpress.XtraBars.BarCheckStyles.Radio;
         chkTumu.GroupIndex = 1;
         chkTumu.Id = 8;
@@ -242,7 +243,13 @@ partial class AnaForm
         splitListeler.FixedPanel = DevExpress.XtraEditors.SplitFixedPanel.Panel2;
         splitListeler.Location = new Point(0, 261);
         splitListeler.Name = "splitListeler";
+        // 
+        // splitListeler.Panel1
+        // 
         splitListeler.Panel1.Controls.Add(grpVakalar);
+        // 
+        // splitListeler.Panel2
+        // 
         splitListeler.Panel2.Controls.Add(grpDedektifler);
         splitListeler.Size = new Size(1200, 509);
         splitListeler.SplitterPosition = 430;
@@ -279,9 +286,8 @@ partial class AnaForm
         viewVaka.OptionsSelection.EnableAppearanceFocusedCell = false;
         viewVaka.OptionsView.ShowGroupPanel = false;
         viewVaka.OptionsView.ShowIndicator = false;
-        viewVaka.CustomDrawEmptyForeground += Yardimcilar.TabloUzantilari.BosListeYazisi;
-        viewVaka.DoubleClick += viewVaka_DoubleClick;
         viewVaka.RowCellStyle += viewVaka_RowCellStyle;
+        viewVaka.DoubleClick += viewVaka_DoubleClick;
         // 
         // colVakaBaslik
         // 
@@ -346,7 +352,6 @@ partial class AnaForm
         colVakaDurum.Name = "colVakaDurum";
         colVakaDurum.Visible = true;
         colVakaDurum.VisibleIndex = 6;
-        colVakaDurum.Width = 75;
         // 
         // grpDedektifler
         // 
@@ -379,7 +384,6 @@ partial class AnaForm
         viewDedektif.OptionsSelection.EnableAppearanceFocusedCell = false;
         viewDedektif.OptionsView.ShowGroupPanel = false;
         viewDedektif.OptionsView.ShowIndicator = false;
-        viewDedektif.CustomDrawEmptyForeground += Yardimcilar.TabloUzantilari.BosListeYazisi;
         viewDedektif.DoubleClick += viewDedektif_DoubleClick;
         // 
         // colDedektifTamAd
@@ -407,7 +411,6 @@ partial class AnaForm
         colDedektifAcikVaka.Name = "colDedektifAcikVaka";
         colDedektifAcikVaka.Visible = true;
         colDedektifAcikVaka.VisibleIndex = 2;
-        colDedektifAcikVaka.Width = 75;
         // 
         // colDedektifKapattigiVaka
         // 
@@ -416,7 +419,6 @@ partial class AnaForm
         colDedektifKapattigiVaka.Name = "colDedektifKapattigiVaka";
         colDedektifKapattigiVaka.Visible = true;
         colDedektifKapattigiVaka.VisibleIndex = 3;
-        colDedektifKapattigiVaka.Width = 75;
         // 
         // AnaForm
         // 
@@ -433,20 +435,20 @@ partial class AnaForm
         StatusBar = ribbonStatusBar;
         Text = "Dedektif Bürosu Vaka Otomasyonu";
         ((System.ComponentModel.ISupportInitialize)ribbonControl).EndInit();
-        ((System.ComponentModel.ISupportInitialize)splitListeler).EndInit();
         ((System.ComponentModel.ISupportInitialize)splitListeler.Panel1).EndInit();
+        splitListeler.Panel1.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)splitListeler.Panel2).EndInit();
+        splitListeler.Panel2.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)splitListeler).EndInit();
+        splitListeler.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)grpVakalar).EndInit();
+        grpVakalar.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)gridVaka).EndInit();
         ((System.ComponentModel.ISupportInitialize)viewVaka).EndInit();
         ((System.ComponentModel.ISupportInitialize)grpDedektifler).EndInit();
+        grpDedektifler.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)gridDedektif).EndInit();
         ((System.ComponentModel.ISupportInitialize)viewDedektif).EndInit();
-        splitListeler.ResumeLayout(false);
-        splitListeler.Panel1.ResumeLayout(false);
-        splitListeler.Panel2.ResumeLayout(false);
-        grpVakalar.ResumeLayout(false);
-        grpDedektifler.ResumeLayout(false);
         ResumeLayout(false);
         PerformLayout();
     }

@@ -37,10 +37,15 @@ public static class TabloUzantilari
     public static bool SatiraTiklandi(this GridView view, EventArgs e) =>
         e is DXMouseEventArgs fare && view.CalcHitInfo(fare.Location).InRow;
 
-    /// <summary>Liste boşken tablonun ortasına açıklama yazar.</summary>
-    public static void BosListeYazisi(object sender, CustomDrawEventArgs e)
+    /// <summary>
+    /// Liste boşken tablonun ortasına açıklama yazılmasını sağlar. Bağlantı formun kodunda
+    /// kurulur; Visual Studio tasarımcısı başka sınıftaki olay metotlarını korumaz.
+    /// </summary>
+    public static void BosListeYazisiGoster(this GridView view) => view.CustomDrawEmptyForeground += BosListeYazisi;
+
+    private static void BosListeYazisi(object? sender, CustomDrawEventArgs e)
     {
-        if (((GridView)sender).DataRowCount > 0)
+        if (sender is not GridView view || view.DataRowCount > 0)
             return;
         e.Appearance.DrawString(e.Cache, "Gösterilecek kayıt yok.", Rectangle.Inflate(e.Bounds, -12, -12));
         e.Handled = true;

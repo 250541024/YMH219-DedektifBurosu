@@ -21,6 +21,8 @@ public partial class VakaDosyasiForm : XtraForm
     public VakaDosyasiForm(VakaServisi servis, int vakaId)
     {
         InitializeComponent();
+        viewSupheli.BosListeYazisiGoster();
+        viewDelil.BosListeYazisiGoster();
         _servis = servis;
         _vaka = servis.Getir(vakaId);
         Goster();

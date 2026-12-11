@@ -184,7 +184,6 @@ partial class VakaDosyasiForm
         viewSupheli.OptionsSelection.EnableAppearanceFocusedCell = false;
         viewSupheli.OptionsView.ShowGroupPanel = false;
         viewSupheli.OptionsView.ShowIndicator = false;
-        viewSupheli.CustomDrawEmptyForeground += Yardimcilar.TabloUzantilari.BosListeYazisi;
         viewSupheli.CustomColumnDisplayText += viewSupheli_CustomColumnDisplayText;
         viewSupheli.DoubleClick += viewSupheli_DoubleClick;
         // 
@@ -328,7 +327,6 @@ partial class VakaDosyasiForm
         viewDelil.OptionsSelection.EnableAppearanceFocusedCell = false;
         viewDelil.OptionsView.ShowGroupPanel = false;
         viewDelil.OptionsView.ShowIndicator = false;
-        viewDelil.CustomDrawEmptyForeground += Yardimcilar.TabloUzantilari.BosListeYazisi;
         viewDelil.RowStyle += viewDelil_RowStyle;
         viewDelil.FocusedRowObjectChanged += viewDelil_FocusedRowObjectChanged;
         viewDelil.DoubleClick += viewDelil_DoubleClick;

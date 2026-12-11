@@ -20,6 +20,8 @@ public partial class AnaForm : RibbonForm
     public AnaForm(BuroYonetimi buro)
     {
         InitializeComponent();
+        viewVaka.BosListeYazisiGoster();
+        viewDedektif.BosListeYazisiGoster();
         _buro = buro;
 
         btnVakaDosya.ImageOptions.SvgImage = Simgeler.VakaDosyasi;
