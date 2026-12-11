@@ -9,6 +9,8 @@ public static class Simgeler
     public static SvgImage VakaDosyasi => Getir("business%20objects/bo_folder");
     public static SvgImage YeniVaka => Getir("outlook%20inspired/new");
     public static SvgImage YeniDedektif => Getir("outlook%20inspired/newemployee");
+    public static SvgImage VakaKapat => Getir("icon%20builder/actions_checkcircled");
+    public static SvgImage Rapor => Getir("outlook%20inspired/customerprofilereport");
     public static SvgImage Duzenle => Getir("dashboards/edit");
     public static SvgImage Sil => Getir("dashboards/delete");
 

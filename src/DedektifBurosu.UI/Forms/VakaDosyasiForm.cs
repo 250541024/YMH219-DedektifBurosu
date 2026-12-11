@@ -2,6 +2,7 @@ using DedektifBurosu.Business.Servisler;
 using DedektifBurosu.Entities.Enums;
 using DedektifBurosu.Entities.Vakalar;
 using DedektifBurosu.UI.Modeller;
+using DedektifBurosu.UI.Raporlar;
 using DedektifBurosu.UI.Yardimcilar;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views.Base;
@@ -49,7 +50,8 @@ public partial class VakaDosyasiForm : XtraForm
         viewDelil.Doldur(_vaka.Deliller.OrderBy(d => d.BulunmaTarihi)
             .Select(d => new DelilSatiri(d)).ToList());
 
-        pnlSupheliButon.Enabled = pnlDelilButon.Enabled = _vaka.AcikMi;
+        pnlSupheliButon.Enabled = pnlDelilButon.Enabled = btnVakaKapat.Enabled = _vaka.AcikMi;
+        btnRapor.Text = _vaka.AcikMi ? "Ara Rapor" : "Kapanış Raporu";
         SahteButonunuAyarla();
     }
 
@@ -74,6 +76,17 @@ public partial class VakaDosyasiForm : XtraForm
 
     private void SahteButonunuAyarla() =>
         btnSahte.Text = viewDelil.GetFocusedRow() is DelilSatiri { SahteMi: true } ? "Sahte Değil" : "Sahte İşaretle";
+
+    // ---------- Vaka işlemleri ----------
+
+    private void btnVakaKapat_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
+    {
+        using var form = new VakaKapatForm(_servis, _vaka);
+        if (form.ShowDialog(this) == DialogResult.OK)
+            Yenile();
+    });
+
+    private void btnRapor_Click(object sender, EventArgs e) => Mesaj.Calistir(() => RaporGosterici.Goster(_vaka));
 
     // ---------- Şüpheli işlemleri ----------
 

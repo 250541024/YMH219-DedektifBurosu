@@ -27,6 +27,8 @@ partial class VakaDosyasiForm
     /// </summary>
     private void InitializeComponent()
     {
+        btnRapor = new DevExpress.XtraEditors.SimpleButton();
+        btnVakaKapat = new DevExpress.XtraEditors.SimpleButton();
         lblBaslik = new DevExpress.XtraEditors.LabelControl();
         lblBilgi = new DevExpress.XtraEditors.LabelControl();
         splitDosya = new DevExpress.XtraEditors.SplitContainerControl();
@@ -78,6 +80,26 @@ partial class VakaDosyasiForm
         grpDeliller.SuspendLayout();
         pnlDelilButon.SuspendLayout();
         SuspendLayout();
+        // 
+        // btnRapor
+        // 
+        btnRapor.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnRapor.Location = new Point(820, 14);
+        btnRapor.Name = "btnRapor";
+        btnRapor.Size = new Size(130, 36);
+        btnRapor.TabIndex = 3;
+        btnRapor.Text = "Rapor";
+        btnRapor.Click += btnRapor_Click;
+        // 
+        // btnVakaKapat
+        // 
+        btnVakaKapat.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnVakaKapat.Location = new Point(958, 14);
+        btnVakaKapat.Name = "btnVakaKapat";
+        btnVakaKapat.Size = new Size(130, 36);
+        btnVakaKapat.TabIndex = 4;
+        btnVakaKapat.Text = "Vakayı Kapat";
+        btnVakaKapat.Click += btnVakaKapat_Click;
         // 
         // lblBaslik
         // 
@@ -394,6 +416,8 @@ partial class VakaDosyasiForm
         AutoScaleDimensions = new SizeF(7F, 16F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(1100, 720);
+        Controls.Add(btnVakaKapat);
+        Controls.Add(btnRapor);
         Controls.Add(splitDosya);
         Controls.Add(lblBilgi);
         Controls.Add(lblBaslik);
@@ -427,6 +451,8 @@ partial class VakaDosyasiForm
 
     #endregion
 
+    private DevExpress.XtraEditors.SimpleButton btnRapor;
+    private DevExpress.XtraEditors.SimpleButton btnVakaKapat;
     private DevExpress.XtraEditors.LabelControl lblBaslik;
     private DevExpress.XtraEditors.LabelControl lblBilgi;
     private DevExpress.XtraEditors.SplitContainerControl splitDosya;

@@ -2,6 +2,7 @@ using DedektifBurosu.Business;
 using DedektifBurosu.Entities.Enums;
 using DedektifBurosu.Entities.Exceptions;
 using DedektifBurosu.UI.Modeller;
+using DedektifBurosu.UI.Raporlar;
 using DedektifBurosu.UI.Yardimcilar;
 using DevExpress.XtraBars;
 using DevExpress.XtraBars.Ribbon;
@@ -28,6 +29,8 @@ public partial class AnaForm : RibbonForm
         btnVakaYeni.ImageOptions.SvgImage = Simgeler.YeniVaka;
         btnDedektifYeni.ImageOptions.SvgImage = Simgeler.YeniDedektif;
         btnVakaDuzenle.ImageOptions.SvgImage = btnDedektifDuzenle.ImageOptions.SvgImage = Simgeler.Duzenle;
+        btnVakaKapat.ImageOptions.SvgImage = Simgeler.VakaKapat;
+        btnVakaRapor.ImageOptions.SvgImage = Simgeler.Rapor;
         btnVakaSil.ImageOptions.SvgImage = btnDedektifSil.ImageOptions.SvgImage = Simgeler.Sil;
     }
 
@@ -104,6 +107,20 @@ public partial class AnaForm : RibbonForm
         form.ShowDialog(this);
         Yenile();
     }
+
+    private void btnVakaKapat_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(() =>
+    {
+        var satir = viewVaka.SeciliSatir<VakaSatiri>("vaka");
+        using var form = new VakaKapatForm(_buro.Vakalar, _buro.Vakalar.Getir(satir.Id));
+        if (form.ShowDialog(this) == DialogResult.OK)
+            Yenile();
+    });
+
+    private void btnVakaRapor_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(() =>
+    {
+        var satir = viewVaka.SeciliSatir<VakaSatiri>("vaka");
+        RaporGosterici.Goster(_buro.Vakalar.Getir(satir.Id));
+    });
 
     private void btnVakaDuzenle_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(VakaDuzenle);
 
