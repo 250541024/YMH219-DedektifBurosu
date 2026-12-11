@@ -21,6 +21,13 @@ public partial class KayitFormu : XtraForm
     /// <summary>Kaydı veritabanına yazar. Geçersiz veride hata fırlatır; form açık kalır.</summary>
     protected virtual void Kaydet() => throw new NotImplementedException();
 
+    /// <summary>Kaydet butonunun yazısı; ör. kapatma formunda "Vakayı Kapat".</summary>
+    protected string KaydetYazisi
+    {
+        get => btnKaydet.Text;
+        set => btnKaydet.Text = value;
+    }
+
     /// <summary>Doğrulama hatasındaki alan adını, yanında uyarı gösterilecek kutuyla eşler.</summary>
     protected void AlanEsle(string alanAdi, BaseEdit kutu) => _alanlar[alanAdi] = kutu;
 

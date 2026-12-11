@@ -1,0 +1,47 @@
+using DedektifBurosu.Business.Servisler;
+using DedektifBurosu.Entities.Exceptions;
+using DedektifBurosu.Entities.Vakalar;
+using DedektifBurosu.UI.Modeller;
+
+namespace DedektifBurosu.UI.Forms;
+
+/// <summary>
+/// Vakayı kapatma formu: dedektif suçluyu seçer ve isteğe bağlı bir kapanış notu yazar.
+/// Kapanan vaka bir daha değiştirilemez.
+/// </summary>
+public partial class VakaKapatForm : KayitFormu
+{
+    private readonly VakaServisi _servis;
+    private readonly int _vakaId;
+
+    public VakaKapatForm(VakaServisi servis, Vaka vaka)
+    {
+        if (!vaka.AcikMi)
+            throw new KapaliVakaException(vaka.Baslik, "kapatma");
+        if (vaka.Supheliler.Count == 0)
+            throw new GecersizIslemException("Vakayı kapatmak için önce şüpheli ekleyin.");
+
+        InitializeComponent();
+        _servis = servis;
+        _vakaId = vaka.Id;
+
+        AlanEsle("Suçlu", cmbSuclu);
+        AlanEsle("Kapanış notu", memoNot);
+
+        // Şüpheliler yüzdeye göre sıralanır; en şüpheli kişi önceden seçili gelir.
+        var supheliler = vaka.Supheliler.OrderByDescending(s => s.SupheYuzdesi).ToList();
+        cmbSuclu.Doldur(supheliler.ConvertAll(s => new Secenek<int>(s.Id, $"{s.TamAd} (%{s.SupheYuzdesi:0.0})")));
+        cmbSuclu.EditValue = supheliler[0].Id;
+
+        KaydetYazisi = "Vakayı Kapat";
+        Text = $"Vakayı Kapat — {vaka.Baslik}";
+    }
+
+    protected override void Kaydet()
+    {
+        if (cmbSuclu.EditValue is not int sucluId)
+            throw new GecersizVeriException("Suçlu", "Suçlu seçilmelidir.");
+
+        _servis.Kapat(_vakaId, sucluId, memoNot.Text);
+    }
+}

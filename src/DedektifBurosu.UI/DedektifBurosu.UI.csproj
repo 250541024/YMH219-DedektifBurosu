@@ -32,6 +32,9 @@
     <Compile Update="Forms\VakaDosyasiForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\VakaKapatForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
   </ItemGroup>
 
   <PropertyGroup>
