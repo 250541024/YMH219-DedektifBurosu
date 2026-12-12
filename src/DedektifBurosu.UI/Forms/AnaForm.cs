@@ -1,5 +1,6 @@
 using System.IO;
 using DedektifBurosu.Business;
+using DedektifBurosu.Business.Bulmacalar;
 using DedektifBurosu.Entities.Enums;
 using DedektifBurosu.Entities.Exceptions;
 using DedektifBurosu.UI.Modeller;
@@ -130,7 +131,15 @@ public partial class AnaForm : RibbonForm
         if (dialog.ShowDialog(this) != DialogResult.OK)
             return;
 
-        int vakaId = _buro.Vakalar.BulmacaYukle(File.ReadAllText(dialog.FileName), dedektif.Id);
+        string json = File.ReadAllText(dialog.FileName);
+
+        // Aynı vaka yanlışlıkla iki kez yüklenmesin; baştan oynamak isteyen yine yükleyebilir.
+        string? baslik = BulmacaDosyasi.Oku(json).Baslik?.Trim();
+        if (_buro.Vakalar.HepsiniGetir().Any(v => v.Baslik == baslik) &&
+            !Mesaj.OnayAl($"\"{baslik}\" vakası listede zaten var.\n\nYine de yeni bir kopyası yüklensin mi?"))
+            return;
+
+        int vakaId = _buro.Vakalar.BulmacaYukle(json, dedektif.Id);
         if (chkCozulen.Checked)
             chkTumu.Checked = true;
         Yenile();
