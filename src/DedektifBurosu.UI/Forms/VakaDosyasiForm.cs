@@ -22,16 +22,27 @@ public partial class VakaDosyasiForm : XtraForm
     private Vaka _vaka;
 
     /// <param name="asistanOlustur">Vaka numarasından yapay zeka asistanı oluşturan metot.</param>
-    public VakaDosyasiForm(VakaServisi servis, Func<int, VakaAsistani> asistanOlustur, int vakaId)
+    /// <param name="olayAnlatiminiGoster">Yeni yüklenen bulmacada olay anlatımı açılışta gösterilir.</param>
+    public VakaDosyasiForm(VakaServisi servis, Func<int, VakaAsistani> asistanOlustur, int vakaId,
+                           bool olayAnlatiminiGoster = false)
     {
+        _olayAnlatiminiGoster = olayAnlatiminiGoster;
         InitializeComponent();
         viewSupheli.BosListeYazisiGoster();
         viewDelil.BosListeYazisiGoster();
         _servis = servis;
         _asistanOlustur = asistanOlustur;
         _vaka = servis.Getir(vakaId);
+        _yuzdeSirasi = colSupheliSupheYuzdesi.VisibleIndex;
+        _puanSirasi = colDelilPuan.VisibleIndex;
         Goster();
     }
+
+    private readonly int _yuzdeSirasi;
+    private readonly int _puanSirasi;
+
+    /// <summary>Açık bir bulmacada yüzdeler ve puanlar gizlenir; oyuncu kendisi karar verir.</summary>
+    private bool YuzdelerGizli => _vaka.BulmacaMi && _vaka.AcikMi;
 
     // ---------- Görüntüleme ----------
 
@@ -45,18 +56,66 @@ public partial class VakaDosyasiForm : XtraForm
     {
         Text = $"Vaka Dosyası — {_vaka.Baslik}";
         lblBaslik.Text = _vaka.Baslik;
+        string sonuc = _vaka.BulmacaDogruCozulduMu switch
+        {
+            true => "   |   Bulmaca: DOĞRU ÇÖZÜLDÜ",
+            false => "   |   Bulmaca: YANLIŞ ÇÖZÜLDÜ",
+            null => _vaka.BulmacaMi ? "   |   BULMACA — satırlara çift tıklayarak okuyun" : ""
+        };
         lblBilgi.Text = $"{_vaka.Tur.GorunenAd()}   |   Açılış: {_vaka.AcilisTarihi:dd.MM.yyyy}   |   " +
                         $"Dedektif: {_vaka.Dedektif?.TamAd ?? "Atanmadı"}   |   Durum: {_vaka.Durum.GorunenAd()}" +
-                        (_vaka.SucluSupheli is null ? "" : $"   |   Suçlu: {_vaka.SucluSupheli.TamAd}");
+                        (_vaka.SucluSupheli is null ? "" : $"   |   Suçlu: {_vaka.SucluSupheli.TamAd}") + sonuc;
 
-        viewSupheli.Doldur(_vaka.Supheliler.OrderByDescending(s => s.SupheYuzdesi)
-            .Select(s => new SupheliSatiri(s)).ToList());
+        SutunGoster(colSupheliSupheYuzdesi, _yuzdeSirasi, !YuzdelerGizli);
+        SutunGoster(colDelilPuan, _puanSirasi, !YuzdelerGizli);
+
+        var supheliler = YuzdelerGizli ? _vaka.Supheliler.OrderBy(s => s.TamAd)
+                                       : _vaka.Supheliler.OrderByDescending(s => s.SupheYuzdesi);
+        viewSupheli.Doldur(supheliler.Select(s => new SupheliSatiri(s)).ToList());
         viewDelil.Doldur(_vaka.Deliller.OrderBy(d => d.BulunmaTarihi)
             .Select(d => new DelilSatiri(d)).ToList());
 
-        pnlSupheliButon.Enabled = pnlDelilButon.Enabled = btnVakaKapat.Enabled = _vaka.AcikMi;
+        pnlSupheliButon.Enabled = _vaka.AcikMi && !_vaka.BulmacaMi;
+        pnlDelilButon.Enabled = btnVakaKapat.Enabled = _vaka.AcikMi;
+        btnDelilYeni.Enabled = btnDelilDuzenle.Enabled = btnDelilSil.Enabled = !_vaka.BulmacaMi;
+        btnVakaKapat.Text = _vaka.BulmacaMi ? "Suçluyu Seç" : "Vakayı Kapat";
+        btnBulmaca.Visible = _vaka.BulmacaMi;
+        btnBulmaca.Text = _vaka.AcikMi ? "Olay Anlatımı" : "Çözüm";
         btnRapor.Text = _vaka.AcikMi ? "Ara Rapor" : "Kapanış Raporu";
         SahteButonunuAyarla();
+        BasligiSigdir();
+    }
+
+    protected override void OnResize(EventArgs e)
+    {
+        base.OnResize(e);
+        // Form kurulurken de çağrılır; o sırada vaka henüz yüklenmemiştir.
+        if (_vaka is not null)
+            BasligiSigdir();
+    }
+
+    /// <summary>Uzun başlık sağdaki butonların altında kalmasın diye yazı boyutu küçültülür.</summary>
+    private void BasligiSigdir()
+    {
+        // Form ekranda değilken Visible her zaman false döner; bu yüzden en soldaki buton hesaplanır.
+        int sag = _vaka.BulmacaMi ? btnBulmaca.Left : btnAsistan.Left;
+        int genislik = sag - lblBaslik.Padding.Left - 16;
+
+        float boyut = 18;
+        while (boyut > 10 && TextRenderer.MeasureText(lblBaslik.Text,
+                   new Font(lblBaslik.Appearance.Font.FontFamily, boyut, FontStyle.Bold)).Width > genislik)
+            boyut -= 1;
+        if (Math.Abs(lblBaslik.Appearance.Font.Size - boyut) > 0.1)
+            lblBaslik.Appearance.Font = new Font(lblBaslik.Appearance.Font.FontFamily, boyut, FontStyle.Bold);
+    }
+
+    private static void SutunGoster(DevExpress.XtraGrid.Columns.GridColumn sutun, int sira, bool gorunsun)
+    {
+        if (sutun.Visible == gorunsun)
+            return;
+        sutun.Visible = gorunsun;
+        if (gorunsun)
+            sutun.VisibleIndex = sira;
     }
 
     /// <summary>Çubuk tam sayıya yuvarladığı için yüzde, ondalığıyla birlikte ayrıca yazılır.</summary>
@@ -86,9 +145,29 @@ public partial class VakaDosyasiForm : XtraForm
     private void btnVakaKapat_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
     {
         using var form = new VakaKapatForm(_servis, _vaka);
-        if (form.ShowDialog(this) == DialogResult.OK)
-            Yenile();
+        if (form.ShowDialog(this) != DialogResult.OK)
+            return;
+        Yenile();
+        BulmacaGosterici.SonucuGoster(this, _vaka);
     });
+
+    /// <summary>Bulmaca açıkken olay anlatımını, kapandıktan sonra çözümü gösterir.</summary>
+    private void btnBulmaca_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
+    {
+        if (_vaka.AcikMi)
+            BulmacaGosterici.OlayAnlatiminiGoster(this, _vaka);
+        else
+            BulmacaGosterici.SonucuGoster(this, _vaka);
+    });
+
+    private readonly bool _olayAnlatiminiGoster;
+
+    protected override void OnShown(EventArgs e)
+    {
+        base.OnShown(e);
+        if (_olayAnlatiminiGoster)
+            BulmacaGosterici.OlayAnlatiminiGoster(this, _vaka);
+    }
 
     private void btnAsistan_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
     {
@@ -129,10 +208,16 @@ public partial class VakaDosyasiForm : XtraForm
         Yenile();
     });
 
+    /// <summary>Açık normal vakada düzenleme, bulmacada veya kapalı vakada okuma penceresi açılır.</summary>
     private void viewSupheli_DoubleClick(object sender, EventArgs e)
     {
-        if (_vaka.AcikMi && viewSupheli.SatiraTiklandi(e))
+        if (!viewSupheli.SatiraTiklandi(e))
+            return;
+        if (_vaka.AcikMi && !_vaka.BulmacaMi)
             Mesaj.Calistir(SupheliDuzenle);
+        else
+            Mesaj.Calistir(() => BulmacaGosterici.SupheliGoster(this,
+                _vaka.Supheliler.First(s => s.Id == viewSupheli.SeciliSatir<SupheliSatiri>("şüpheli").Id)));
     }
 
     // ---------- Delil işlemleri ----------
@@ -175,7 +260,12 @@ public partial class VakaDosyasiForm : XtraForm
 
     private void viewDelil_DoubleClick(object sender, EventArgs e)
     {
-        if (_vaka.AcikMi && viewDelil.SatiraTiklandi(e))
+        if (!viewDelil.SatiraTiklandi(e))
+            return;
+        if (_vaka.AcikMi && !_vaka.BulmacaMi)
             Mesaj.Calistir(DelilDuzenle);
+        else
+            Mesaj.Calistir(() => BulmacaGosterici.DelilGoster(this,
+                _vaka.Deliller.First(d => d.Id == viewDelil.SeciliSatir<DelilSatiri>("delil").Id)));
     }
 }

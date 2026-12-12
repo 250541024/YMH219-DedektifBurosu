@@ -28,6 +28,17 @@ public partial class VakaKapatForm : KayitFormu
         AlanEsle("Suçlu", cmbSuclu);
         AlanEsle("Kapanış notu", memoNot);
 
+        if (vaka.BulmacaMi)
+        {
+            // Bulmacada yüzdeler gösterilmez ve kimse önceden seçilmez; karar oyuncunun.
+            cmbSuclu.Doldur(vaka.Supheliler.OrderBy(s => s.TamAd)
+                .Select(s => new Secenek<int>(s.Id, s.TamAd)).ToList());
+            lblUyari.Text = "Seçiminizden sonra bulmacanın çözümü açıklanır ve vaka kapanır.";
+            KaydetYazisi = "Suçla";
+            Text = $"Suçluyu Seç — {vaka.Baslik}";
+            return;
+        }
+
         // Şüpheliler yüzdeye göre sıralanır; en şüpheli kişi önceden seçili gelir.
         var supheliler = vaka.Supheliler.OrderByDescending(s => s.SupheYuzdesi).ToList();
         cmbSuclu.Doldur(supheliler.ConvertAll(s => new Secenek<int>(s.Id, $"{s.TamAd} (%{s.SupheYuzdesi:0.0})")));

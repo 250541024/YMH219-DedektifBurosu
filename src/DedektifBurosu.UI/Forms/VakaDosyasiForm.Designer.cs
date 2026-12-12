@@ -27,6 +27,7 @@ partial class VakaDosyasiForm
     /// </summary>
     private void InitializeComponent()
     {
+        btnBulmaca = new DevExpress.XtraEditors.SimpleButton();
         btnAsistan = new DevExpress.XtraEditors.SimpleButton();
         btnRapor = new DevExpress.XtraEditors.SimpleButton();
         btnVakaKapat = new DevExpress.XtraEditors.SimpleButton();
@@ -81,6 +82,17 @@ partial class VakaDosyasiForm
         grpDeliller.SuspendLayout();
         pnlDelilButon.SuspendLayout();
         SuspendLayout();
+        // 
+        // btnBulmaca
+        // 
+        btnBulmaca.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnBulmaca.Location = new Point(544, 14);
+        btnBulmaca.Name = "btnBulmaca";
+        btnBulmaca.Size = new Size(130, 36);
+        btnBulmaca.TabIndex = 6;
+        btnBulmaca.Text = "Olay Anlatımı";
+        btnBulmaca.Visible = false;
+        btnBulmaca.Click += btnBulmaca_Click;
         // 
         // btnAsistan
         // 
@@ -427,6 +439,7 @@ partial class VakaDosyasiForm
         AutoScaleDimensions = new SizeF(7F, 16F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(1100, 720);
+        Controls.Add(btnBulmaca);
         Controls.Add(btnAsistan);
         Controls.Add(btnVakaKapat);
         Controls.Add(btnRapor);
@@ -463,6 +476,7 @@ partial class VakaDosyasiForm
 
     #endregion
 
+    private DevExpress.XtraEditors.SimpleButton btnBulmaca;
     private DevExpress.XtraEditors.SimpleButton btnAsistan;
     private DevExpress.XtraEditors.SimpleButton btnRapor;
     private DevExpress.XtraEditors.SimpleButton btnVakaKapat;

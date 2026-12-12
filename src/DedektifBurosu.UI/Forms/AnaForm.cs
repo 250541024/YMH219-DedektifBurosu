@@ -1,3 +1,4 @@
+using System.IO;
 using DedektifBurosu.Business;
 using DedektifBurosu.Entities.Enums;
 using DedektifBurosu.Entities.Exceptions;
@@ -31,6 +32,7 @@ public partial class AnaForm : RibbonForm
         btnVakaDuzenle.ImageOptions.SvgImage = btnDedektifDuzenle.ImageOptions.SvgImage = Simgeler.Duzenle;
         btnVakaKapat.ImageOptions.SvgImage = Simgeler.VakaKapat;
         btnVakaRapor.ImageOptions.SvgImage = Simgeler.Rapor;
+        btnBulmacaYukle.ImageOptions.SvgImage = Simgeler.Bulmaca;
         btnVakaSil.ImageOptions.SvgImage = btnDedektifSil.ImageOptions.SvgImage = Simgeler.Sil;
     }
 
@@ -100,20 +102,50 @@ public partial class AnaForm : RibbonForm
     private void btnVakaDosya_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(DosyayiAc);
 
     /// <summary>Vakanın şüpheli ve delillerini gösteren dosyayı açar; kapalı vakada salt okunurdur.</summary>
-    private void DosyayiAc()
+    private void DosyayiAc() => DosyayiAc(viewVaka.SeciliSatir<VakaSatiri>("vaka").Id);
+
+    private void DosyayiAc(int vakaId, bool olayAnlatiminiGoster = false)
     {
-        var satir = viewVaka.SeciliSatir<VakaSatiri>("vaka");
-        using var form = new VakaDosyasiForm(_buro.Vakalar, _buro.AsistanOlustur, satir.Id);
+        using var form = new VakaDosyasiForm(_buro.Vakalar, _buro.AsistanOlustur, vakaId, olayAnlatiminiGoster);
         form.ShowDialog(this);
         Yenile();
     }
+
+    /// <summary>
+    /// JSON dosyasından bulmaca vakası yükler. Bulmacayı sağdaki listede seçili dedektif
+    /// çözer; yüklenen vakanın dosyası olay anlatımıyla birlikte hemen açılır.
+    /// </summary>
+    private void btnBulmacaYukle_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(() =>
+    {
+        if (viewDedektif.DataRowCount == 0)
+            throw new GecersizIslemException("Bulmaca yüklemek için önce bir dedektif ekleyin.");
+        var dedektif = viewDedektif.SeciliSatir<DedektifSatiri>("dedektif (bulmacayı çözecek kişi)");
+
+        using var dialog = new OpenFileDialog
+        {
+            Title = "Bulmaca Dosyası Seç",
+            Filter = "Bulmaca dosyası (*.json)|*.json",
+            InitialDirectory = Path.Combine(AppContext.BaseDirectory, "Bulmacalar")
+        };
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+            return;
+
+        int vakaId = _buro.Vakalar.BulmacaYukle(File.ReadAllText(dialog.FileName), dedektif.Id);
+        if (chkCozulen.Checked)
+            chkTumu.Checked = true;
+        Yenile();
+        viewVaka.SatiraGit(vakaId);
+        DosyayiAc(vakaId, olayAnlatiminiGoster: true);
+    });
 
     private void btnVakaKapat_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(() =>
     {
         var satir = viewVaka.SeciliSatir<VakaSatiri>("vaka");
         using var form = new VakaKapatForm(_buro.Vakalar, _buro.Vakalar.Getir(satir.Id));
-        if (form.ShowDialog(this) == DialogResult.OK)
-            Yenile();
+        if (form.ShowDialog(this) != DialogResult.OK)
+            return;
+        Yenile();
+        BulmacaGosterici.SonucuGoster(this, _buro.Vakalar.Getir(satir.Id));
     });
 
     private void btnVakaRapor_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(() =>

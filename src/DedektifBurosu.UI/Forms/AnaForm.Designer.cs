@@ -35,6 +35,7 @@ partial class AnaForm
         btnVakaSil = new DevExpress.XtraBars.BarButtonItem();
         btnVakaKapat = new DevExpress.XtraBars.BarButtonItem();
         btnVakaRapor = new DevExpress.XtraBars.BarButtonItem();
+        btnBulmacaYukle = new DevExpress.XtraBars.BarButtonItem();
         btnDedektifYeni = new DevExpress.XtraBars.BarButtonItem();
         btnDedektifDuzenle = new DevExpress.XtraBars.BarButtonItem();
         btnDedektifSil = new DevExpress.XtraBars.BarButtonItem();
@@ -86,9 +87,9 @@ partial class AnaForm
         // 
         ribbonControl.EmptyAreaImageOptions.ImagePadding = new Padding(30, 32, 30, 32);
         ribbonControl.ExpandCollapseItem.Id = 0;
-        ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, barStaticDurum, btnVakaDosya, btnVakaYeni, btnVakaDuzenle, btnVakaSil, btnDedektifYeni, btnDedektifDuzenle, btnDedektifSil, chkTumu, chkAcik, chkCozulen, btnVakaKapat, btnVakaRapor });
+        ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, barStaticDurum, btnVakaDosya, btnVakaYeni, btnVakaDuzenle, btnVakaSil, btnDedektifYeni, btnDedektifDuzenle, btnDedektifSil, chkTumu, chkAcik, chkCozulen, btnVakaKapat, btnVakaRapor, btnBulmacaYukle });
         ribbonControl.Location = new Point(0, 0);
-        ribbonControl.MaxItemId = 14;
+        ribbonControl.MaxItemId = 15;
         ribbonControl.Name = "ribbonControl";
         ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPageBuro });
         ribbonControl.Size = new Size(1200, 193);
@@ -139,6 +140,14 @@ partial class AnaForm
         btnVakaRapor.Name = "btnVakaRapor";
         btnVakaRapor.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
         btnVakaRapor.ItemClick += btnVakaRapor_ItemClick;
+        // 
+        // btnBulmacaYukle
+        // 
+        btnBulmacaYukle.Caption = "Bulmaca Yükle";
+        btnBulmacaYukle.Id = 14;
+        btnBulmacaYukle.Name = "btnBulmacaYukle";
+        btnBulmacaYukle.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+        btnBulmacaYukle.ItemClick += btnBulmacaYukle_ItemClick;
         // 
         // btnVakaSil
         // 
@@ -218,6 +227,7 @@ partial class AnaForm
         ribbonPageGroupVaka.ItemLinks.Add(btnVakaSil);
         ribbonPageGroupVaka.ItemLinks.Add(btnVakaKapat, true);
         ribbonPageGroupVaka.ItemLinks.Add(btnVakaRapor);
+        ribbonPageGroupVaka.ItemLinks.Add(btnBulmacaYukle, true);
         ribbonPageGroupVaka.Name = "ribbonPageGroupVaka";
         ribbonPageGroupVaka.Text = "Vakalar";
         // 
@@ -483,6 +493,7 @@ partial class AnaForm
     private DevExpress.XtraBars.BarButtonItem btnVakaSil;
     private DevExpress.XtraBars.BarButtonItem btnVakaKapat;
     private DevExpress.XtraBars.BarButtonItem btnVakaRapor;
+    private DevExpress.XtraBars.BarButtonItem btnBulmacaYukle;
     private DevExpress.XtraBars.BarButtonItem btnDedektifYeni;
     private DevExpress.XtraBars.BarButtonItem btnDedektifDuzenle;
     private DevExpress.XtraBars.BarButtonItem btnDedektifSil;

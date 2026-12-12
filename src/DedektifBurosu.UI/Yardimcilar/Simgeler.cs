@@ -12,6 +12,7 @@ public static class Simgeler
     public static SvgImage VakaKapat => Getir("icon%20builder/actions_checkcircled");
     public static SvgImage Rapor => Getir("outlook%20inspired/customerprofilereport");
     public static SvgImage Duzenle => Getir("dashboards/edit");
+    public static SvgImage Bulmaca => Getir("find/find");
     public static SvgImage Sil => Getir("dashboards/delete");
 
     private static SvgImage Getir(string ad) => ImageResourceCache.Default.GetSvgImage($"svgimages/{ad}.svg");

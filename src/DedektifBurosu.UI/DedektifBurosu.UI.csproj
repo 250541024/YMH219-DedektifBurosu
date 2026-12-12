@@ -38,6 +38,14 @@
     <Compile Update="Forms\VakaAsistaniForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\OkumaForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+
+  <!-- Hazır bulmaca dosyaları programın yanındaki Bulmacalar klasörüne kopyalanır. -->
+  <ItemGroup>
+    <None Include="..\..\bulmacalar\*.json" Link="Bulmacalar\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <PropertyGroup>

@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using DedektifBurosu.Entities.Deliller;
 using DedektifBurosu.Entities.Enums;
 using DedektifBurosu.Entities.Vakalar;
 using DevExpress.Drawing;
@@ -48,25 +49,69 @@ public class VakaRaporu : XtraReport
             icerik.Controls.Add(Damga());
         }
 
+        // Açık bulmacada yüzdeler ve puanlar yazılmaz; rapor oyuncuya okuma kâğıdı olarak verilebilir.
+        bool yuzdelerGizli = vaka.BulmacaMi && vaka.AcikMi;
+        if (vaka.Bulmaca is not null)
+        {
+            _y += 16;
+            Yaz(icerik, "OLAY ANLATIMI", 11, bold: true);
+            Yaz(icerik, vaka.Bulmaca.OlayAnlatimi);
+        }
+
         _y += 16;
         Yaz(icerik, "ŞÜPHELİLER", 11, bold: true);
-        Tablo(icerik, new[] { "Ad Soyad", "Yaş", "Motivasyon", "Alibi", "Şüphe" }, new float[] { 150, 45, 377, 70, 85 },
-            vaka.Supheliler.OrderByDescending(s => s.SupheYuzdesi).Select(s => new[]
-            {
-                s.TamAd, s.Yas.ToString(), s.Motivasyon, s.AlibiVarMi ? "Var" : "Yok", $"%{s.SupheYuzdesi:0.0}"
-            }));
+        var supheliler = yuzdelerGizli ? vaka.Supheliler.OrderBy(s => s.TamAd)
+                                       : vaka.Supheliler.OrderByDescending(s => s.SupheYuzdesi);
+        if (yuzdelerGizli)
+            Tablo(icerik, new[] { "Ad Soyad", "Yaş", "Motivasyon", "Alibi" }, new float[] { 150, 45, 462, 70 },
+                supheliler.Select(s => new[] { s.TamAd, s.Yas.ToString(), s.Motivasyon, s.AlibiVarMi ? "Var" : "Yok" }));
+        else
+            Tablo(icerik, new[] { "Ad Soyad", "Yaş", "Motivasyon", "Alibi", "Şüphe" }, new float[] { 150, 45, 377, 70, 85 },
+                supheliler.Select(s => new[]
+                {
+                    s.TamAd, s.Yas.ToString(), s.Motivasyon, s.AlibiVarMi ? "Var" : "Yok", $"%{s.SupheYuzdesi:0.0}"
+                }));
 
         _y += 16;
         Yaz(icerik, "DELİLLER", 11, bold: true);
         // Her delil kendi özetini yazar (Ozetle): tür adı ve türe özel ayrıntılar delilden gelir.
-        Tablo(icerik, new[] { "Delil", "İlgili şüpheli", "Puan" }, new float[] { 502, 160, 65 },
-            vaka.Deliller.OrderBy(d => d.BulunmaTarihi).Select(d => new[]
-            {
-                d.SahteMi ? $"[SAHTE] {d.Ozetle()}" : d.Ozetle(), d.Supheli?.TamAd ?? "İlişkisiz", $"{d.EtkinGuvenilirlik:0}"
-            }));
+        var deliller = vaka.Deliller.OrderBy(d => d.BulunmaTarihi).ToList();
+        string Ozet(Delil d) => d.SahteMi ? $"[SAHTE] {d.Ozetle()}" : d.Ozetle();
+        if (yuzdelerGizli)
+            Tablo(icerik, new[] { "Delil", "İlgili şüpheli" }, new float[] { 567, 160 },
+                deliller.Select(d => new[] { Ozet(d), d.Supheli?.TamAd ?? "İlişkisiz" }));
+        else
+            Tablo(icerik, new[] { "Delil", "İlgili şüpheli", "Puan" }, new float[] { 502, 160, 65 },
+                deliller.Select(d => new[] { Ozet(d), d.Supheli?.TamAd ?? "İlişkisiz", $"{d.EtkinGuvenilirlik:0}" }));
 
-        _y += 16;
-        Yaz(icerik, "Not: Şüphe yüzdeleri basit bir puanlama modeliyle hesaplanmıştır, adli bir model değildir.", 7.5f);
+        // Bulmacada tanık ifadeleri çözümün parçasıdır; tam metinleri yazılır.
+        if (vaka.BulmacaMi)
+        {
+            _y += 16;
+            Yaz(icerik, "TANIK İFADELERİ", 11, bold: true);
+            foreach (var tanik in deliller.OfType<TanikIfadesi>())
+            {
+                _y += 6;
+                Yaz(icerik, $"{tanik.TanikAdi} (ilgili şüpheli: {tanik.Supheli?.TamAd ?? "yok"}, " +
+                            $"ilişki: {tanik.Iliski.GorunenAd()}, {tanik.GorusMesafesiMetre:0} m)", bold: true);
+                Yaz(icerik, $"\"{tanik.Ifade}\"");
+            }
+        }
+
+        if (vaka.Bulmaca is not null && vaka.CozumGorunurMu)
+        {
+            string gercek = vaka.Supheliler.FirstOrDefault(s => s.Id == vaka.Bulmaca.GercekSucluId)?.TamAd ?? "bilinmiyor";
+            _y += 16;
+            Yaz(icerik, vaka.BulmacaDogruCozulduMu == true ? $"BULMACA DOĞRU ÇÖZÜLDÜ — gerçek suçlu {gercek}"
+                                                           : $"BULMACA YANLIŞ ÇÖZÜLDÜ — gerçek suçlu {gercek}", 11, bold: true);
+            Yaz(icerik, vaka.Bulmaca.CozumAciklamasi);
+        }
+
+        if (!yuzdelerGizli)
+        {
+            _y += 16;
+            Yaz(icerik, "Not: Şüphe yüzdeleri basit bir puanlama modeliyle hesaplanmıştır, adli bir model değildir.", 7.5f);
+        }
         icerik.HeightF = _y;
     }
 

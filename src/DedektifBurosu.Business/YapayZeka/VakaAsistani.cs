@@ -35,6 +35,25 @@ public class VakaAsistani
         DEĞERLENDİRME: Şu anki bilgilere göre en güçlü şüpheliyi ve nedenini belirt; kesin olmadığını vurgula.
         """;
 
+    /// <summary>Açık bulmacada eklenen kurallar: asistan oyunu bozmamalı.</summary>
+    private const string BulmacaTalimati = """
+
+        BU VAKA BİR BULMACA OYUNUDUR. Oyuncu suçluyu kendisi bulmaya çalışıyor.
+        - Suçlunun kim olduğunu ASLA söyleme, ima etme veya şüphelileri olasılığa göre sıralama.
+          Oyuncu suçluyu doğrudan sorarsa "Bunu sizin bulmanız gerekiyor" de ve bir ipucu ver;
+          bunu yalnızca böyle bir soruda söyle.
+        - Bir şüpheliyi aklama veya suçlama yerine, hangi ayrıntılara ve hangi ifadelerle
+          belgelerin birlikte okunması gerektiğine dikkat çek.
+        - Saat, yer ve kimin neyi bildiği gibi ayrıntıları karşılaştırmayı öner.
+        - Kısa yaz; en fazla 120 kelime.
+        """;
+
+    private const string IpucuIstegi = """
+        Suçluyu söylemeden, oyuncunun dikkat etmesi gereken 3 ipucu ver. Her ipucu, birlikte
+        okunması gereken iki bilgiye işaret etsin (örneğin bir ifade ile bir belge). İpuçlarını
+        "- " ile maddeler halinde yaz.
+        """;
+
     private readonly IYapayZekaServisi _servis;
     private readonly string _vakaMetni;
     private readonly List<SohbetMesaji> _gecmis = new();
@@ -43,10 +62,17 @@ public class VakaAsistani
     {
         _servis = servis;
         _vakaMetni = VakaMetni(vaka);
+        IpucuModu = vaka.BulmacaMi && vaka.AcikMi;
     }
 
-    /// <summary>Vakanın genel değerlendirmesini ister.</summary>
-    public Task<string> AnalizEtAsync(CancellationToken iptal = default) => SorAsync(AnalizIstegi, iptal);
+    /// <summary>Açık bulmacada asistan suçluyu söylemez, yalnızca ipucu verir.</summary>
+    public bool IpucuModu { get; }
+
+    private string Talimat => IpucuModu ? SistemTalimati + BulmacaTalimati : SistemTalimati;
+
+    /// <summary>Vakanın genel değerlendirmesini, bulmacada ise ipuçlarını ister.</summary>
+    public Task<string> AnalizEtAsync(CancellationToken iptal = default) =>
+        SorAsync(IpucuModu ? IpucuIstegi : AnalizIstegi, iptal);
 
     /// <summary>
     /// Dedektifin sorusunu gönderir. Önceki soru ve yanıtlar da gönderilir; böylece
@@ -61,7 +87,7 @@ public class VakaAsistani
         string mesaj = _gecmis.Count == 0 ? $"VAKA DOSYASI\n{_vakaMetni}\n\nİSTEK\n{soru.Trim()}" : soru.Trim();
         var gonderilecek = new List<SohbetMesaji>(_gecmis) { new(true, mesaj) };
 
-        string yanit = Temizle(await _servis.YanitAlAsync(SistemTalimati, gonderilecek, iptal));
+        string yanit = Temizle(await _servis.YanitAlAsync(Talimat, gonderilecek, iptal));
 
         // Geçmişe yalnızca yanıt gelince eklenir; hata olursa soru tekrar sorulabilir.
         _gecmis.Add(new SohbetMesaji(true, mesaj));
@@ -69,9 +95,13 @@ public class VakaAsistani
         return yanit;
     }
 
-    /// <summary>Vakayı modelin okuyacağı düz metne çevirir.</summary>
+    /// <summary>
+    /// Vakayı modelin okuyacağı düz metne çevirir. Açık bulmacada çözüm ve şüphe yüzdeleri
+    /// metne hiç girmez; böylece asistan cevabı bilmez ve oyuncuya kopya veremez.
+    /// </summary>
     public static string VakaMetni(Vaka vaka)
     {
+        bool yuzdelerGizli = vaka.BulmacaMi && vaka.AcikMi;
         var sb = new StringBuilder();
         sb.AppendLine($"Başlık: {vaka.Baslik}");
         sb.AppendLine($"Tür: {vaka.Tur.GorunenAd()}");
@@ -85,18 +115,29 @@ public class VakaAsistani
                 sb.AppendLine($"Kapanış notu: {vaka.KapanisNotu}");
         }
 
+        if (vaka.Bulmaca is not null)
+        {
+            sb.AppendLine();
+            sb.AppendLine("OLAY ANLATIMI");
+            sb.AppendLine(vaka.Bulmaca.OlayAnlatimi);
+        }
+
         sb.AppendLine();
         sb.AppendLine("ŞÜPHELİLER");
-        foreach (var s in vaka.Supheliler.OrderByDescending(s => s.SupheYuzdesi))
+        var supheliler = yuzdelerGizli ? vaka.Supheliler.OrderBy(s => s.TamAd)
+                                       : vaka.Supheliler.OrderByDescending(s => s.SupheYuzdesi);
+        foreach (var s in supheliler)
             sb.AppendLine($"- {s.TamAd}, {s.Yas} yaşında. Motivasyon: {s.Motivasyon.TrimEnd('.')}. " +
-                          $"Alibi: {(s.AlibiVarMi ? "doğrulanmış alibisi var" : "yok")}. Şüphe yüzdesi: %{s.SupheYuzdesi:0.0}");
+                          $"Alibi: {(s.AlibiVarMi ? "alibisi olduğunu söylüyor" : "yok")}." +
+                          (yuzdelerGizli ? "" : $" Şüphe yüzdesi: %{s.SupheYuzdesi:0.0}"));
 
         sb.AppendLine();
         sb.AppendLine("DELİLLER");
         foreach (var d in vaka.Deliller.OrderBy(d => d.BulunmaTarihi))
         {
             sb.Append($"- {d.Ozetle()}. Bulunma: {d.BulunmaTarihi:dd.MM.yyyy}. " +
-                      $"İlgili şüpheli: {d.Supheli?.TamAd ?? "yok"}. Güvenilirlik puanı: {d.EtkinGuvenilirlik:0}/100.");
+                      $"İlgili şüpheli: {d.Supheli?.TamAd ?? "yok"}." +
+                      (yuzdelerGizli ? "" : $" Güvenilirlik puanı: {d.EtkinGuvenilirlik:0}/100."));
             if (d.SahteMi)
                 sb.Append(" DEDEKTİF BU DELİLİ SAHTE OLARAK İŞARETLEDİ.");
             if (d is TanikIfadesi tanik)
@@ -104,9 +145,22 @@ public class VakaAsistani
             sb.AppendLine();
         }
 
-        sb.AppendLine();
-        sb.AppendLine("Puanlama: Şüphelinin skoru ona bağlı delillerin puan toplamıdır; alibisi varsa yarıya iner, " +
-                      "sahte delil 0 puan alır. Şüphe yüzdesi bu skorların oranıdır.");
+        if (!yuzdelerGizli)
+        {
+            sb.AppendLine();
+            sb.AppendLine("Puanlama: Şüphelinin skoru ona bağlı delillerin puan toplamıdır; alibisi varsa yarıya iner, " +
+                          "sahte delil 0 puan alır. Şüphe yüzdesi bu skorların oranıdır.");
+        }
+
+        // Bulmaca kapandıysa çözüm artık gizli değildir; asistan oyuncuya açıklayabilir.
+        if (vaka.Bulmaca is not null && vaka.CozumGorunurMu)
+        {
+            string gercek = vaka.Supheliler.FirstOrDefault(s => s.Id == vaka.Bulmaca.GercekSucluId)?.TamAd ?? "bilinmiyor";
+            sb.AppendLine();
+            sb.AppendLine($"BULMACANIN GERÇEK ÇÖZÜMÜ (oyun bitti): Gerçek suçlu {gercek}.");
+            sb.AppendLine(vaka.Bulmaca.CozumAciklamasi);
+        }
+
         return sb.ToString();
     }
 
