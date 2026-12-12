@@ -41,6 +41,16 @@ public class VakaYapilandirmasi : IEntityTypeConfiguration<Vaka>
                .HasForeignKey(v => v.SucluSupheliId)
                .OnDelete(DeleteBehavior.SetNull);
 
+        // Bulmaca bilgileri ayrı tablo yerine Vakalar tablosunun sütunlarında durur;
+        // normal vakalarda bu sütunlar boştur.
+        builder.OwnsOne(v => v.Bulmaca, b =>
+        {
+            b.Property(x => x.OlayAnlatimi).HasColumnName("BulmacaOlayAnlatimi").HasMaxLength(5000);
+            b.Property(x => x.GercekSucluId).HasColumnName("BulmacaGercekSucluId");
+            b.Property(x => x.CozumAciklamasi).HasColumnName("BulmacaCozumAciklamasi").HasMaxLength(5000);
+            b.Property(x => x.CozumYolu).HasColumnName("BulmacaCozumYolu").HasMaxLength(5000);
+        });
+
         builder.Navigation(v => v.Supheliler).UsePropertyAccessMode(PropertyAccessMode.Field);
         builder.Navigation(v => v.Deliller).UsePropertyAccessMode(PropertyAccessMode.Field);
     }

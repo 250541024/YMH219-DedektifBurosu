@@ -1,3 +1,4 @@
+using DedektifBurosu.Business.Bulmacalar;
 using DedektifBurosu.Business.Hesaplama;
 using DedektifBurosu.DataAccess;
 using DedektifBurosu.DataAccess.Repositories;
@@ -73,6 +74,28 @@ public class VakaServisi : ServisTabani
     public void Kapat(int vakaId, int sucluSupheliId, string? not = null) =>
         Degistir(vakaId, (_, vaka) => vaka.Kapat(SupheliBul(vaka, sucluSupheliId), not));
 
+    // ---------- Bulmaca ----------
+
+    /// <summary>
+    /// JSON bulmaca dosyasından yeni bir bulmaca vakası oluşturur ve numarasını döndürür.
+    /// Gerçek suçlu, şüpheliler numara aldıktan sonra atanabildiği için iki adımda
+    /// kaydedilir; ikisi tek işlemdir, hata olursa hiçbir şey kaydedilmez.
+    /// </summary>
+    public int BulmacaYukle(string json, int dedektifId) => Calistir(db =>
+    {
+        var dosya = BulmacaDosyasi.Oku(json);
+        var (vaka, gercekSuclu, bulmaca) = dosya.Olustur(DedektifBul(db, dedektifId));
+
+        using var islem = db.Database.BeginTransaction();
+        var repo = new VakaRepository(db);
+        repo.Ekle(vaka);
+        repo.Kaydet();
+        vaka.BulmacaYap(bulmaca, gercekSuclu);
+        repo.Kaydet();
+        islem.Commit();
+        return vaka.Id;
+    });
+
     // ---------- Şüpheliler ----------
 
     public void SupheliEkle(int vakaId, Supheli supheli) =>
@@ -84,6 +107,7 @@ public class VakaServisi : ServisTabani
         {
             if (!vaka.AcikMi)
                 throw new KapaliVakaException(vaka.Baslik, "şüpheli güncelleme");
+            vaka.BulmacaDegistirilemez("şüpheli güncelleme");
 
             var supheli = SupheliBul(vaka, supheliId);
             supheli.Ad = ad;

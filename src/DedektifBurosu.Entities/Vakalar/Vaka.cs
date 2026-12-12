@@ -72,6 +72,17 @@ public class Vaka : IVarlik, IRaporlanabilir
 
     public bool AcikMi => Durum == VakaDurumu.Acik;
 
+    /// <summary>Bulmaca vakasıysa olay anlatımı ve gizli çözüm; normal vakada boştur.</summary>
+    public BulmacaBilgisi? Bulmaca { get; private set; }
+
+    public bool BulmacaMi => Bulmaca is not null;
+
+    /// <summary>Kapanmış bulmacada oyuncunun doğru suçluyu seçip seçmediği; diğer durumlarda boş.</summary>
+    public bool? BulmacaDogruCozulduMu => BulmacaMi && !AcikMi ? Bulmaca!.DogruMu(SucluSupheliId) : null;
+
+    /// <summary>Kapanmış bir bulmacada çözüm gösterilebilir; açıkken gizli kalır.</summary>
+    public bool CozumGorunurMu => BulmacaMi && !AcikMi;
+
     protected Vaka() { }
 
     public Vaka(string baslik, VakaTuru tur, DateTime acilisTarihi, Dedektif? dedektif = null)
@@ -96,12 +107,36 @@ public class Vaka : IVarlik, IRaporlanabilir
         dedektif.VakaAta(this);
     }
 
+    // ---------- Bulmaca ----------
+
+    /// <summary>
+    /// Vakayı bulmacaya çevirir. Gerçek suçlu vakanın kayıtlı bir şüphelisi olmalıdır.
+    /// Bundan sonra şüpheli ve delil listesi değiştirilemez; oyuncu yalnızca delilleri
+    /// sahte işaretleyebilir.
+    /// </summary>
+    public void BulmacaYap(BulmacaBilgisi bulmaca, Supheli gercekSuclu)
+    {
+        ArgumentNullException.ThrowIfNull(bulmaca);
+        ArgumentNullException.ThrowIfNull(gercekSuclu);
+        AcikOlmali("bulmaca oluşturma");
+        if (BulmacaMi)
+            throw new GecersizIslemException("Bu vaka zaten bir bulmaca.");
+        if (!_supheliler.Contains(gercekSuclu))
+            throw new GecersizIslemException($"{gercekSuclu.TamAd} bu vakanın şüphelisi değil.");
+        if (gercekSuclu.Id == 0)
+            throw new GecersizIslemException("Gerçek suçlu, şüpheliler kaydedildikten sonra atanabilir.");
+
+        bulmaca.GercekSucluyuAta(gercekSuclu.Id);
+        Bulmaca = bulmaca;
+    }
+
     // ---------- Şüpheliler ----------
 
     public void SupheliEkle(Supheli supheli)
     {
         ArgumentNullException.ThrowIfNull(supheli);
         AcikOlmali("şüpheli ekleme");
+        BulmacaDegistirilemez("şüpheli ekleme");
 
         if (_supheliler.Contains(supheli))
             throw new GecersizIslemException($"{supheli.TamAd} zaten bu vakanın şüphelisi.");
@@ -114,6 +149,7 @@ public class Vaka : IVarlik, IRaporlanabilir
     public void SupheliCikar(Supheli supheli)
     {
         AcikOlmali("şüpheli çıkarma");
+        BulmacaDegistirilemez("şüpheli çıkarma");
         if (!_supheliler.Remove(supheli))
             throw new GecersizIslemException($"{supheli.TamAd} bu vakanın şüphelisi değil.");
 
@@ -128,6 +164,7 @@ public class Vaka : IVarlik, IRaporlanabilir
     {
         ArgumentNullException.ThrowIfNull(delil);
         AcikOlmali("delil ekleme");
+        BulmacaDegistirilemez("delil ekleme");
         SupheliBuVakadanOlmali(ilgiliSupheli);
 
         if (_deliller.Contains(delil))
@@ -141,6 +178,7 @@ public class Vaka : IVarlik, IRaporlanabilir
     public void DelilCikar(Delil delil)
     {
         AcikOlmali("delil çıkarma");
+        BulmacaDegistirilemez("delil çıkarma");
         if (!_deliller.Remove(delil))
             throw new GecersizIslemException("Bu delil bu vakaya ait değil.");
 
@@ -151,6 +189,7 @@ public class Vaka : IVarlik, IRaporlanabilir
     public void DelilIliskilendir(Delil delil, Supheli? supheli)
     {
         AcikOlmali("delil ilişkilendirme");
+        BulmacaDegistirilemez("delil ilişkilendirme");
         DelilBuVakadanOlmali(delil);
         SupheliBuVakadanOlmali(supheli);
         delil.SupheliyeBagla(supheli);
@@ -238,6 +277,13 @@ public class Vaka : IVarlik, IRaporlanabilir
     {
         if (!AcikMi)
             throw new KapaliVakaException(Baslik, islem);
+    }
+
+    /// <summary>Bulmacanın şüphelileri ve delilleri oyunun parçasıdır; değiştirilemez.</summary>
+    public void BulmacaDegistirilemez(string islem)
+    {
+        if (BulmacaMi)
+            throw new GecersizIslemException($"Bulmaca vakasında {islem} yapılamaz; vaka olduğu gibi çözülmelidir.");
     }
 
     private void SupheliBuVakadanOlmali(Supheli? supheli)

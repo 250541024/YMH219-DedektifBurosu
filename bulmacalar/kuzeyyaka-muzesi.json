@@ -1,0 +1,178 @@
+{
+  "baslik": "Kuzeyyaka Müzesinde Kayıp Yıldız Pusulası",
+  "tur": "Hırsızlık",
+  "acilisTarihi": "20.11.2026",
+  "olayAnlatimi": "Akçalı'daki Kuzeyyaka Denizcilik ve Saat Müzesi, 19.11.2026 akşamı seçkin davetlilerin katıldığı özel bir ön gösterime ev sahipliği yaptı. Gecenin en değerli parçası, 19. yüzyıldan kalma, mavi mineli kadranı ve pirinç kasasıyla tanınan eşsiz deniz kronometresi \"Yıldız Pusulası\"ydı. Kronometre, Doğu Galerisi'nin tam ortasındaki elektronik kilitli cam vitrinde sergileniyordu.\n\nSaat 20.00'de akşam yemeği arası verildi. Güvenlik Amiri Orhan Kutlu, Doğu Galerisi'ndeki vitrini son kez kontrol edip Yıldız Pusulası'nın yerinde olduğunu doğruladıktan sonra galerinin ana kapısını kilitledi. Davetliler ve müze yöneticileri, hemen yandaki Avlu Salonu'na geçerek masalarına oturdu. Avlu Salonu'nun iki çıkışı bulunuyordu: batı yönündeki Batı Fuayesi ile doğu yönündeki, Arşiv Odası, Restorasyon Odası ve Doğu Galerisi'nin arka kapısına bağlanan Bakım Koridoru.\n\nSaat 20.30'da kurdele kesimi için Doğu Galerisi'nin kapıları yeniden açıldığında Müze Müdürü Haluk Erdem büyük bir şok yaşadı. Vitrinin camı kırılmamış, herhangi bir zorlama izi bırakılmamıştı; ancak kadife yastığın üzerindeki Yıldız Pusulası kayıptı. Müdür Erdem, panik çıkmaması için olayın ayrıntılarını kesinlikle gizli tuttu. Saat 20.31'de hoparlörlerden yalnızca \"teknik ve güvenlik kaynaklı bir sorun nedeniyle sergi açılışının iptal edildiği\" duyuruldu; neyin çalındığı ya da vitrinin nasıl açıldığı kimseyle paylaşılmadı.\n\nMüze binasında o akşam beş kişinin olayla doğrudan ya da dolaylı bağlantısı olabileceği değerlendirildi: Gümüş çerçeveli gözlüğü, koyu yeşil ceketi ve sol bileğindeki beyaz sargıyla dikkat çeken Baş Restoratör Selim Karahan; serginin hazırlıklarını yürüten Küratör Yardımcısı Defne Aksoy; saati satın almak için daha önce müzeye yüksek teklifler sunan özel koleksiyoner Tarık Yılmazer; sistemin bakımından sorumlu dış teknisyen Beren Çelik ve tüm koridor anahtarlarına sahip Güvenlik Amiri Orhan Kutlu.\n\nİlk incelemelerde vitrinin elektronik kilidinin saat 20.15'te açıldığı ve Bakım Koridoru kamerasının 20.12 ile 20.18 arasında kapandığı belirlendi. Tüm şüpheliler suçlamaları reddetti. Gerçek suçluyu ortaya çıkarmak için ifadelerdeki ayrıntıları, zaman çizelgesini ve fiziksel delilleri dikkatle karşılaştırmanız gerekiyor.",
+  "supheliler": [
+    {
+      "ad": "Selim",
+      "soyad": "Karahan",
+      "yas": 42,
+      "motivasyon": "Özel antika tamir atölyesi ağır borç altında; geçen ay müze yönetiminden istediği ek prim reddedilince sert bir tartışma yaşadı.",
+      "alibiVar": false
+    },
+    {
+      "ad": "Defne",
+      "soyad": "Aksoy",
+      "yas": 34,
+      "motivasyon": "Baş küratörlük terfisinde göz ardı edildi; ayrıca başarısız bir özel antika yatırımı yüzünden Lalezar Müzayede'ye yüksek miktarda borcu bulunuyor.",
+      "alibiVar": true
+    },
+    {
+      "ad": "Tarık",
+      "soyad": "Yılmazer",
+      "yas": 56,
+      "motivasyon": "Yıldız Pusulası'nı yıllardır özel koleksiyonuna katmak istiyor; müzeye sunduğu iki yüksek satın alma teklifi reddedildi ve açılış öncesi müdürle tartıştı.",
+      "alibiVar": true
+    },
+    {
+      "ad": "Beren",
+      "soyad": "Çelik",
+      "yas": 27,
+      "motivasyon": "Bağlı olduğu Kuzey Güvenlik firması müzenin yeni yıl güvenlik ihalesini kaybetmek üzere; mevcut sistemin açıklarını göstermek isteyebileceği düşünülüyor.",
+      "alibiVar": true
+    },
+    {
+      "ad": "Orhan",
+      "soyad": "Kutlu",
+      "yas": 49,
+      "motivasyon": "Kardeşinin tekne tamirhanesine kefil olduğu için ciddi mali sıkıntı içinde; binadaki tüm fiziksel anahtarlara ve kamera kör noktalarına hakim.",
+      "alibiVar": true
+    }
+  ],
+  "deliller": [
+    {
+      "tur": "Belge",
+      "aciklama": "Vitrin Elektronik Kilit Kaydı (19.11.2026): Yıldız Pusulası vitrininin o akşam iki kez açıldığını gösteriyor. İlk açılış 18.30'da (kapanış 18.34), ikinci açılış ise 20.15'te (kapanış 20.16) gerçekleşmiş. Her iki işlemde de Baş Restoratör Selim Karahan'a zimmetli 02 numaralı ana kart kullanılmış.",
+      "bulunmaTarihi": "19.11.2026",
+      "ilgiliSupheli": "Selim Karahan",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Parmak İzi",
+      "aciklama": "Doğu Galerisi'ndeki Yıldız Pusulası cam vitrininin iç üst kenarında tespit edilen belirgin sağ işaret parmağı izi. Müze kayıtlarıyla karşılaştırıldığında Baş Restoratör Selim Karahan'a ait olduğu doğrulandı.",
+      "bulunmaTarihi": "19.11.2026",
+      "ilgiliSupheli": "Selim Karahan",
+      "netlikYuzdesi": 92
+    },
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "Saat 20.11'de siyah-beyaz ve bulanık görüntüde koyu renkli üst giysisi olan bir kişinin Bakım Koridoru'ndan Doğu Galerisi yönüne hızla yürüdüğü görülüyor. Saat 20.12'de görüntü tamamen kararıyor ve 20.18'de geri geliyor. Ön güvenlik notu, koyu yeşil ceketi nedeniyle bu siluetin Selim Karahan olabileceğini belirtmiş.",
+      "bulunmaTarihi": "19.11.2026",
+      "ilgiliSupheli": "Selim Karahan",
+      "kameraKonumu": "Bakım Koridoru - Doğu Galerisi Girişi",
+      "kalite": "Düşük"
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Gala yemeğinde 1 numaralı masada Defne Aksoy'un hemen yanında oturan yakın arkadaşı Pelin Yüksel'in ifadesi. Defne'nin akşam boyunca neredeyse hiç ayrılmadığını ve anons sonrası çok şaşırdığını belirtiyor.",
+      "bulunmaTarihi": "20.11.2026",
+      "ilgiliSupheli": "Defne Aksoy",
+      "tanikAdi": "Pelin Yüksel",
+      "iliski": "Arkadaş",
+      "gorusMesafesiMetre": 2,
+      "ifade": "Defne'den şüphelenmeniz gerçekten çok saçma, bütün akşam yanımdaydı. Saat 20.00'de Avlu Salonu'na birlikte geçtik ve 1 numaralı masaya oturduk. Sadece bir ara telefonuna önemli bir mesaj geldiğini söyleyip Batı Fuayesi'ne çıkacağını, iki dakikalık bir görüşme yapıp döneceğini söyledi. Tam garsonlar soğuk başlangıç tabağını masaya bıraktığında kalktı, ben yemeğimi bitirip sıcak ana yemekler servis edilmeye başlandığında da hemen yanıma geri döndü. Hatta geri geldiğinde biraz soluk soluğaydı, koridorun serinliğinden üşüdüğü için koyu lacivert şalını omuzlarına iyice sarmıştı. Sonra saat 20.31'de hoparlörden teknik bir sorun yüzünden açılışın iptal edildiği duyurulunca hepimiz şaşırdık. İki dakika sonra fuayede beklerken Defne kulağıma eğilip üzüntüyle 'İnanamıyorum Pelin, vitrinin camını bile kırmadan Yıldız Pusulası'nı nasıl almışlar!' diye fısıldadı. Müzesine bu kadar bağlı biri böyle bir şey yapar mı hiç?"
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Günlük Nem ve Vitrin Bakım Tutanağı (19.11.2026, saat 18.30): Selim Karahan ve salon görevlisi tarafından imzalanmış. Yıldız Pusulası vitrinindeki nem dengeleyici kartuşun açılış öncesi eldivensiz olarak değiştirildiği, temizlik ekibinin ise vitrinin yalnızca dış camını sildiği kayıt altına alınmış.",
+      "bulunmaTarihi": "20.11.2026",
+      "ilgiliSupheli": "Selim Karahan",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Özel koleksiyoner Tarık Yılmazer ile yıllardır müzayedelerde yarışan rakip koleksiyoner Cemil Bozdağ'ın ifadesi. Gala yemeği boyunca Tarık'ın tam karşısında oturduğunu aktarıyor.",
+      "bulunmaTarihi": "20.11.2026",
+      "ilgiliSupheli": "Tarık Yılmazer",
+      "tanikAdi": "Cemil Bozdağ",
+      "iliski": "Rakip",
+      "gorusMesafesiMetre": 2,
+      "ifade": "Tarık Yılmazer'i hiç sevmem, açılıştan önce müdürle tartıştığını da gördüm ama yiğidi öldür hakkını yeme derler. Saat 20.00'de Avlu Salonu'na girdiğimizde şanssızlığıma 2 numaralı masada tam karşıma düştü. Oturduğu andan saat 20.31'deki iptal anonsuna kadar yarım saat boyunca 19. yüzyıl deniz kronometreleri üzerine benimle inatlaşıp durdu. Bir saniye bile yerinden kalkmadı, telefonuna bile bakmadı. Açıkçası kalkıp gitseydi de kafam dinlenseydi ama maalesef bütün yemek boyunca tam karşımda oturuyordu."
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Ana Kapı Turnike ve Araç Çıkış Defteri (19.11.2026): Kapı nöbetçisinin imzasını taşıyan resmi giriş-çıkış kaydı. Güvenlik teknisyeni Beren Çelik'in saat 17.00'de elektrik panosu bakımını bitirdikten sonra saat 19.40'ta servis aracıyla müzeden ayrıldığını ve olay sonrası çağrılınca ancak 20.45'te geri döndüğünü gösteriyor.",
+      "bulunmaTarihi": "20.11.2026",
+      "ilgiliSupheli": "Beren Çelik",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Restorasyon bölümünde Selim Karahan ile birlikte çalışan müze stajyeri İrem Kaya'nın ifadesi. Yemek arasından hemen önce Restorasyon Odası'nda yaşananları anlatıyor.",
+      "bulunmaTarihi": "20.11.2026",
+      "ilgiliSupheli": "Selim Karahan",
+      "tanikAdi": "İrem Kaya",
+      "iliski": "Arkadaş",
+      "gorusMesafesiMetre": 3,
+      "ifade": "Saat 19.55 civarında Restorasyon Odası'nda dosyaları topluyordum. Selim Bey içeri girdi, başının çok ağrıdığını ve biraz temiz hava alacağını söyledi. Boynundaki 02 numaralı ana kart askısını çıkarıp çalışma masasının üzerine bıraktı, sonra da odadan çıktı. Kartı unuttuğunu fark edip peşinden seslenecektim ama koridorda gözden kaybolmuştu. Ben de nasıl olsa Bakım Koridoru'na bağlı bu kanada sadece Selim Bey, Defne Hanım ve Müze Müdürü girebiliyor diye düşünüp kartı masada bırakıp 19.58'de evime gitmek üzere çıktım."
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Gala Yemeği Mutfak Servis Çizelgesi (19.11.2026): İkram şirketinin şef tarafından tutulan mutfak akış zamanlaması. Avlu Salonu'nda soğuk başlangıç tabaklarının saat 20.06'da, sıcak ana yemeklerin saat 20.21'de servis edildiğini, saat 20.30'daki tatlı servisinin ise iptal anonsu üzerine durdurulduğunu kaydediyor.",
+      "bulunmaTarihi": "20.11.2026",
+      "ilgiliSupheli": null,
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Gala gecesinin ikram hizmetini yöneten şirket sorumlusu Meral Sönmez'in ifadesi. Güvenlik Amiri Orhan Kutlu'nun yemek arası sırasında nerede olduğunu açıklıyor.",
+      "bulunmaTarihi": "20.11.2026",
+      "ilgiliSupheli": "Orhan Kutlu",
+      "tanikAdi": "Meral Sönmez",
+      "iliski": "Tanımıyor",
+      "gorusMesafesiMetre": 1,
+      "ifade": "Güvenlik amirinin adını sonradan öğrendim, kendisini o akşam ilk kez gördüm. Saat 20.05'te Kuzey Yükleme Rampası'ndaki ikinci ikram aracımızın teslimat listesini kontrol etmek için yanıma geldi. İrsaliyedeki birkaç tabak sayısı tutmadığı için saat 20.20'ye kadar tam on beş dakika boyunca yan yana durup tek tek kolileri saydık. Saat 20.20'de telsizinden bir görevli kamera kesintisiyle ilgili seslenince telaşla içeri koştu. O on beş dakika boyunca gözümün önünden bir an bile ayrılmadı."
+    },
+    {
+      "tur": "Parmak İzi",
+      "aciklama": "Arşiv Odası'ndaki metal sigorta panosunun iç kapağında, 4 numaralı şalterin hemen yanında tespit edilen kısmi parmak izi. Küratör Yardımcısı Defne Aksoy ile eşleşti. Defne Aksoy'un Arşiv Odası'na olağan iş akışı gereği erişimi bulunuyor.",
+      "bulunmaTarihi": "21.11.2026",
+      "ilgiliSupheli": "Defne Aksoy",
+      "netlikYuzdesi": 88
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Elektrik Teknik İnceleme Raporu (21.11.2026): Müzede 19.11.2026 akşamı herhangi bir genel elektrik kesintisi ya da arıza yaşanmadığını kanıtlıyor. Bakım Koridoru kamerasını besleyen 4 numaralı şalterin Arşiv Odası'ndaki panodan saat 20.12'de elle kapatılıp 20.18'de yeniden açıldığı, ayrıca teknisyen Beren Çelik'in saat 17.00'de panonun iç kapağını tamamen temizleyip mühürlediği belirtiliyor.",
+      "bulunmaTarihi": "21.11.2026",
+      "ilgiliSupheli": null,
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Müzenin bahçe ve dış çevre nöbetçisi Yusuf Arslan'ın ifadesi. Olay saatinde binanın arka tarafındaki Güney Terası'nda gördüğü kişiyi ayrıntılı biçimde tarif ediyor.",
+      "bulunmaTarihi": "21.11.2026",
+      "ilgiliSupheli": "Selim Karahan",
+      "tanikAdi": "Yusuf Arslan",
+      "iliski": "Tanımıyor",
+      "gorusMesafesiMetre": 12,
+      "ifade": "Müze personelinin çoğunu ismen tanımam, ben dış bahçeye bakarım. Saat 20.10'da Güney Terası'nın bahçe ışıklarını kontrol ederken terasa koyu yeşil ceketli, gümüş çerçeveli gözlüklü bir beyefendi çıktı. Sol bileğindeki beyaz sargı teras lambasının altında netçe görünüyordu. Elinde telefonuyla bir aşağı bir yukarı yürüyerek hararetli bir konuşma yaptı. Arada başını ovuşturuyordu. Ben bahçe kapısını kilitleyip nöbet kulübeme dönerken saate baktım, 20.22'ydi ve o beyefendi hâlâ terasta telefonda konuşuyordu. Güney Terası, Doğu Galerisi'nin tam tersi ucundadır; oradan içeri gidip gelmesi mümkün değildi."
+    },
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "Saat 20.20'de Avlu Salonu'nun Bakım Koridoru'na açılan doğu yan kapısından içeri giren Defne Aksoy net biçimde görülüyor. Omuzlarına koyu lacivert şalını sarmış olan Defne, ekranı tamamen kapalı olan telefonunu kulağına dayayarak hızla 1 numaralı masaya yöneliyor.",
+      "bulunmaTarihi": "21.11.2026",
+      "ilgiliSupheli": "Defne Aksoy",
+      "kameraKonumu": "Avlu Salonu Doğu Yan Girişi",
+      "kalite": "Yüksek"
+    }
+  ],
+  "cozum": {
+    "gercekSuclu": "Defne Aksoy",
+    "aciklama": "Yıldız Pusulası'nı çalan gerçek suçlu, Müze Küratör Yardımcısı Defne Aksoy'dur. İlk bakışta vitrin kilidinin 20.15'te kendi kartıyla açılması, vitrin içindeki parmak izi ve 20.11'deki bulanık kamera kaydı nedeniyle en güçlü şüpheli Baş Restoratör Selim Karahan gibi görünür. Ancak dikkatli incelendiğinde Selim'in vitrindeki parmak izinin 18.30'daki resmi nem bakımından kaldığı, kartını 19.55'te Restorasyon Odası'nda unuttuğu ve gece bekçisi Yusuf Arslan'ın ifadesine göre 20.10–20.22 arasında binanın karşı tarafındaki Güney Terası'nda olduğu anlaşılır. Dolayısıyla 20.11'deki düşük kaliteli görüntü Selim'e ait değildir ve yanıltıcı bir delildir.\n\nDiğer şüphelilerin de kesin alibileri vardır: Tarık Yılmazer 20.00–20.30 arasında rakibi Cemil Bozdağ'ın gözü önünde masadan hiç kalkmamış, Beren Çelik 19.40'ta müzeden çıkış yapmış, Orhan Kutlu ise 20.05–20.20 arasında Kuzey Yükleme Rampası'nda ikram sorumlusuyla fatura kontrol etmiştir.\n\nDefne Aksoy ise çelişkilerle yakalanır. Arkadaşı Pelin Yüksel'in ifadesi ve Mutfak Servis Çizelgesi birleştirildiğinde, Defne'nin \"iki dakikalık telefon görüşmesi\" dediği ayrılışın aslında 20.06'dan 20.21'e kadar on beş dakika sürdüğü ortaya çıkar. Ayrıca Batı Fuayesi'ne çıktığını söylemesine karşın yüksek kaliteli kamera onu 20.20'de kapalı telefon ekranıyla Doğu Yan Girişi'nden, yani Bakım Koridoru'ndan dönerken yakalamıştır. Saat 17.00'de temizlenip mühürlenen Arşiv Odası sigorta panosundaki 4 numaralı kamera şalterinin yanında Defne'nin parmak izinin bulunması, kamerayı 20.12–20.18 arasında onun kapattığını kanıtlar. Son olarak, kimseye ayrıntı verilmemişken 20.33'te \"vitrinin camını bile kırmadan Yıldız Pusulası'nı almışlar\" demesi suçunu kesinleştirir.",
+    "cozumYolu": [
+      "Selim Karahan'ın masumiyetini kanıtla: Vitrin içindeki parmak izi 18.30'daki imzalı bakım tutanağıyla açıklanır; 02 numaralı kartını 19.55'te Restorasyon Odası'nda unuttuğu İrem Kaya'nın ifadesiyle sabittir.",
+      "Yusuf Arslan'ın ifadesindeki fiziksel tarifi (gümüş çerçeveli gözlük, koyu yeşil ceket, sol bilekte beyaz sargı) olay anlatımıyla eşleştir: Selim 20.10–20.22 arasında Güney Terası'ndadır; bu yüzden 20.15'te vitrini açmış olamaz ve 20.11'deki bulanık kamera kaydı yanıltıcıdır.",
+      "Diğer üç şüpheliyi ele: Tarık Yılmazer rakibi Cemil Bozdağ'ın ifadesine göre 20.00–20.30 arası masadan hiç kalkmamıştır; Beren Çelik turnike kaydına göre 19.40'ta müzeden ayrılmıştır; Orhan Kutlu 20.05–20.20 arasında Meral Sönmez ile yükleme rampasındadır.",
+      "Defne Aksoy'un alibisindeki zaman çelişkisini yakala: Pelin Yüksel, Defne'nin başlangıç tabağı gelirken kalkıp sıcak ana yemekte döndüğünü söyler. Mutfak Servis Çizelgesi bu aralığın 20.06–20.21 olduğunu, yani Defne'nin 2 dakika değil tam 15 dakika kayıp olduğunu gösterir.",
+      "Defne'nin konum yalanını tespit et: Batı Fuayesi'ne çıktığını söylemesine rağmen yüksek kaliteli kamera kaydı onu 20.20'de Bakım Koridoru'na bağlanan Doğu Yan Girişi'nden, ekranı kapalı telefonla dönerken gösterir.",
+      "Fiziksel kanıtı birleştir: Elektrik İnceleme Raporu, Arşiv Odası'ndaki sigorta panosunun 17.00'de temizlenip mühürlendiğini ve 4 numaralı kamera şalterinin 20.12'de elle kapatıldığını kanıtlar. Bu şalterin yanındaki parmak izi Defne Aksoy'a aittir.",
+      "Bilmemesi gereken bilgi çelişkisiyle son noktayı koy: Müdür Erdem 20.31'deki anonsta neyin çalındığını ve vitrinin durumunu gizlemiştir; ancak Defne 20.33'te Pelin'e 'vitrinin camını bile kırmadan Yıldız Pusulası'nı almışlar' diyerek yalnızca suçlunun bilebileceği ayrıntıyı ağzından kaçırmıştır."
+    ]
+  }
+}

@@ -279,6 +279,43 @@ namespace DedektifBurosu.DataAccess.Migrations
                         .HasForeignKey("SucluSupheliId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.OwnsOne("DedektifBurosu.Entities.Vakalar.BulmacaBilgisi", "Bulmaca", b1 =>
+                        {
+                            b1.Property<int>("VakaId")
+                                .HasColumnType("INTEGER");
+
+                            b1.Property<string>("CozumAciklamasi")
+                                .IsRequired()
+                                .HasMaxLength(5000)
+                                .HasColumnType("TEXT")
+                                .HasColumnName("BulmacaCozumAciklamasi");
+
+                            b1.Property<string>("CozumYolu")
+                                .IsRequired()
+                                .HasMaxLength(5000)
+                                .HasColumnType("TEXT")
+                                .HasColumnName("BulmacaCozumYolu");
+
+                            b1.Property<int>("GercekSucluId")
+                                .HasColumnType("INTEGER")
+                                .HasColumnName("BulmacaGercekSucluId");
+
+                            b1.Property<string>("OlayAnlatimi")
+                                .IsRequired()
+                                .HasMaxLength(5000)
+                                .HasColumnType("TEXT")
+                                .HasColumnName("BulmacaOlayAnlatimi");
+
+                            b1.HasKey("VakaId");
+
+                            b1.ToTable("Vakalar");
+
+                            b1.WithOwner()
+                                .HasForeignKey("VakaId");
+                        });
+
+                    b.Navigation("Bulmaca");
+
                     b.Navigation("Dedektif");
 
                     b.Navigation("SucluSupheli");
