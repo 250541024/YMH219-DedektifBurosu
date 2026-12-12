@@ -21,7 +21,7 @@ yüzdesi** çıkarır. Vaka kapatılınca kapanış raporu üretilir.
 - Visual Studio 2026, C#, .NET 10 (Windows Forms)
 - DevExpress WinForms 26.1 (Ribbon, GridControl, LookUpEdit, DateEdit, XtraReports)
 - SQLite + Entity Framework Core 10 (code-first, migration)
-- Yapay zeka: bulut LLM ile "Vaka Asistanı" *(eklenecek)*
+- Yapay zeka: Google Gemini API ile "Vaka Asistanı" (`HttpClient`, `System.Text.Json`)
 
 ## Mimari
 
@@ -55,7 +55,7 @@ Vaka : IRaporlanabilir          └── KameraKaydi    → görüntü kalitesi
 | Soyutlama | `Kisi` ve `Delil` soyut sınıflar; doğrudan nesneleri oluşturulamaz |
 | Kalıtım | `Supheli`/`Dedektif` → `Kisi`, dört delil türü → `Delil`, kayıt formları → `KayitFormu` |
 | Çok biçimlilik | Her delil `GuvenilirlikHesapla()` metodunu kendi kuralıyla uygular; delil formunun alanları `DelilAlanlariTabani` alt sınıflarından gelir |
-| Arayüz | `IRaporlanabilir` (Vaka ve Dedektif), `IVarlik` (generic repository kısıtı) |
+| Arayüz | `IYapayZekaServisi` (asistan hangi modeli kullandığını bilmez), `IRaporlanabilir` (Vaka ve Dedektif), `IVarlik` (generic repository kısıtı) |
 | Kapsülleme | Şüphe yüzdesi 0–100 dışına çıkamaz, kapalı vakaya delil eklenemez, listeler salt okunur |
 | Koleksiyon ve generic | `List<T>`, `Dictionary<Supheli, double>` (şüphe tablosu), `Repository<T>` |
 | İstisna | `BuroException` → `KapaliVakaException`, `GecersizVeriException`, `GecersizIslemException`, `KayitBulunamadiException` |
@@ -91,6 +91,32 @@ Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe 
   ilişki ve görüş mesafesi).
 - **`KayitFormu`:** Ekleme ve düzenleme formlarının temel sınıfı. Geçersiz alanı işaretler
   ve nedenini yazar; alt formlar yalnızca kendi `Kaydet()` metodunu tanımlar.
+
+## Yapay Zeka: Vaka Asistanı
+
+Vaka dosyasındaki **Vaka Asistanı** butonu, vakanın şüphelilerini, delillerini ve tanık
+ifadelerini Google Gemini modeline gönderir. Asistan vakayı özetler, ifadeler ve deliller
+arasındaki çelişkileri gösterir ve dedektife sonraki adımları önerir. Dedektif ayrıca serbest
+soru sorabilir; önceki sorular hatırlandığı için devam soruları da anlaşılır.
+
+- Asistan yalnızca dosyadaki bilgilere dayanacak ve kimseyi kesin olarak suçlamayacak
+  şekilde yönlendirilir; karar her zaman dedektife aittir.
+- İstek sürerken ekran donmaz (`async`/`await`); form kapatılırsa istek iptal edilir.
+- Anahtar yoksa, geçersizse veya kullanım sınırı dolduysa kullanıcıya Türkçe bir uyarı
+  gösterilir, program çalışmaya devam eder.
+
+### API Anahtarının Ayarlanması
+
+API anahtarı koda ve repoya yazılmaz; bilgisayarın ortam değişkeninden okunur.
+
+1. aistudio.google.com adresinden ücretsiz bir Gemini API anahtarı alın (kişisel Google
+   hesabı önerilir; bazı kurum hesaplarında ücretsiz kullanım kapalıdır).
+2. PowerShell'de anahtarı kaydedin:
+   ```powershell
+   [Environment]::SetEnvironmentVariable("GEMINI_API_KEY", "ANAHTARINIZ", "User")
+   ```
+3. Varsayılan model `gemini-flash-lite-latest`'tir; istenirse `GEMINI_MODEL` ortam
+   değişkeniyle değiştirilebilir.
 
 ## Veritabanı
 
@@ -167,6 +193,7 @@ erDiagram
    ```
 3. `DedektifBurosu.slnx` dosyasını Visual Studio 2026 ile açın.
 4. Başlangıç projesi olarak `DedektifBurosu.UI` seçili olmalıdır; **F5** ile çalıştırın.
+5. Vaka Asistanı için Gemini API anahtarını ayarlayın (yukarıdaki bölüm).
 
 ## Proje Durumu
 
@@ -180,4 +207,4 @@ Proje 9–20 Aralık 2026 arasında aşamalı olarak geliştirilmektedir.
 - [x] Vaka dosyası, şüpheli ve delil ekranları
 - [x] Vaka kapatma ekranı
 - [x] Kapanış raporu (PDF)
-- [ ] Yapay zeka destekli Vaka Asistanı
+- [x] Yapay zeka destekli Vaka Asistanı
