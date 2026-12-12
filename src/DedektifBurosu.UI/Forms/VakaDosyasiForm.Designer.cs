@@ -27,6 +27,7 @@ partial class VakaDosyasiForm
     /// </summary>
     private void InitializeComponent()
     {
+        btnAsistan = new DevExpress.XtraEditors.SimpleButton();
         btnRapor = new DevExpress.XtraEditors.SimpleButton();
         btnVakaKapat = new DevExpress.XtraEditors.SimpleButton();
         lblBaslik = new DevExpress.XtraEditors.LabelControl();
@@ -80,6 +81,16 @@ partial class VakaDosyasiForm
         grpDeliller.SuspendLayout();
         pnlDelilButon.SuspendLayout();
         SuspendLayout();
+        // 
+        // btnAsistan
+        // 
+        btnAsistan.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnAsistan.Location = new Point(682, 14);
+        btnAsistan.Name = "btnAsistan";
+        btnAsistan.Size = new Size(130, 36);
+        btnAsistan.TabIndex = 5;
+        btnAsistan.Text = "Vaka Asistanı";
+        btnAsistan.Click += btnAsistan_Click;
         // 
         // btnRapor
         // 
@@ -416,6 +427,7 @@ partial class VakaDosyasiForm
         AutoScaleDimensions = new SizeF(7F, 16F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(1100, 720);
+        Controls.Add(btnAsistan);
         Controls.Add(btnVakaKapat);
         Controls.Add(btnRapor);
         Controls.Add(splitDosya);
@@ -451,6 +463,7 @@ partial class VakaDosyasiForm
 
     #endregion
 
+    private DevExpress.XtraEditors.SimpleButton btnAsistan;
     private DevExpress.XtraEditors.SimpleButton btnRapor;
     private DevExpress.XtraEditors.SimpleButton btnVakaKapat;
     private DevExpress.XtraEditors.LabelControl lblBaslik;

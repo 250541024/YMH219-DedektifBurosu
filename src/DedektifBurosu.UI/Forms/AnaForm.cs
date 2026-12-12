@@ -103,7 +103,7 @@ public partial class AnaForm : RibbonForm
     private void DosyayiAc()
     {
         var satir = viewVaka.SeciliSatir<VakaSatiri>("vaka");
-        using var form = new VakaDosyasiForm(_buro.Vakalar, satir.Id);
+        using var form = new VakaDosyasiForm(_buro.Vakalar, _buro.AsistanOlustur, satir.Id);
         form.ShowDialog(this);
         Yenile();
     }

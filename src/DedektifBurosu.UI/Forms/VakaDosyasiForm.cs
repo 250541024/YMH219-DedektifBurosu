@@ -1,4 +1,5 @@
 using DedektifBurosu.Business.Servisler;
+using DedektifBurosu.Business.YapayZeka;
 using DedektifBurosu.Entities.Enums;
 using DedektifBurosu.Entities.Vakalar;
 using DedektifBurosu.UI.Modeller;
@@ -17,14 +18,17 @@ namespace DedektifBurosu.UI.Forms;
 public partial class VakaDosyasiForm : XtraForm
 {
     private readonly VakaServisi _servis;
+    private readonly Func<int, VakaAsistani> _asistanOlustur;
     private Vaka _vaka;
 
-    public VakaDosyasiForm(VakaServisi servis, int vakaId)
+    /// <param name="asistanOlustur">Vaka numarasından yapay zeka asistanı oluşturan metot.</param>
+    public VakaDosyasiForm(VakaServisi servis, Func<int, VakaAsistani> asistanOlustur, int vakaId)
     {
         InitializeComponent();
         viewSupheli.BosListeYazisiGoster();
         viewDelil.BosListeYazisiGoster();
         _servis = servis;
+        _asistanOlustur = asistanOlustur;
         _vaka = servis.Getir(vakaId);
         Goster();
     }
@@ -84,6 +88,12 @@ public partial class VakaDosyasiForm : XtraForm
         using var form = new VakaKapatForm(_servis, _vaka);
         if (form.ShowDialog(this) == DialogResult.OK)
             Yenile();
+    });
+
+    private void btnAsistan_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
+    {
+        using var form = new VakaAsistaniForm(_asistanOlustur(_vaka.Id), _vaka.Baslik);
+        form.ShowDialog(this);
     });
 
     private void btnRapor_Click(object sender, EventArgs e) => Mesaj.Calistir(() => RaporGosterici.Goster(_vaka));
