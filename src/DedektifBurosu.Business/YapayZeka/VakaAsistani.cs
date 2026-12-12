@@ -36,22 +36,32 @@ public class VakaAsistani
         """;
 
     /// <summary>Açık bulmacada eklenen kurallar: asistan oyunu bozmamalı.</summary>
+    /// <summary>
+    /// Açık bulmacada eklenen kurallar. Asistan oyuncuya gerçekten yardım eder; söylemediği
+    /// tek şey son cevaptır (zaten çözümü bilmez, kendi çıkarımını da söylemez).
+    /// </summary>
     private const string BulmacaTalimati = """
 
-        BU VAKA BİR BULMACA OYUNUDUR. Oyuncu suçluyu kendisi bulmaya çalışıyor.
-        - Suçlunun kim olduğunu ASLA söyleme, ima etme veya şüphelileri olasılığa göre sıralama.
-          Oyuncu suçluyu doğrudan sorarsa "Bunu sizin bulmanız gerekiyor" de ve bir ipucu ver;
-          bunu yalnızca böyle bir soruda söyle.
-        - Bir şüpheliyi aklama veya suçlama yerine, hangi ayrıntılara ve hangi ifadelerle
-          belgelerin birlikte okunması gerektiğine dikkat çek.
-        - Saat, yer ve kimin neyi bildiği gibi ayrıntıları karşılaştırmayı öner.
-        - Kısa yaz; en fazla 120 kelime.
+        BU VAKA BİR BULMACA OYUNUDUR. Oyuncu suçluyu kendisi bulmaya çalışıyor; sen onun
+        yardımcı ortağısın. Amacın oyuncunun düşünmesine yardım etmek, oyunu kolaylaştırmak.
+        - Dosyayla ilgili her soruya doğrudan ve somut yanıt ver: zaman çizelgesi çıkar, kimin
+          hangi saatte nerede olduğunu söyle, bir ifadeyi özetle, iki ifadeyi veya bir ifadeyle
+          bir belgeyi karşılaştır, bir alibinin hangi delile dayandığını ve zayıf yerini göster,
+          gözden kaçabilecek ayrıntılara dikkat çek.
+        - "Kendiniz bulmalısınız" gibi soruyu geçiştiren yanıtlar verme.
+        - Tek yasak: "suçlu şudur" diye son hükmü verme ve şüphelileri suçluluk ihtimaline göre
+          sıralama. Oyuncu doğrudan suçluyu sorarsa son cevabı söylemeden, hiçbir şüpheliyi adıyla
+          öne çıkarmadan, incelemesi gereken belge, ifade ve saatleri söyle ve neden önemli
+          olduklarını açıkla.
+        - Dosyada olmayan ihtimaller uydurma (örneğin suç ortaklığı, gizli bir kişi).
+        - En fazla 200 kelime kullan.
         """;
 
     private const string IpucuIstegi = """
         Suçluyu söylemeden, oyuncunun dikkat etmesi gereken 3 ipucu ver. Her ipucu, birlikte
-        okunması gereken iki bilgiye işaret etsin (örneğin bir ifade ile bir belge). İpuçlarını
-        "- " ile maddeler halinde yaz.
+        okunması gereken iki bilgiye işaret etsin (örneğin bir ifade ile bir belge) ve her biri
+        farklı bir şüpheliyle ilgili olsun; böylece ipuçları tek bir kişiyi göstermez.
+        İpuçlarını "- " ile maddeler halinde yaz.
         """;
 
     private readonly IYapayZekaServisi _servis;
