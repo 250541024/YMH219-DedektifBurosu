@@ -1,5 +1,6 @@
 using DedektifBurosu.Business.Hesaplama;
 using DedektifBurosu.Business.Servisler;
+using DedektifBurosu.Business.YapayZeka;
 using DedektifBurosu.DataAccess;
 using DedektifBurosu.DataAccess.Baslangic;
 using DedektifBurosu.Entities.Enums;
@@ -13,14 +14,17 @@ namespace DedektifBurosu.Business;
 public class BuroYonetimi
 {
     private readonly string? _veritabaniYolu;
+    private readonly IYapayZekaServisi _yapayZeka;
 
     public VakaServisi Vakalar { get; }
     public DedektifServisi Dedektifler { get; }
 
     /// <param name="veritabaniYolu">Boş bırakılırsa varsayılan konum kullanılır.</param>
-    public BuroYonetimi(string? veritabaniYolu = null)
+    /// <param name="yapayZeka">Boş bırakılırsa Gemini kullanılır.</param>
+    public BuroYonetimi(string? veritabaniYolu = null, IYapayZekaServisi? yapayZeka = null)
     {
         _veritabaniYolu = veritabaniYolu;
+        _yapayZeka = yapayZeka ?? new GeminiServisi();
         Vakalar = new VakaServisi(BaglamOlustur, new SupheMotoru());
         Dedektifler = new DedektifServisi(BaglamOlustur);
     }
@@ -41,6 +45,9 @@ public class BuroYonetimi
             CozulenVaka: db.Vakalar.Count(v => v.Durum == VakaDurumu.Kapali),
             Dedektif: db.Dedektifler.Count());
     }
+
+    /// <summary>Vakanın güncel bilgileriyle yeni bir asistan sohbeti başlatır.</summary>
+    public VakaAsistani AsistanOlustur(int vakaId) => new(_yapayZeka, Vakalar.Getir(vakaId));
 
     private DedektifBurosuDbContext BaglamOlustur() => DedektifBurosuDbContext.Olustur(_veritabaniYolu);
 }
