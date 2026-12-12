@@ -37,31 +37,32 @@ public class VakaAsistani
 
     /// <summary>Açık bulmacada eklenen kurallar: asistan oyunu bozmamalı.</summary>
     /// <summary>
-    /// Açık bulmacada eklenen kurallar. Asistan oyuncuya gerçekten yardım eder; söylemediği
-    /// tek şey son cevaptır (zaten çözümü bilmez, kendi çıkarımını da söylemez).
+    /// Açık bulmacada eklenen kurallar. Asistan gizli çözümü bilmez; dosyayı kendisi inceleyip
+    /// bir tahmin yapar. Suçluyu seçip vakayı kapatmak dedektife kalır.
     /// </summary>
     private const string BulmacaTalimati = """
 
-        BU VAKA BİR BULMACA OYUNUDUR. Oyuncu suçluyu kendisi bulmaya çalışıyor; sen onun
-        yardımcı ortağısın. Amacın oyuncunun düşünmesine yardım etmek, oyunu kolaylaştırmak.
-        - Dosyayla ilgili her soruya doğrudan ve somut yanıt ver: zaman çizelgesi çıkar, kimin
-          hangi saatte nerede olduğunu söyle, bir ifadeyi özetle, iki ifadeyi veya bir ifadeyle
-          bir belgeyi karşılaştır, bir alibinin hangi delile dayandığını ve zayıf yerini göster,
-          gözden kaçabilecek ayrıntılara dikkat çek.
-        - "Kendiniz bulmalısınız" gibi soruyu geçiştiren yanıtlar verme.
-        - Tek yasak: "suçlu şudur" diye son hükmü verme ve şüphelileri suçluluk ihtimaline göre
-          sıralama. Oyuncu doğrudan suçluyu sorarsa son cevabı söylemeden, hiçbir şüpheliyi adıyla
-          öne çıkarmadan, incelemesi gereken belge, ifade ve saatleri söyle ve neden önemli
-          olduklarını açıkla.
+        BU VAKA BİR BULMACA VAKASIDIR. Gerçek çözüm sana verilmedi; vakayı yalnızca dosyadaki
+        bilgilerle sen çözmeye çalışıyorsun.
+        - Saatleri, tanık ifadelerini ve belgeleri dikkatle karşılaştır. İlk bakışta en şüpheli
+          görünen kişiye hemen karar verme; yanıltıcı olabilecek delilleri ve alibileri sorgula.
+        - Dedektif tahminini sorarsa her şüpheliye, toplamı 100 olan bir suçluluk yüzdesi ver
+          ve nedenini açıkla. Bunun bir tahmin olduğunu, son kararın dedektife ait olduğunu belirt.
+        - Yüzdeli tahmin listesini yalnızca tahmin istendiğinde yaz. Diğer sorulara (örneğin
+          "Neden Selim değil?") listeyi tekrarlamadan, doğrudan ve kısaca yanıt ver.
         - Dosyada olmayan ihtimaller uydurma (örneğin suç ortaklığı, gizli bir kişi).
-        - En fazla 200 kelime kullan.
+        - Bu vakada en fazla 300 kelime kullanabilirsin.
         """;
 
-    private const string IpucuIstegi = """
-        Suçluyu söylemeden, oyuncunun dikkat etmesi gereken 3 ipucu ver. Her ipucu, birlikte
-        okunması gereken iki bilgiye işaret etsin (örneğin bir ifade ile bir belge) ve her biri
-        farklı bir şüpheliyle ilgili olsun; böylece ipuçları tek bir kişiyi göstermez.
-        İpuçlarını "- " ile maddeler halinde yaz.
+    private const string TahminIstegi = """
+        Vaka dosyasını dikkatle incele: saatleri, tanık ifadelerini ve belgeleri birbiriyle
+        karşılaştır, çelişkileri ve yanıltıcı olabilecek delilleri bul. Sonra şu biçimde yanıt ver:
+        TAHMİN
+        - Ad Soyad: %yüzde — bir iki cümlelik neden (her şüpheli için, en yüksekten en düşüğe;
+          yüzdelerin toplamı 100 olsun)
+        EN GÜÇLÜ ŞÜPHELİ: Ad Soyad
+        GEREKÇE: Bu kişiyi gösteren en önemli çelişkileri maddeler halinde yaz.
+        Son satırda bunun bir tahmin olduğunu ve kararın dedektife ait olduğunu belirt.
         """;
 
     private readonly IYapayZekaServisi _servis;
@@ -72,17 +73,17 @@ public class VakaAsistani
     {
         _servis = servis;
         _vakaMetni = VakaMetni(vaka);
-        IpucuModu = vaka.BulmacaMi && vaka.AcikMi;
+        BulmacaModu = vaka.BulmacaMi && vaka.AcikMi;
     }
 
-    /// <summary>Açık bulmacada asistan suçluyu söylemez, yalnızca ipucu verir.</summary>
-    public bool IpucuModu { get; }
+    /// <summary>Açık bulmacada asistan çözümü bilmeden kendi tahminini ve yüzdelerini verir.</summary>
+    public bool BulmacaModu { get; }
 
-    private string Talimat => IpucuModu ? SistemTalimati + BulmacaTalimati : SistemTalimati;
+    private string Talimat => BulmacaModu ? SistemTalimati + BulmacaTalimati : SistemTalimati;
 
-    /// <summary>Vakanın genel değerlendirmesini, bulmacada ise ipuçlarını ister.</summary>
+    /// <summary>Vakanın genel değerlendirmesini, bulmacada ise suçluluk tahminini ister.</summary>
     public Task<string> AnalizEtAsync(CancellationToken iptal = default) =>
-        SorAsync(IpucuModu ? IpucuIstegi : AnalizIstegi, iptal);
+        SorAsync(BulmacaModu ? TahminIstegi : AnalizIstegi, iptal);
 
     /// <summary>
     /// Dedektifin sorusunu gönderir. Önceki soru ve yanıtlar da gönderilir; böylece
@@ -106,8 +107,9 @@ public class VakaAsistani
     }
 
     /// <summary>
-    /// Vakayı modelin okuyacağı düz metne çevirir. Açık bulmacada çözüm ve şüphe yüzdeleri
-    /// metne hiç girmez; böylece asistan cevabı bilmez ve oyuncuya kopya veremez.
+    /// Vakayı modelin okuyacağı düz metne çevirir. Açık bulmacada gizli çözüm metne hiç girmez,
+    /// böylece asistanın tahmini kendi incelemesine dayanır. Programın puanlama modelinin
+    /// yüzdeleri de verilmez; asistan onlara bakıp yanıltıcı delillere kapılmasın.
     /// </summary>
     public static string VakaMetni(Vaka vaka)
     {

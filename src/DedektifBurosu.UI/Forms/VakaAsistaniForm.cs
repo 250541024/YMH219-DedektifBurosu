@@ -22,20 +22,20 @@ public partial class VakaAsistaniForm : XtraForm
         memoSohbet.Text = "Vakanın genel değerlendirmesi için \"Vakayı Analiz Et\" butonuna basın veya " +
                           "aşağıya bir soru yazın. Örnek: \"Tanık ifadesi ne kadar güvenilir?\"";
 
-        if (asistan.IpucuModu)
+        if (asistan.BulmacaModu)
         {
-            // Bulmaca: asistan çözümü bilmez ve suçluyu söylemez, yalnızca ipucu verir.
-            btnAnaliz.Text = "İpucu Ver";
-            lblBilgi.Text = "Bulmaca modu: asistan çözümü bilmez ve suçluyu söylemez, yalnızca ipucu verir. " +
-                            "Yanıtlar Google Gemini ile üretilir.";
-            memoSohbet.Text = "Takıldığınızda \"İpucu Ver\" butonuna basın veya bir soru yazın. " +
-                              "Örnek: \"Hangi saatlere dikkat etmeliyim?\"";
+            // Bulmaca: asistan gizli çözümü bilmez; dosyayı inceleyip kendi tahminini verir.
+            btnAnaliz.Text = "Tahmin Et";
+            lblBilgi.Text = "Asistan gizli çözümü bilmez; dosyayı inceleyip tahmin yapar. Suçluyu seçip vakayı " +
+                            "kapatmak size aittir. Yanıtlar Google Gemini ile üretilir.";
+            memoSohbet.Text = "Asistanın her şüpheli için suçluluk yüzdesi ve gerekçesi için \"Tahmin Et\" " +
+                              "butonuna basın veya bir soru yazın. Örnek: \"Selim'in alibisi sağlam mı?\"";
         }
         ActiveControl = txtSoru; // Açılışta imleç soru kutusunda olur, karşılama yazısı seçili görünmez.
     }
 
     private async void btnAnaliz_Click(object sender, EventArgs e) =>
-        await IstekGonder(_asistan.IpucuModu ? "İpucu ver" : "Vakayı analiz et", iptal => _asistan.AnalizEtAsync(iptal));
+        await IstekGonder(_asistan.BulmacaModu ? "Tahmin et" : "Vakayı analiz et", iptal => _asistan.AnalizEtAsync(iptal));
 
     private async void btnSor_Click(object sender, EventArgs e)
     {

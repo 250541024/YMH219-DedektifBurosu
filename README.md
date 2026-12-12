@@ -129,7 +129,8 @@ ifadeleri ve gizli çözümle birlikte yeni bir vaka oluşturur. Hazır bir örn
   değiştirilemez. Oyuncu yalnızca yanıltıcı bulduğu delilleri sahte işaretleyebilir.
 - Satırlara çift tıklanınca delilin ve tanık ifadesinin tamamı okunur. Ara rapor, olay
   anlatımı ve tanık ifadeleriyle birlikte yazdırılabilir.
-- Vaka Asistanı bulmacada çözümü bilmez ve suçluyu söylemez; yalnızca ipucu verir.
+- Vaka Asistanı gizli çözümü bilmez. **Tahmin Et** butonuyla dosyayı kendisi inceler, her
+  şüpheliye bir suçluluk yüzdesi verir ve nedenini açıklar. Suçluyu seçmek dedektife kalır.
 - Oyuncu "Suçluyu Seç" ile kararını verince sonuç (doğru/yanlış) ve adım adım çözüm açıklanır.
 
 ## Veritabanı
