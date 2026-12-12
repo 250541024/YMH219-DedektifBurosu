@@ -118,6 +118,20 @@ API anahtarı koda ve repoya yazılmaz; bilgisayarın ortam değişkeninden okun
 3. Varsayılan model `gemini-flash-lite-latest`'tir; istenirse `GEMINI_MODEL` ortam
    değişkeniyle değiştirilebilir.
 
+## Bulmaca Vakaları
+
+Program, arkadaşlarla oynanabilecek "suçluyu bul" bulmacalarını da destekler. Ana ekrandaki
+**Bulmaca Yükle** butonu bir JSON dosyasından olay anlatımı, şüpheliler, deliller, tanık
+ifadeleri ve gizli çözümle birlikte yeni bir vaka oluşturur. Hazır bir örnek
+`bulmacalar/kuzeyyaka-muzesi.json` dosyasındadır.
+
+- Bulmaca açıkken şüphe yüzdeleri ve delil puanları gizlenir; şüpheli ve delil listesi
+  değiştirilemez. Oyuncu yalnızca yanıltıcı bulduğu delilleri sahte işaretleyebilir.
+- Satırlara çift tıklanınca delilin ve tanık ifadesinin tamamı okunur. Ara rapor, olay
+  anlatımı ve tanık ifadeleriyle birlikte yazdırılabilir.
+- Vaka Asistanı bulmacada çözümü bilmez ve suçluyu söylemez; yalnızca ipucu verir.
+- Oyuncu "Suçluyu Seç" ile kararını verince sonuç (doğru/yanlış) ve adım adım çözüm açıklanır.
+
 ## Veritabanı
 
 SQLite veritabanı Entity Framework Core ile kod üzerinden (code-first) oluşturulur.
