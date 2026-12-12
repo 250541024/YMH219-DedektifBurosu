@@ -121,7 +121,7 @@ API anahtarı koda ve repoya yazılmaz; bilgisayarın ortam değişkeninden okun
 ## Bulmaca Vakaları
 
 Program, arkadaşlarla oynanabilecek "suçluyu bul" bulmacalarını da destekler. Ana ekrandaki
-**Bulmaca Yükle** butonu bir JSON dosyasından olay anlatımı, şüpheliler, deliller, tanık
+**Vaka Yükle** butonu bir JSON dosyasından olay anlatımı, şüpheliler, deliller, tanık
 ifadeleri ve gizli çözümle birlikte yeni bir vaka oluşturur. Hazır bir örnek
 `bulmacalar/kuzeyyaka-muzesi.json` dosyasındadır.
 

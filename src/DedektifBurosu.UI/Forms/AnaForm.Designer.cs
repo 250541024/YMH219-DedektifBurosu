@@ -143,7 +143,7 @@ partial class AnaForm
         // 
         // btnBulmacaYukle
         // 
-        btnBulmacaYukle.Caption = "Bulmaca Yükle";
+        btnBulmacaYukle.Caption = "Vaka Yükle";
         btnBulmacaYukle.Id = 14;
         btnBulmacaYukle.Name = "btnBulmacaYukle";
         btnBulmacaYukle.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;

@@ -118,13 +118,13 @@ public partial class AnaForm : RibbonForm
     private void btnBulmacaYukle_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(() =>
     {
         if (viewDedektif.DataRowCount == 0)
-            throw new GecersizIslemException("Bulmaca yüklemek için önce bir dedektif ekleyin.");
-        var dedektif = viewDedektif.SeciliSatir<DedektifSatiri>("dedektif (bulmacayı çözecek kişi)");
+            throw new GecersizIslemException("Vaka yüklemek için önce bir dedektif ekleyin.");
+        var dedektif = viewDedektif.SeciliSatir<DedektifSatiri>("dedektif (vakayı çözecek kişi)");
 
         using var dialog = new OpenFileDialog
         {
-            Title = "Bulmaca Dosyası Seç",
-            Filter = "Bulmaca dosyası (*.json)|*.json",
+            Title = "Vaka Dosyası Seç",
+            Filter = "Vaka dosyası (*.json)|*.json",
             InitialDirectory = Path.Combine(AppContext.BaseDirectory, "Bulmacalar")
         };
         if (dialog.ShowDialog(this) != DialogResult.OK)
