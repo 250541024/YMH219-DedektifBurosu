@@ -13,8 +13,10 @@ public partial class VakaAsistaniForm : XtraForm
     private readonly VakaAsistani _asistan;
     private readonly CancellationTokenSource _iptal = new();
 
-    public VakaAsistaniForm(VakaAsistani asistan, string vakaBasligi)
+    /// <param name="sorgulanacakSupheli">Verilirse form açılır açılmaz bu kişi için sorgu soruları istenir.</param>
+    public VakaAsistaniForm(VakaAsistani asistan, string vakaBasligi, string? sorgulanacakSupheli = null)
     {
+        _sorgulanacakSupheli = sorgulanacakSupheli;
         InitializeComponent();
         _asistan = asistan;
         Text = $"Vaka Asistanı — {vakaBasligi}";
@@ -31,7 +33,36 @@ public partial class VakaAsistaniForm : XtraForm
             memoSohbet.Text = "Asistanın her şüpheli için suçluluk yüzdesi ve gerekçesi için \"Tahmin Et\" " +
                               "butonuna basın veya bir soru yazın. Örnek: \"Selim'in alibisi sağlam mı?\"";
         }
+        BasligiSigdir();
         ActiveControl = txtSoru; // Açılışta imleç soru kutusunda olur, karşılama yazısı seçili görünmez.
+    }
+
+    private readonly string? _sorgulanacakSupheli;
+
+    protected override void OnResize(EventArgs e)
+    {
+        base.OnResize(e);
+        if (lblBaslik is not null)
+            BasligiSigdir();
+    }
+
+    /// <summary>Uzun vaka adı pencereye sığmazsa başlığın yazısı küçültülür.</summary>
+    private void BasligiSigdir()
+    {
+        int genislik = ClientSize.Width - lblBaslik.Padding.Horizontal - 8;
+        var yazi = lblBaslik.Appearance.Font;
+        float boyut = 16;
+        while (boyut > 10 && TextRenderer.MeasureText(lblBaslik.Text, new Font(yazi.FontFamily, boyut, FontStyle.Bold)).Width > genislik)
+            boyut -= 1;
+        if (Math.Abs(yazi.Size - boyut) > 0.1)
+            lblBaslik.Appearance.Font = new Font(yazi.FontFamily, boyut, FontStyle.Bold);
+    }
+
+    protected override async void OnShown(EventArgs e)
+    {
+        base.OnShown(e);
+        if (_sorgulanacakSupheli is string ad)
+            await IstekGonder($"{ad} için sorgu soruları hazırla", iptal => _asistan.SorguSorulariAsync(ad, iptal));
     }
 
     private async void btnAnaliz_Click(object sender, EventArgs e) =>

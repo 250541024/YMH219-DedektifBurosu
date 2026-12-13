@@ -98,6 +98,8 @@ Vaka dosyasındaki **Vaka Asistanı** butonu, vakanın şüphelilerini, deliller
 ifadelerini Google Gemini modeline gönderir. Asistan vakayı özetler, ifadeler ve deliller
 arasındaki çelişkileri gösterir ve dedektife sonraki adımları önerir. Dedektif ayrıca serbest
 soru sorabilir; önceki sorular hatırlandığı için devam soruları da anlaşılır.
+Şüpheli listesindeki **Sorgu Soruları** butonu, seçili şüpheli için motivasyonuna, alibisine
+ve ona bağlı delillere dayanan 5 sorgu sorusunu amaçlarıyla birlikte hazırlar.
 
 - Asistan yalnızca dosyadaki bilgilere dayanacak ve kimseyi kesin olarak suçlamayacak
   şekilde yönlendirilir; karar her zaman dedektife aittir.

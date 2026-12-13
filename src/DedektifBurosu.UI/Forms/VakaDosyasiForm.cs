@@ -75,7 +75,8 @@ public partial class VakaDosyasiForm : XtraForm
         viewDelil.Doldur(_vaka.Deliller.OrderBy(d => d.BulunmaTarihi)
             .Select(d => new DelilSatiri(d)).ToList());
 
-        pnlSupheliButon.Enabled = _vaka.AcikMi && !_vaka.BulmacaMi;
+        // Sorgu soruları yalnızca okur; kapalı vakada ve bulmacada da kullanılabilir.
+        btnSupheliYeni.Enabled = btnSupheliDuzenle.Enabled = btnSupheliSil.Enabled = _vaka.AcikMi && !_vaka.BulmacaMi;
         pnlDelilButon.Enabled = btnVakaKapat.Enabled = _vaka.AcikMi;
         btnDelilYeni.Enabled = btnDelilDuzenle.Enabled = btnDelilSil.Enabled = !_vaka.BulmacaMi;
         btnVakaKapat.Text = _vaka.BulmacaMi ? "Suçluyu Seç" : "Vakayı Kapat";
@@ -178,6 +179,14 @@ public partial class VakaDosyasiForm : XtraForm
     private void btnRapor_Click(object sender, EventArgs e) => Mesaj.Calistir(() => RaporGosterici.Goster(_vaka));
 
     // ---------- Şüpheli işlemleri ----------
+
+    /// <summary>Seçili şüpheli için yapay zekaya sorgu soruları hazırlatır.</summary>
+    private void btnSorgu_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
+    {
+        var satir = viewSupheli.SeciliSatir<SupheliSatiri>("şüpheli");
+        using var form = new VakaAsistaniForm(_asistanOlustur(_vaka.Id), _vaka.Baslik, satir.TamAd);
+        form.ShowDialog(this);
+    });
 
     private void btnSupheliYeni_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
     {

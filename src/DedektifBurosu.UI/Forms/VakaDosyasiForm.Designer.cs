@@ -39,6 +39,7 @@ partial class VakaDosyasiForm
         btnSupheliYeni = new DevExpress.XtraEditors.SimpleButton();
         btnSupheliDuzenle = new DevExpress.XtraEditors.SimpleButton();
         btnSupheliSil = new DevExpress.XtraEditors.SimpleButton();
+        btnSorgu = new DevExpress.XtraEditors.SimpleButton();
         gridSupheli = new DevExpress.XtraGrid.GridControl();
         viewSupheli = new DevExpress.XtraGrid.Views.Grid.GridView();
         colSupheliTamAd = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -175,6 +176,7 @@ partial class VakaDosyasiForm
         pnlSupheliButon.Controls.Add(btnSupheliYeni);
         pnlSupheliButon.Controls.Add(btnSupheliDuzenle);
         pnlSupheliButon.Controls.Add(btnSupheliSil);
+        pnlSupheliButon.Controls.Add(btnSorgu);
         pnlSupheliButon.Dock = DockStyle.Top;
         pnlSupheliButon.Location = new Point(2, 28);
         pnlSupheliButon.Name = "pnlSupheliButon";
@@ -207,6 +209,15 @@ partial class VakaDosyasiForm
         btnSupheliSil.TabIndex = 2;
         btnSupheliSil.Text = "Sil";
         btnSupheliSil.Click += btnSupheliSil_Click;
+        // 
+        // btnSorgu
+        // 
+        btnSorgu.Location = new Point(434, 7);
+        btnSorgu.Name = "btnSorgu";
+        btnSorgu.Size = new Size(150, 36);
+        btnSorgu.TabIndex = 3;
+        btnSorgu.Text = "Sorgu Soruları";
+        btnSorgu.Click += btnSorgu_Click;
         // 
         // gridSupheli
         // 
@@ -488,6 +499,7 @@ partial class VakaDosyasiForm
     private DevExpress.XtraEditors.SimpleButton btnSupheliYeni;
     private DevExpress.XtraEditors.SimpleButton btnSupheliDuzenle;
     private DevExpress.XtraEditors.SimpleButton btnSupheliSil;
+    private DevExpress.XtraEditors.SimpleButton btnSorgu;
     private DevExpress.XtraGrid.GridControl gridSupheli;
     private DevExpress.XtraGrid.Views.Grid.GridView viewSupheli;
     private DevExpress.XtraGrid.Columns.GridColumn colSupheliTamAd;
