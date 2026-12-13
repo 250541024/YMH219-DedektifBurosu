@@ -1,5 +1,4 @@
 using System.Text;
-using System.Text.RegularExpressions;
 using DedektifBurosu.Entities.Deliller;
 using DedektifBurosu.Entities.Enums;
 using DedektifBurosu.Entities.Vakalar;
@@ -10,7 +9,7 @@ namespace DedektifBurosu.Business.YapayZeka;
 /// Bir vaka için yapay zeka asistanı. Vakanın bilgilerini metne çevirip modele verir,
 /// sohbet geçmişini tutar. Hangi modelin kullanıldığını bilmez (IYapayZekaServisi).
 /// </summary>
-public class VakaAsistani
+public class VakaAsistani : YapayZekaSohbeti
 {
     private const string SistemTalimati = """
         Sen bir dedektif bürosunda çalışan yardımcı bir yapay zeka asistanısın.
@@ -35,7 +34,6 @@ public class VakaAsistani
         DEĞERLENDİRME: Şu anki bilgilere göre en güçlü şüpheliyi ve nedenini belirt; kesin olmadığını vurgula.
         """;
 
-    /// <summary>Açık bulmacada eklenen kurallar: asistan oyunu bozmamalı.</summary>
     /// <summary>
     /// Açık bulmacada eklenen kurallar. Asistan gizli çözümü bilmez; dosyayı kendisi inceleyip
     /// bir tahmin yapar. Suçluyu seçip vakayı kapatmak dedektife kalır.
@@ -78,15 +76,10 @@ public class VakaAsistani
           sorunun neyi ortaya çıkarmaya çalıştığını yaz.
         """;
 
-    private readonly IYapayZekaServisi _servis;
-    private readonly string _vakaMetni;
-    private readonly List<SohbetMesaji> _gecmis = new();
     private readonly List<string> _supheliler;
 
-    public VakaAsistani(IYapayZekaServisi servis, Vaka vaka)
+    public VakaAsistani(IYapayZekaServisi servis, Vaka vaka) : base(servis, VakaMetni(vaka))
     {
-        _servis = servis;
-        _vakaMetni = VakaMetni(vaka);
         _supheliler = vaka.Supheliler.Select(s => s.TamAd).ToList();
         BulmacaModu = vaka.BulmacaMi && vaka.AcikMi;
     }
@@ -94,7 +87,7 @@ public class VakaAsistani
     /// <summary>Açık bulmacada asistan çözümü bilmeden kendi tahminini ve yüzdelerini verir.</summary>
     public bool BulmacaModu { get; }
 
-    private string Talimat => BulmacaModu ? SistemTalimati + BulmacaTalimati : SistemTalimati;
+    protected override string Talimat => BulmacaModu ? SistemTalimati + BulmacaTalimati : SistemTalimati;
 
     /// <summary>Vakanın genel değerlendirmesini, bulmacada ise suçluluk tahminini ister.</summary>
     public Task<string> AnalizEtAsync(CancellationToken iptal = default) =>
@@ -106,30 +99,26 @@ public class VakaAsistani
     /// </summary>
     public Task<string> SorguSorulariAsync(string supheliAdi, CancellationToken iptal = default)
     {
-        if (!_supheliler.Contains(supheliAdi))
-            throw new YapayZekaException($"{supheliAdi} bu vakanın şüphelileri arasında yok.");
+        SupheliyiDogrula(supheliAdi);
         return SorAsync(string.Format(SorguIstegi, supheliAdi), iptal);
     }
 
+    protected override string BosSoruUyarisi => "Asistana sormak için bir soru yazın.";
+
     /// <summary>
-    /// Dedektifin sorusunu gönderir. Önceki soru ve yanıtlar da gönderilir; böylece
-    /// "peki ya Kemal?" gibi devam soruları anlaşılır.
+    /// Sorgu odasını açar: yapay zeka bu şüpheliyi canlandırır. Asistanla aynı vaka metnini
+    /// ve aynı servisi kullanır, yalnızca talimatı farklıdır.
     /// </summary>
-    public async Task<string> SorAsync(string soru, CancellationToken iptal = default)
+    public SupheliSorgusu SorguBaslat(string supheliAdi)
     {
-        if (string.IsNullOrWhiteSpace(soru))
-            throw new YapayZekaException("Asistana sormak için bir soru yazın.");
+        SupheliyiDogrula(supheliAdi);
+        return new SupheliSorgusu(Servis, VakaDosyasi, supheliAdi);
+    }
 
-        // İlk mesaj vaka dosyasını taşır; sonraki sorular ona eklenir.
-        string mesaj = _gecmis.Count == 0 ? $"VAKA DOSYASI\n{_vakaMetni}\n\nİSTEK\n{soru.Trim()}" : soru.Trim();
-        var gonderilecek = new List<SohbetMesaji>(_gecmis) { new(true, mesaj) };
-
-        string yanit = Temizle(await _servis.YanitAlAsync(Talimat, gonderilecek, iptal));
-
-        // Geçmişe yalnızca yanıt gelince eklenir; hata olursa soru tekrar sorulabilir.
-        _gecmis.Add(new SohbetMesaji(true, mesaj));
-        _gecmis.Add(new SohbetMesaji(false, yanit));
-        return yanit;
+    private void SupheliyiDogrula(string supheliAdi)
+    {
+        if (!_supheliler.Contains(supheliAdi))
+            throw new YapayZekaException($"{supheliAdi} bu vakanın şüphelileri arasında yok.");
     }
 
     /// <summary>
@@ -200,14 +189,5 @@ public class VakaAsistani
         }
 
         return sb.ToString();
-    }
-
-    /// <summary>Model kurala rağmen Markdown kullanırsa işaretleri temizler.</summary>
-    private static string Temizle(string metin)
-    {
-        metin = metin.Replace("**", "").Replace("__", "");
-        metin = Regex.Replace(metin, @"^\s*#+\s*", "", RegexOptions.Multiline);
-        metin = Regex.Replace(metin, @"^(\s*)[*•]\s+", "$1- ", RegexOptions.Multiline);
-        return metin.Trim();
     }
 }
