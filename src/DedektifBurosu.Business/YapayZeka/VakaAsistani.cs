@@ -65,14 +65,29 @@ public class VakaAsistani
         Son satırda bunun bir tahmin olduğunu ve kararın dedektife ait olduğunu belirt.
         """;
 
+    /// <summary>{0}: sorgulanacak şüphelinin adı.</summary>
+    private const string SorguIstegi = """
+        {0} adlı şüpheliyi sorgulayacak dedektif için 5 sorgu sorusu hazırla.
+        - Sorular bu kişinin motivasyonuna, alibisine, ona bağlı delillere ve tanık ifadelerindeki
+          ayrıntılara dayansın; her soru dosyadaki belirli bir bilgiye (saat, yer, belge, ifade) işaret etsin.
+        - Sorulardaki saatleri, yerleri ve kişi adlarını dosyada yazdığı gibi kullan; bir saatin kime
+          ait olduğunu karıştırma ve dosyada olmayan bir ayrıntıyı soruya koyma.
+        - Sorulan kişiye doğrudan "siz" diye hitap et. Soruları suçlayıcı değil, açıklama isteyen
+          bir dille yaz.
+        - Soruları 1'den 5'e numaralandır. Her sorunun altına "Amaç:" ile başlayan bir cümlede bu
+          sorunun neyi ortaya çıkarmaya çalıştığını yaz.
+        """;
+
     private readonly IYapayZekaServisi _servis;
     private readonly string _vakaMetni;
     private readonly List<SohbetMesaji> _gecmis = new();
+    private readonly List<string> _supheliler;
 
     public VakaAsistani(IYapayZekaServisi servis, Vaka vaka)
     {
         _servis = servis;
         _vakaMetni = VakaMetni(vaka);
+        _supheliler = vaka.Supheliler.Select(s => s.TamAd).ToList();
         BulmacaModu = vaka.BulmacaMi && vaka.AcikMi;
     }
 
@@ -84,6 +99,17 @@ public class VakaAsistani
     /// <summary>Vakanın genel değerlendirmesini, bulmacada ise suçluluk tahminini ister.</summary>
     public Task<string> AnalizEtAsync(CancellationToken iptal = default) =>
         SorAsync(BulmacaModu ? TahminIstegi : AnalizIstegi, iptal);
+
+    /// <summary>
+    /// Şüpheliyi sorgulamak için dosyadaki bilgilere dayanan 5 soru hazırlatır.
+    /// Sorular sohbete eklenir; dedektif ardından "2. soruyu açıkla" gibi devam edebilir.
+    /// </summary>
+    public Task<string> SorguSorulariAsync(string supheliAdi, CancellationToken iptal = default)
+    {
+        if (!_supheliler.Contains(supheliAdi))
+            throw new YapayZekaException($"{supheliAdi} bu vakanın şüphelileri arasında yok.");
+        return SorAsync(string.Format(SorguIstegi, supheliAdi), iptal);
+    }
 
     /// <summary>
     /// Dedektifin sorusunu gönderir. Önceki soru ve yanıtlar da gönderilir; böylece
