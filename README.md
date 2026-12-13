@@ -100,6 +100,9 @@ arasındaki çelişkileri gösterir ve dedektife sonraki adımları önerir. Ded
 soru sorabilir; önceki sorular hatırlandığı için devam soruları da anlaşılır.
 Şüpheli listesindeki **Sorgu Soruları** butonu, seçili şüpheli için motivasyonuna, alibisine
 ve ona bağlı delillere dayanan 5 sorgu sorusunu amaçlarıyla birlikte hazırlar.
+Ardından **Sorguyu Başlat** ile sorgu odası açılır: yapay zeka şüpheliyi canlandırır ve sorulara
+onun ağzından, yalnızca dosyadaki bilgilere dayanarak yanıt verir. Bu bir canlandırmadır; yanıtlar
+vaka dosyasına kaydedilmez ve delil sayılmaz.
 
 - Asistan yalnızca dosyadaki bilgilere dayanacak ve kimseyi kesin olarak suçlamayacak
   şekilde yönlendirilir; karar her zaman dedektife aittir.

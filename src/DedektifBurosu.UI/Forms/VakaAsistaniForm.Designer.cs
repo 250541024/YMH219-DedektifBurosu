@@ -34,6 +34,7 @@ partial class VakaAsistaniForm
         txtSoru = new DevExpress.XtraEditors.TextEdit();
         btnSor = new DevExpress.XtraEditors.SimpleButton();
         btnAnaliz = new DevExpress.XtraEditors.SimpleButton();
+        btnSorguBaslat = new DevExpress.XtraEditors.SimpleButton();
         pnlBekle = new DevExpress.XtraEditors.PanelControl();
         prgBekle = new DevExpress.XtraEditors.MarqueeProgressBarControl();
         lblBekle = new DevExpress.XtraEditors.LabelControl();
@@ -87,6 +88,7 @@ partial class VakaAsistaniForm
         // 
         pnlAlt.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
         pnlAlt.Controls.Add(pnlBekle);
+        pnlAlt.Controls.Add(btnSorguBaslat);
         pnlAlt.Controls.Add(btnAnaliz);
         pnlAlt.Controls.Add(btnSor);
         pnlAlt.Controls.Add(txtSoru);
@@ -125,6 +127,17 @@ partial class VakaAsistaniForm
         btnAnaliz.TabIndex = 2;
         btnAnaliz.Text = "Vakayı Analiz Et";
         btnAnaliz.Click += btnAnaliz_Click;
+        // 
+        // btnSorguBaslat
+        // 
+        btnSorguBaslat.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnSorguBaslat.Location = new Point(652, 58);
+        btnSorguBaslat.Name = "btnSorguBaslat";
+        btnSorguBaslat.Size = new Size(232, 36);
+        btnSorguBaslat.TabIndex = 4;
+        btnSorguBaslat.Text = "Sorguyu Başlat";
+        btnSorguBaslat.Visible = false;
+        btnSorguBaslat.Click += btnSorguBaslat_Click;
         // 
         // pnlBekle
         // 
@@ -187,6 +200,7 @@ partial class VakaAsistaniForm
     private DevExpress.XtraEditors.TextEdit txtSoru;
     private DevExpress.XtraEditors.SimpleButton btnSor;
     private DevExpress.XtraEditors.SimpleButton btnAnaliz;
+    private DevExpress.XtraEditors.SimpleButton btnSorguBaslat;
     private DevExpress.XtraEditors.PanelControl pnlBekle;
     private DevExpress.XtraEditors.MarqueeProgressBarControl prgBekle;
     private DevExpress.XtraEditors.LabelControl lblBekle;

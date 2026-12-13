@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using DedektifBurosu.Business.YapayZeka;
 using DedektifBurosu.UI.Yardimcilar;
 using DevExpress.XtraEditors;
@@ -19,6 +20,7 @@ public partial class VakaAsistaniForm : XtraForm
         _sorgulanacakSupheli = sorgulanacakSupheli;
         InitializeComponent();
         _asistan = asistan;
+        _vakaBasligi = vakaBasligi;
         Text = $"Vaka Asistanı — {vakaBasligi}";
         lblBaslik.Text = $"Vaka Asistanı — {vakaBasligi}";
         memoSohbet.Text = "Vakanın genel değerlendirmesi için \"Vakayı Analiz Et\" butonuna basın veya " +
@@ -38,6 +40,8 @@ public partial class VakaAsistaniForm : XtraForm
     }
 
     private readonly string? _sorgulanacakSupheli;
+    private readonly string _vakaBasligi;
+    private List<string> _hazirSorular = new();
 
     protected override void OnResize(EventArgs e)
     {
@@ -61,9 +65,26 @@ public partial class VakaAsistaniForm : XtraForm
     protected override async void OnShown(EventArgs e)
     {
         base.OnShown(e);
-        if (_sorgulanacakSupheli is string ad)
-            await IstekGonder($"{ad} için sorgu soruları hazırla", iptal => _asistan.SorguSorulariAsync(ad, iptal));
+        if (_sorgulanacakSupheli is not string ad)
+            return;
+
+        string? sorular = null;
+        await IstekGonder($"{ad} için sorgu soruları hazırla", async iptal => sorular = await _asistan.SorguSorulariAsync(ad, iptal));
+        if (sorular is null)
+            return;
+
+        // "1. ..." ile başlayan satırlar sorgu odasında hazır soru olarak listelenir.
+        _hazirSorular = Regex.Matches(sorular, @"^\s*[1-9][.)]\s+(.+?)\s*$", RegexOptions.Multiline)
+                             .Select(m => m.Groups[1].Value).ToList();
+        btnSorguBaslat.Visible = true;
     }
+
+    /// <summary>Yapay zekanın şüpheliyi canlandırdığı sorgu odasını açar.</summary>
+    private void btnSorguBaslat_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
+    {
+        using var form = new SorguOdasiForm(_asistan.SorguBaslat(_sorgulanacakSupheli!), _vakaBasligi, _hazirSorular);
+        form.ShowDialog(this);
+    });
 
     private async void btnAnaliz_Click(object sender, EventArgs e) =>
         await IstekGonder(_asistan.BulmacaModu ? "Tahmin et" : "Vakayı analiz et", iptal => _asistan.AnalizEtAsync(iptal));
@@ -129,7 +150,7 @@ public partial class VakaAsistaniForm : XtraForm
 
     private void Mesgul(bool mesgul)
     {
-        btnAnaliz.Enabled = btnSor.Enabled = txtSoru.Enabled = !mesgul;
+        btnAnaliz.Enabled = btnSor.Enabled = txtSoru.Enabled = btnSorguBaslat.Enabled = !mesgul;
         pnlBekle.Visible = mesgul;
         UseWaitCursor = mesgul;
         if (!mesgul)
