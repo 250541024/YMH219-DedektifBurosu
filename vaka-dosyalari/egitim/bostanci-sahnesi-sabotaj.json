@@ -4,10 +4,38 @@
   "acilisTarihi": "05.12.2026",
   "olayAnlatimi": "Özel bir tiyatro olan Bostancı Sahnesi, 3 Aralık 2026 akşamı yeni oyunu Fırtına'nın prömiyerini yaptı. Salon tamamen doluydu; davetliler arasında basın mensupları ve sponsorlar vardı. Birinci perde 20.00'de başladı ve 20.30'da bitti. Perde arası 20.30 ile 20.45 arasındaydı.\n\nSaat 20.39'da, perde arası sürerken sahne ve salon ışıklarının tamamı aniden söndü, ses sistemi sustu. Yalnızca acil durum aydınlatması yandı. İkinci perde başlatılamadı ve prömiyer iptal edildi; seyircilere bilet ücretleri iade edildi.\n\nErtesi gün yapılan incelemede, tiyatronun bodrumundaki elektrik dağıtım odasında (dimmer odası) sahneyi besleyen ana kablonun kesildiği anlaşıldı. Dimmer odasının kapısı kartla açılır; kart kapıdan hem girerken hem çıkarken okutulur ve sistem her geçişi kaydeder. Kişisel kartı olan yalnızca iki kişi var: ışık tasarımcısı Tolga Erim ve sahne amiri Deniz Koral. Ayrıca 1, 2 ve 3 numaralı üç yedek kart, sahne amirinin masasının kilitli çekmecesinde durur; bir yedek kart ancak teslim defterine imzayla yazılarak birine verilebilir.\n\nBodruma inen tek merdiven, kulis koridorunun sonundadır. Perde arasında oyuncular ya kulisteki makyaj odasında ya da sahnedeki dekor değişiminde olur. Tiyatro bir süredir ciddi mali sıkıntı içinde. Soruşturma, o gece tiyatroda bulunan dört kişi üzerinde yoğunlaştı.",
   "supheliler": [
-    { "ad": "Tolga", "soyad": "Erim", "yas": 34, "motivasyon": "Işık tasarımcısı; dimmer odasına kendi kartıyla girebiliyor. Ücret anlaşmazlığı yüzünden prömiyerden sonra tiyatrodan ayrılacağını söylemişti.", "alibiVar": true },
-    { "ad": "Ece", "soyad": "Barlas", "yas": 29, "motivasyon": "Başrolün yedek oyuncusu. Rolün kendisine verilmemesine kırgın; prömiyer bozulursa rolün ona geçebileceği kulislerde konuşuluyordu.", "alibiVar": true },
-    { "ad": "Murat", "soyad": "Sancak", "yas": 52, "motivasyon": "Tiyatronun müdür yardımcısı ve mali işlerden sorumlusu. Tiyatronun bankalara ve sanatçılara ağır borçları var.", "alibiVar": true },
-    { "ad": "Deniz", "soyad": "Koral", "yas": 41, "motivasyon": "Sahne amiri; dimmer odası kartı onda, yedek kartlar da onun çekmecesinde. Geçen hafta yönetmenle sahnede yüksek sesle tartışmıştı.", "alibiVar": true }
+    {
+      "ad": "Tolga",
+      "soyad": "Erim",
+      "yas": 34,
+      "motivasyon": "Işık tasarımcısı; dimmer odasına kendi kartıyla girebiliyor. Ücret anlaşmazlığı yüzünden prömiyerden sonra tiyatrodan ayrılacağını söylemişti.",
+      "alibiVar": true,
+      "ifade": "Saat 18.00'de dimmer odasını kontrol ettim, bütün hatlar sağlamdı; kapı koluna o sırada dokunmuşumdur. Gösteri boyunca ışık kontrol odasından hiç çıkmadım, ışıklar sönünce de telsizle sahneye ulaşmaya çalıştım. Ücretimi alamadığım için tiyatrodan ayrılacaktım, doğru; ama kendi prömiyerimi neden batırayım?"
+    },
+    {
+      "ad": "Ece",
+      "soyad": "Barlas",
+      "yas": 29,
+      "motivasyon": "Başrolün yedek oyuncusu. Rolün kendisine verilmemesine kırgın; prömiyer bozulursa rolün ona geçebileceği kulislerde konuşuluyordu.",
+      "alibiVar": true,
+      "ifade": "Perde arası boyunca makyaj odasındaydım, ikinci perdedeki kısa sahnem için hazırlanıyordum. Bodruma hiç inmedim. Rolü alamadığım için kırgındım ama kimsenin emeğini mahvetmem. Sinem beni zaten sevmez, seçmelerden beri böyle."
+    },
+    {
+      "ad": "Murat",
+      "soyad": "Sancak",
+      "yas": 52,
+      "motivasyon": "Tiyatronun müdür yardımcısı ve mali işlerden sorumlusu. Tiyatronun bankalara ve sanatçılara ağır borçları var.",
+      "alibiVar": true,
+      "ifade": "Perde arasında protokolde sponsorlarla sohbet ediyordum. Bir telefon gelince kulis kapısının önüne kadar gidip orada konuştum, bodruma hiç inmedim. 3 numaralı yedek kartı sigorta eksperi için almıştım, ertesi gün sahne amirinin çekmecesine geri bıraktım, deftere yazmayı unutmuşum. Ceketimdeki toz da kulis kapısının önündeki eski dekor parçalarına sürtünmemden."
+    },
+    {
+      "ad": "Deniz",
+      "soyad": "Koral",
+      "yas": 41,
+      "motivasyon": "Sahne amiri; dimmer odası kartı onda, yedek kartlar da onun çekmecesinde. Geçen hafta yönetmenle sahnede yüksek sesle tartışmıştı.",
+      "alibiVar": true,
+      "ifade": "Perde arası boyunca sahnedeydim, ekiple ikinci perdenin dekorunu kurduk. Kendi kartım hep boynumdaydı. 3 numaralı yedek kartı 1 Aralık'ta imzayla Murat Bey'e verdim; geri getirmedi, çekmecede yok. Yönetmenle tartışmamız sahne düzeni yüzündendi, bu işle hiçbir ilgisi yok."
+    }
   ],
   "deliller": [
     {

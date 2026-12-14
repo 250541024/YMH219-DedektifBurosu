@@ -9,28 +9,32 @@
       "soyad": "Altun",
       "yas": 45,
       "motivasyon": "Muhasebe müdürü; ödemeler onun kullanıcı adıyla onaylanmış. Çalışanlar arasında yüklü bir kumar borcu olduğu konuşuluyor.",
-      "alibiVar": false
+      "alibiVar": false,
+      "ifade": "Bu ödemelerin hiçbirini onaylamadım. Ofiste programa her zaman kartımla girerim, evden hiç çalışmam; VPN şifremi en son ne zaman kullandığımı bile hatırlamıyorum. 12 Ekim gecesi ameliyattaydım, hastane kayıtları ortada. Kumar borcum olduğu da kötü bir dedikodudan ibaret."
     },
     {
       "ad": "Selin",
       "soyad": "Doğru",
       "yas": 31,
       "motivasyon": "Muhasebe uzmanı; faturaları sisteme giren ve ödemeleri hazırlayan kişi. Bu yaz beklediği terfiyi alamadı ve buna çok içerlediğini söylemiş.",
-      "alibiVar": true
+      "alibiVar": true,
+      "ifade": "Doruk Lojistik'in faturalarını, bana gelen faturaları her zaman yaptığım gibi sisteme girdim; firmanın sahte olduğunu bilmiyordum. Kerem Bey'in şifresini bilmem, onun adına kimseyi aramadım; 10 Eylül sabahı masamda tedarikçilerle telefonda görüşüyordum. Onaylar yapılan gecelerde evde annemleydim. Deniz Doğru adında birini tanımıyorum, soyadımız aynı diye beni suçlamanız haksızlık."
     },
     {
       "ad": "Burak",
       "soyad": "Ersoy",
       "yas": 38,
       "motivasyon": "Satın alma sorumlusu; Doruk Lojistik'i tedarikçi olarak sisteme o ekledi. Geçen ay maaşına göre pahalı sayılan yeni bir araç aldı.",
-      "alibiVar": true
+      "alibiVar": true,
+      "ifade": "Doruk Lojistik'i muhasebeden gelen talep üzerine sisteme ekledim; acil nakliye faturaları olduğunu söylediler, ben de formu doldurdum. Firmayı kendim incelemedim, bu benim hatam. 16 Kasım'da İzmir'deki fuardaydım. Arabamı ise babamdan kalan arsayı satarak aldım, tapu kayıtları ortada."
     },
     {
       "ad": "Nazlı",
       "soyad": "Kaya",
       "yas": 27,
       "motivasyon": "Bilgi işlem destek uzmanı; şifre sıfırlama yetkisi var. Şirketin küçülme planında işten çıkarılacaklar listesinde adı geçiyor.",
-      "alibiVar": true
+      "alibiVar": true,
+      "ifade": "10 Eylül sabahı dahili bir hattan arayan kişi Kerem Bey olduğunu söyledi ve şifresini unuttuğunu belirtti. Muhasebe katından aradığı için şüphelenmedim, şifreyi sıfırlayıp geçici şifreyi telefonda söyledim; sesini dikkatle dinlemedim, bunun için üzgünüm. 12–20 Eylül arasında yıllık izindeydim ve Tiflis'teydim."
     }
   ],
   "deliller": [

@@ -9,35 +9,40 @@
       "soyad": "Karahan",
       "yas": 42,
       "motivasyon": "Özel antika tamir atölyesi ağır borç altında; geçen ay müze yönetiminden istediği ek prim reddedilince sert bir tartışma yaşadı.",
-      "alibiVar": false
+      "alibiVar": false,
+      "ifade": "O akşam başım çok ağrıyordu. 19.55 gibi Restorasyon Odası'nda kart askımı çıkarıp masaya bıraktım, unuttuğumu ancak ertesi gün anladım. Temiz hava almak için Güney Terası'na çıktım, atölyemin alacaklılarından biriyle uzun bir telefon görüşmesi yaptım; anonsu duyana kadar içeri girmedim. Vitrine o gün yalnızca 18.30'daki nem bakımında dokundum, kartuşu eldivensiz değiştirdim, tutanakta da yazıyor. 20.15'te vitrini ben açmadım."
     },
     {
       "ad": "Defne",
       "soyad": "Aksoy",
       "yas": 34,
       "motivasyon": "Baş küratörlük terfisinde göz ardı edildi; ayrıca başarısız bir özel antika yatırımı yüzünden Lalezar Müzayede'ye yüksek miktarda borcu bulunuyor.",
-      "alibiVar": true
+      "alibiVar": true,
+      "ifade": "Akşam boyunca Pelin'le 1 numaralı masadaydım. Bir ara telefonuma önemli bir mesaj geldi, Batı Fuayesi'ne çıkıp iki dakika kadar konuştum ve hemen masama döndüm. Arşiv Odası'na o akşam hiç girmedim; panodaki iz, işim gereği oraya sık girdiğim için eskiden kalmış olmalı. Neyin çalındığını ve nasıl çalındığını ben de ancak ertesi sabah öğrendim."
     },
     {
       "ad": "Tarık",
       "soyad": "Yılmazer",
       "yas": 56,
       "motivasyon": "Yıldız Pusulası'nı yıllardır özel koleksiyonuna katmak istiyor; müzeye sunduğu iki yüksek satın alma teklifi reddedildi ve açılış öncesi müdürle tartıştı.",
-      "alibiVar": true
+      "alibiVar": true,
+      "ifade": "Yıldız Pusulası'nı koleksiyonuma katmak istediğimi hiç saklamadım; iki teklif verdim, ikisi de reddedildi, açılıştan önce müdürle de tartıştım. Ama yemek boyunca masamdan bir an bile kalkmadım. Karşımda oturan Cemil Bozdağ'la yarım saat kronometreler üzerine tartıştık, o da söyleyecektir."
     },
     {
       "ad": "Beren",
       "soyad": "Çelik",
       "yas": 27,
       "motivasyon": "Bağlı olduğu Kuzey Güvenlik firması müzenin yeni yıl güvenlik ihalesini kaybetmek üzere; mevcut sistemin açıklarını göstermek isteyebileceği düşünülüyor.",
-      "alibiVar": true
+      "alibiVar": true,
+      "ifade": "Elektrik panosunun bakımını 17.00'de bitirdim; iç kapağı tamamen temizleyip mühürledim. 19.40'ta servis aracıyla müzeden çıktım ve ancak olaydan sonra çağrılınca, 20.45'te geri döndüm. Hırsızlık sırasında binada değildim."
     },
     {
       "ad": "Orhan",
       "soyad": "Kutlu",
       "yas": 49,
       "motivasyon": "Kardeşinin tekne tamirhanesine kefil olduğu için ciddi mali sıkıntı içinde; binadaki tüm fiziksel anahtarlara ve kamera kör noktalarına hakim.",
-      "alibiVar": true
+      "alibiVar": true,
+      "ifade": "Saat 20.00'de Doğu Galerisi'ni son kez kontrol ettim, Yıldız Pusulası yerindeydi; galerinin ana kapısını kilitledim. 20.05'ten 20.20'ye kadar Kuzey Yükleme Rampası'nda ikram firmasının sorumlusuyla koli saydım. Telsizden kamera kesintisini duyunca hemen içeri koştum."
     }
   ],
   "deliller": [
