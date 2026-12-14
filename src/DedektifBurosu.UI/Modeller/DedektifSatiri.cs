@@ -17,7 +17,7 @@ public class DedektifSatiri
         Id = dedektif.Id;
         TamAd = dedektif.TamAd;
         Rutbe = dedektif.Rutbe.GorunenAd();
-        AcikVaka = dedektif.Vakalar.Count(v => v.AcikMi);
+        AcikVaka = dedektif.Vakalar.Count(v => v.AcikMi && !v.BulmacaMi); // eğitim vakaları sayılmaz
         KapattigiVaka = dedektif.KapattigiVakaSayisi;
     }
 }

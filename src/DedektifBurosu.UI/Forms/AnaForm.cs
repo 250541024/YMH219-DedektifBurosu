@@ -53,7 +53,8 @@ public partial class AnaForm : RibbonForm
 
         BuroOzeti ozet = _buro.OzetGetir();
         barStaticDurum.Caption =
-            $"Açık vaka: {ozet.AcikVaka}   |   Çözülen vaka: {ozet.CozulenVaka}   |   Dedektif: {ozet.Dedektif}";
+            $"Açık vaka: {ozet.AcikVaka}   |   Çözülen vaka: {ozet.CozulenVaka}   |   " +
+            $"Eğitim vakası: {ozet.EgitimVaka}   |   Dedektif: {ozet.Dedektif}";
     }
 
     private void VakalariYenile()
@@ -62,7 +63,9 @@ public partial class AnaForm : RibbonForm
                     : chkCozulen.Checked ? _buro.Vakalar.DurumaGoreGetir(VakaDurumu.Kapali)
                     : _buro.Vakalar.HepsiniGetir();
 
-        viewVaka.Doldur(vakalar.ConvertAll(v => new VakaSatiri(v)));
+        // Büro vakaları ile eğitim vakaları ayrı listelenir; ikisi birbirine karışmaz.
+        bool egitim = chkEgitim.Checked;
+        viewVaka.Doldur(vakalar.Where(v => v.BulmacaMi == egitim).Select(v => new VakaSatiri(v)).ToList());
     }
 
     private void VakaFiltresi_CheckedChanged(object sender, ItemClickEventArgs e)
@@ -93,9 +96,10 @@ public partial class AnaForm : RibbonForm
         if (form.ShowDialog(this) != DialogResult.OK)
             return;
 
-        // Yeni vaka açıktır; yalnızca çözülenler listeleniyorsa görünmesi için liste değiştirilir.
+        // Yeni vaka açık bir büro vakasıdır; listede görünmesi için gerekirse liste değiştirilir.
         if (chkCozulen.Checked)
             chkTumu.Checked = true;
+        chkBuro.Checked = true;
         Yenile();
         viewVaka.SatiraGit(form.KayitId);
     });
@@ -143,6 +147,11 @@ public partial class AnaForm : RibbonForm
         int vakaId = _buro.Vakalar.VakaYukle(json, dedektif.Id);
         if (chkCozulen.Checked)
             chkTumu.Checked = true;
+        // Yüklenen vaka kendi listesinde gösterilir: çözümlü dosya eğitim, çözümsüz dosya büro vakası.
+        if (_buro.Vakalar.Getir(vakaId).BulmacaMi)
+            chkEgitim.Checked = true;
+        else
+            chkBuro.Checked = true;
         Yenile();
         viewVaka.SatiraGit(vakaId);
         DosyayiAc(vakaId, olayAnlatiminiGoster: true);

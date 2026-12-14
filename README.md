@@ -127,15 +127,17 @@ API anahtarı koda ve repoya yazılmaz; bilgisayarın ortam değişkeninden okun
 
 Ana ekrandaki **Vaka Yükle** butonu, dışarıdan gelen bir vaka dosyasını (JSON) programa
 aktarır: olay anlatımı, şüpheliler, deliller ve tanık ifadeleri tek seferde girilir ve vaka
-seçili dedektife atanır. Örnek dosyalar `vaka-dosyalari/` klasöründedir.
+seçili dedektife atanır. Örnek dosyalar `vaka-dosyalari/gercek/` ve `vaka-dosyalari/egitim/`
+klasörlerindedir. Ana ekranda **Büro Vakaları** ve **Eğitim Vakaları** ayrı listelenir; eğitim
+vakaları büronun açık/çözülen sayılarına ve dedektiflerin kapattığı vaka sayısına katılmaz.
 
-**Gerçek vaka** (`cinaralti-eczanesi.json`): Dosyada çözüm yoktur; suçlunun kim olduğunu
+**Gerçek vaka** (`gercek/cinaralti-eczanesi.json`): Dosyada çözüm yoktur; suçlunun kim olduğunu
 kimse bilmez. Vaka normal bir vaka gibi açılır ve düzenlenebilir. Puanlama modeli şüphe
 yüzdelerini hesaplar; Vaka Asistanı dosyayı inceleyip her şüpheliye kendi tahmin yüzdesini
 ve gerekçesini verir; sorgu odasında şüpheliler sorgulanabilir. Bunlar tahmindir; suçluyu
 seçip vakayı kapatmak dedektife aittir.
 
-**Eğitim vakası** (`kuzeyyaka-muzesi.json`): Dosyada `cozum` bölümü (gerçek suçlu ve
+**Eğitim vakası** (`egitim/kuzeyyaka-muzesi.json`): Dosyada `cozum` bölümü (gerçek suçlu ve
 açıklaması) da varsa vaka, dedektiflerin pratik yapması için bir eğitim vakası olur.
 
 - Vaka açıkken şüphe yüzdeleri ve delil puanları gizlenir; şüpheli ve delil listesi

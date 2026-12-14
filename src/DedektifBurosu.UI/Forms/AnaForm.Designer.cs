@@ -42,6 +42,9 @@ partial class AnaForm
         chkTumu = new DevExpress.XtraBars.BarCheckItem();
         chkAcik = new DevExpress.XtraBars.BarCheckItem();
         chkCozulen = new DevExpress.XtraBars.BarCheckItem();
+        chkBuro = new DevExpress.XtraBars.BarCheckItem();
+        chkEgitim = new DevExpress.XtraBars.BarCheckItem();
+        ribbonPageGroupTur = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
         ribbonPageBuro = new DevExpress.XtraBars.Ribbon.RibbonPage();
         ribbonPageGroupVaka = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
         ribbonPageGroupGoster = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
@@ -87,9 +90,9 @@ partial class AnaForm
         // 
         ribbonControl.EmptyAreaImageOptions.ImagePadding = new Padding(30, 32, 30, 32);
         ribbonControl.ExpandCollapseItem.Id = 0;
-        ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, barStaticDurum, btnVakaDosya, btnVakaYeni, btnVakaDuzenle, btnVakaSil, btnDedektifYeni, btnDedektifDuzenle, btnDedektifSil, chkTumu, chkAcik, chkCozulen, btnVakaKapat, btnVakaRapor, btnBulmacaYukle });
+        ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, barStaticDurum, btnVakaDosya, btnVakaYeni, btnVakaDuzenle, btnVakaSil, btnDedektifYeni, btnDedektifDuzenle, btnDedektifSil, chkTumu, chkAcik, chkCozulen, btnVakaKapat, btnVakaRapor, btnBulmacaYukle, chkBuro, chkEgitim });
         ribbonControl.Location = new Point(0, 0);
-        ribbonControl.MaxItemId = 15;
+        ribbonControl.MaxItemId = 17;
         ribbonControl.Name = "ribbonControl";
         ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPageBuro });
         ribbonControl.Size = new Size(1200, 193);
@@ -213,9 +216,31 @@ partial class AnaForm
         chkCozulen.Name = "chkCozulen";
         chkCozulen.CheckedChanged += VakaFiltresi_CheckedChanged;
         // 
+        // chkBuro
+        // 
+        chkBuro.BindableChecked = true;
+        chkBuro.Caption = "Büro Vakaları";
+        chkBuro.CheckBoxVisibility = DevExpress.XtraBars.CheckBoxVisibility.BeforeText;
+        chkBuro.Checked = true;
+        chkBuro.CheckStyle = DevExpress.XtraBars.BarCheckStyles.Radio;
+        chkBuro.GroupIndex = 2;
+        chkBuro.Id = 15;
+        chkBuro.Name = "chkBuro";
+        chkBuro.CheckedChanged += VakaFiltresi_CheckedChanged;
+        // 
+        // chkEgitim
+        // 
+        chkEgitim.Caption = "Eğitim Vakaları";
+        chkEgitim.CheckBoxVisibility = DevExpress.XtraBars.CheckBoxVisibility.BeforeText;
+        chkEgitim.CheckStyle = DevExpress.XtraBars.BarCheckStyles.Radio;
+        chkEgitim.GroupIndex = 2;
+        chkEgitim.Id = 16;
+        chkEgitim.Name = "chkEgitim";
+        chkEgitim.CheckedChanged += VakaFiltresi_CheckedChanged;
+        // 
         // ribbonPageBuro
         // 
-        ribbonPageBuro.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroupVaka, ribbonPageGroupGoster, ribbonPageGroupDedektif });
+        ribbonPageBuro.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroupVaka, ribbonPageGroupGoster, ribbonPageGroupTur, ribbonPageGroupDedektif });
         ribbonPageBuro.Name = "ribbonPageBuro";
         ribbonPageBuro.Text = "Büro";
         // 
@@ -238,6 +263,13 @@ partial class AnaForm
         ribbonPageGroupGoster.ItemLinks.Add(chkCozulen);
         ribbonPageGroupGoster.Name = "ribbonPageGroupGoster";
         ribbonPageGroupGoster.Text = "Göster";
+        // 
+        // ribbonPageGroupTur
+        // 
+        ribbonPageGroupTur.ItemLinks.Add(chkBuro);
+        ribbonPageGroupTur.ItemLinks.Add(chkEgitim);
+        ribbonPageGroupTur.Name = "ribbonPageGroupTur";
+        ribbonPageGroupTur.Text = "Vaka Türü";
         // 
         // ribbonPageGroupDedektif
         // 
@@ -503,6 +535,9 @@ partial class AnaForm
     private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPageBuro;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupVaka;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupGoster;
+    private DevExpress.XtraBars.BarCheckItem chkBuro;
+    private DevExpress.XtraBars.BarCheckItem chkEgitim;
+    private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupTur;
     private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroupDedektif;
     private DevExpress.XtraBars.Ribbon.RibbonStatusBar ribbonStatusBar;
     private DevExpress.XtraEditors.LabelControl lblHosgeldin;

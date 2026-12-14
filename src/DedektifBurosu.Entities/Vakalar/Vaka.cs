@@ -243,7 +243,9 @@ public class Vaka : IVarlik, IRaporlanabilir
         KapanisNotu = kapanisNotu;
         KapanisTarihi = DateTime.Now;
         Durum = VakaDurumu.Kapali;
-        Dedektif.VakaKapatildi();
+        // Eğitim vakası pratik amaçlıdır; dedektifin kapattığı gerçek vakalara sayılmaz.
+        if (!BulmacaMi)
+            Dedektif.VakaKapatildi();
     }
 
     // ---------- Rapor (IRaporlanabilir) ----------

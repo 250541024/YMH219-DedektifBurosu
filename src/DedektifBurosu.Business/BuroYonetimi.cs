@@ -41,8 +41,9 @@ public class BuroYonetimi
     {
         using var db = BaglamOlustur();
         return new BuroOzeti(
-            AcikVaka: db.Vakalar.Count(v => v.Durum == VakaDurumu.Acik),
-            CozulenVaka: db.Vakalar.Count(v => v.Durum == VakaDurumu.Kapali),
+            AcikVaka: db.Vakalar.Count(v => v.Durum == VakaDurumu.Acik && v.Bulmaca == null),
+            CozulenVaka: db.Vakalar.Count(v => v.Durum == VakaDurumu.Kapali && v.Bulmaca == null),
+            EgitimVaka: db.Vakalar.Count(v => v.Bulmaca != null),
             Dedektif: db.Dedektifler.Count());
     }
 

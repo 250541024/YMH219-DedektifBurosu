@@ -48,7 +48,7 @@
 
   <!-- Örnek vaka dosyaları programın yanındaki VakaDosyalari klasörüne kopyalanır. -->
   <ItemGroup>
-    <None Include="..\..\vaka-dosyalari\*.json" Link="VakaDosyalari\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\vaka-dosyalari\**\*.json" Link="VakaDosyalari\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <PropertyGroup>
