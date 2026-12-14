@@ -16,7 +16,8 @@ public static class BulmacaGosterici
             return;
 
         string metin = vaka.OlayAnlatimi + "\n\n— — —\n" + (vaka.BulmacaMi
-            ? "Bu bir eğitim vakası; çözümü önceden biliniyor. Şüpheliler ve deliller vaka dosyasında. Bir satırın " +
+            ? "Bu bir eğitim vakası; çözümü önceden biliniyor. Sorgu yapılmaz; şüphelilerin ifadeleri, deliller ve " +
+              "tanık ifadeleri vaka dosyasında. Bir satırın " +
               "tamamını okumak için üzerine çift tıklayın. Suçluyu bulduğunuzda \"Suçluyu Seç\" butonuna basın."
             : "Şüpheliler ve deliller vaka dosyasında. Vakayı Asistan ve sorgu odasıyla inceleyebilir, " +
               "kararınızı verdiğinizde \"Vakayı Kapat\" ile suçluyu seçebilirsiniz.");
@@ -54,6 +55,8 @@ public static class BulmacaGosterici
         sb.AppendLine($"Yaş: {supheli.Yas}");
         sb.AppendLine($"Alibi: {(supheli.AlibiVarMi ? "Var" : "Yok")}");
         sb.AppendLine().AppendLine("MOTİVASYON").AppendLine(supheli.Motivasyon);
+        if (supheli.Ifade is not null)
+            sb.AppendLine().AppendLine("ŞÜPHELİNİN İFADESİ").AppendLine($"\"{supheli.Ifade}\"");
         sb.AppendLine().AppendLine("İLGİLİ DELİLLER");
         if (supheli.Deliller.Count == 0)
             sb.AppendLine("Bu şüpheliyle ilişkili delil yok.");

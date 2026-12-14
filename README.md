@@ -142,6 +142,8 @@ açıklaması) da varsa vaka, dedektiflerin pratik yapması için bir eğitim va
 
 - Vaka açıkken şüphe yüzdeleri ve delil puanları gizlenir; şüpheli ve delil listesi
   değiştirilemez. Dedektif yalnızca yanıltıcı bulduğu delilleri sahte işaretleyebilir.
+- Eğitim vakası sabit bir senaryodur: şüpheliler sorgulanmaz (Sorgu Soruları ve sorgu odası
+  kapalıdır). Her şüphelinin önceden alınmış ifadesi dosyadadır; şüpheliye çift tıklanınca okunur.
 - Satırlara çift tıklanınca delilin ve tanık ifadesinin tamamı okunur. Ara rapor, olay
   anlatımı ve tanık ifadeleriyle birlikte yazdırılabilir.
 - Vaka Asistanı gizli çözümü bilmez. **Tahmin Et** butonuyla dosyayı kendisi inceler, her

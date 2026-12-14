@@ -10,6 +10,7 @@ namespace DedektifBurosu.Entities.Kisiler;
 public class Supheli : Kisi
 {
     private string _motivasyon = string.Empty;
+    private string? _ifade;
     private double _supheYuzdesi;
     private readonly List<Delil> _deliller = new();
 
@@ -21,6 +22,16 @@ public class Supheli : Kisi
     {
         get => _motivasyon;
         set => _motivasyon = Dogrula.BosOlamaz(value, "Motivasyon", 250);
+    }
+
+    /// <summary>
+    /// Şüphelinin soruşturmada alınmış ifadesi (kendi anlatımı). Dosyadan yüklenen vakalarda
+    /// gelir; boş olabilir. Eğitim vakasında sorgu yapılmaz, şüpheliler yalnızca bu ifadeyle konuşur.
+    /// </summary>
+    public string? Ifade
+    {
+        get => _ifade;
+        set => _ifade = string.IsNullOrWhiteSpace(value) ? null : Dogrula.BosOlamaz(value, "Şüpheli ifadesi", 2000);
     }
 
     /// <summary>Şüphelinin doğrulanmış bir alibisi varsa skoru yarıya iner.</summary>

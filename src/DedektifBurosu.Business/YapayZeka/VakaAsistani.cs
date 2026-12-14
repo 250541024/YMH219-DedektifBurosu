@@ -53,6 +53,8 @@ public class VakaAsistani : YapayZekaSohbeti
         - Yüzdeli tahmin listesini yalnızca tahmin istendiğinde yaz. Diğer sorulara (örneğin
           "Neden Selim değil?") listeyi tekrarlamadan, doğrudan ve kısaca yanıt ver.
         - Dosyada olmayan ihtimaller uydurma (örneğin suç ortaklığı, gizli bir kişi).
+        - Şüphelileri canlandırma, onların ağzından konuşma. Bu bir eğitim vakasıdır; şüphelilerin
+          söyledikleri yalnızca dosyadaki ifadeleridir.
         - Bu vakada en fazla 300 kelime kullanabilirsin.
         """;
 
@@ -86,10 +88,14 @@ public class VakaAsistani : YapayZekaSohbeti
     {
         _supheliler = vaka.Supheliler.Select(s => s.TamAd).ToList();
         BulmacaModu = vaka.BulmacaMi && vaka.AcikMi;
+        EgitimVakasi = vaka.BulmacaMi;
     }
 
     /// <summary>Açık bulmacada asistan çözümü bilmeden kendi tahminini ve yüzdelerini verir.</summary>
     public bool BulmacaModu { get; }
+
+    /// <summary>Eğitim vakası sabit bir senaryodur: sorgu yapılmaz, şüpheliler yalnızca dosyadaki ifadeleriyle konuşur.</summary>
+    public bool EgitimVakasi { get; }
 
     protected override string Talimat => BulmacaModu ? SistemTalimati + BulmacaTalimati : SistemTalimati;
 
@@ -121,6 +127,9 @@ public class VakaAsistani : YapayZekaSohbeti
 
     private void SupheliyiDogrula(string supheliAdi)
     {
+        // Eğitim vakasında yapay zekanın ürettiği cevaplar senaryoya yeni bilgi katabilir; sorgu kapalıdır.
+        if (EgitimVakasi)
+            throw new YapayZekaException("Eğitim vakalarında sorgu yapılmaz. Şüphelilerin ifadeleri vaka dosyasındadır; okumak için şüpheliye çift tıklayın.");
         if (!_supheliler.Contains(supheliAdi))
             throw new YapayZekaException($"{supheliAdi} bu vakanın şüphelileri arasında yok.");
     }
@@ -160,7 +169,8 @@ public class VakaAsistani : YapayZekaSohbeti
         foreach (var s in supheliler)
             sb.AppendLine($"- {s.TamAd}, {s.Yas} yaşında. Motivasyon: {s.Motivasyon.TrimEnd('.')}. " +
                           $"Alibi: {(s.AlibiVarMi ? "alibisi olduğunu söylüyor" : "yok")}." +
-                          (yuzdelerGizli ? "" : $" Şüphe yüzdesi: %{s.SupheYuzdesi:0.0}"));
+                          (yuzdelerGizli ? "" : $" Şüphe yüzdesi: %{s.SupheYuzdesi:0.0}") +
+                          (s.Ifade is null ? "" : $" Kendi ifadesi: \"{s.Ifade}\""));
 
         sb.AppendLine();
         sb.AppendLine("DELİLLER");

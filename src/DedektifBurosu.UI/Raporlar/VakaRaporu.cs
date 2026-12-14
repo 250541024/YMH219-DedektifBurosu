@@ -72,6 +72,20 @@ public class VakaRaporu : XtraReport
                     s.TamAd, s.Yas.ToString(), s.Motivasyon, s.AlibiVarMi ? "Var" : "Yok", $"%{s.SupheYuzdesi:0.0}"
                 }));
 
+        // Şüphelilerin kendi ifadeleri (dosyadan yüklenen vakalarda) tam metin yazılır.
+        var ifadeliler = vaka.Supheliler.Where(s => s.Ifade is not null).OrderBy(s => s.TamAd).ToList();
+        if (ifadeliler.Count > 0)
+        {
+            _y += 16;
+            Yaz(icerik, "ŞÜPHELİ İFADELERİ", 11, bold: true);
+            foreach (var s in ifadeliler)
+            {
+                _y += 6;
+                Yaz(icerik, s.TamAd, bold: true);
+                Yaz(icerik, $"\"{s.Ifade}\"");
+            }
+        }
+
         _y += 16;
         Yaz(icerik, "DELİLLER", 11, bold: true);
         // Her delil kendi özetini yazar (Ozetle): tür adı ve türe özel ayrıntılar delilden gelir.

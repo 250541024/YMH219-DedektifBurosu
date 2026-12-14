@@ -104,6 +104,10 @@ namespace DedektifBurosu.DataAccess.Migrations
                     b.Property<bool>("AlibiVarMi")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Ifade")
+                        .HasMaxLength(2000)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Motivasyon")
                         .IsRequired()
                         .HasMaxLength(250)

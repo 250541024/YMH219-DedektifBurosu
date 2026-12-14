@@ -75,8 +75,10 @@ public partial class VakaDosyasiForm : XtraForm
         viewDelil.Doldur(_vaka.Deliller.OrderBy(d => d.BulunmaTarihi)
             .Select(d => new DelilSatiri(d)).ToList());
 
-        // Sorgu soruları yalnızca okur; kapalı vakada ve eğitim vakasında da kullanılabilir.
+        // Sorgu soruları yalnızca okur; kapalı vakada da kullanılabilir.
         btnSupheliYeni.Enabled = btnSupheliDuzenle.Enabled = btnSupheliSil.Enabled = _vaka.AcikMi && !_vaka.BulmacaMi;
+        // Eğitim vakası sabit bir senaryodur; şüpheliler sorgulanmaz, ifadeleri dosyadadır.
+        btnSorgu.Visible = !_vaka.BulmacaMi;
         pnlDelilButon.Enabled = btnVakaKapat.Enabled = _vaka.AcikMi;
         btnDelilYeni.Enabled = btnDelilDuzenle.Enabled = btnDelilSil.Enabled = !_vaka.BulmacaMi;
         btnVakaKapat.Text = _vaka.BulmacaMi ? "Suçluyu Seç" : "Vakayı Kapat";

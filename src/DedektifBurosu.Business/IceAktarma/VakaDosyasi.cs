@@ -20,7 +20,7 @@ public record VakaDosyasi(
     List<VakaDosyasi.DelilBilgisi>? Deliller,
     VakaDosyasi.CozumBilgisi? Cozum)
 {
-    public record SupheliBilgisi(string? Ad, string? Soyad, int Yas, string? Motivasyon, bool AlibiVar);
+    public record SupheliBilgisi(string? Ad, string? Soyad, int Yas, string? Motivasyon, bool AlibiVar, string? Ifade = null);
 
     public record DelilBilgisi(
         string? Tur, string? Aciklama, string? BulunmaTarihi, string? IlgiliSupheli,
@@ -81,7 +81,7 @@ public record VakaDosyasi(
         foreach (var s in Supheliler)
         {
             var supheli = new Supheli(Zorunlu(s.Ad, "ad"), Zorunlu(s.Soyad, "soyad"), s.Yas,
-                                      Zorunlu(s.Motivasyon, "motivasyon"), s.AlibiVar);
+                                      Zorunlu(s.Motivasyon, "motivasyon"), s.AlibiVar) { Ifade = s.Ifade };
             if (!adlar.TryAdd(supheli.TamAd, supheli))
                 throw new VakaDosyasiException($"\"{supheli.TamAd}\" adlı şüpheli iki kez yazılmış.");
             vaka.SupheliEkle(supheli);
