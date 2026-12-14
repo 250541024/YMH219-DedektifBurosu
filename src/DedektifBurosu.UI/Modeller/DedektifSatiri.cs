@@ -12,6 +12,11 @@ public class DedektifSatiri
     public int AcikVaka { get; }
     public int KapattigiVaka { get; }
 
+    // Eğitim takibi: dedektife verilen eğitim vakaları ve kapattıklarının sonucu.
+    public int EgitimVaka { get; }
+    public int DogruCozdugu { get; }
+    public int YanlisCozdugu { get; }
+
     public DedektifSatiri(Dedektif dedektif)
     {
         Id = dedektif.Id;
@@ -19,5 +24,10 @@ public class DedektifSatiri
         Rutbe = dedektif.Rutbe.GorunenAd();
         AcikVaka = dedektif.Vakalar.Count(v => v.AcikMi && !v.BulmacaMi); // eğitim vakaları sayılmaz
         KapattigiVaka = dedektif.KapattigiVakaSayisi;
+
+        var egitim = dedektif.Vakalar.Where(v => v.BulmacaMi).ToList();
+        EgitimVaka = egitim.Count;
+        DogruCozdugu = egitim.Count(v => v.BulmacaDogruCozulduMu == true);
+        YanlisCozdugu = egitim.Count(v => v.BulmacaDogruCozulduMu == false);
     }
 }

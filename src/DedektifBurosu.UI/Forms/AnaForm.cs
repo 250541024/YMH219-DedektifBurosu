@@ -9,6 +9,7 @@ using DedektifBurosu.UI.Yardimcilar;
 using DevExpress.XtraBars;
 using DevExpress.XtraBars.Ribbon;
 using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.XtraGrid.Columns;
 
 namespace DedektifBurosu.UI.Forms;
 
@@ -66,6 +67,23 @@ public partial class AnaForm : RibbonForm
         // Büro vakaları ile eğitim vakaları ayrı listelenir; ikisi birbirine karışmaz.
         bool egitim = chkEgitim.Checked;
         viewVaka.Doldur(vakalar.Where(v => v.BulmacaMi == egitim).Select(v => new VakaSatiri(v)).ToList());
+        DedektifSutunlariniAyarla(egitim);
+    }
+
+    /// <summary>
+    /// Dedektif listesi seçili vaka türüne uyar: büro görünümünde açık/kapattığı gerçek vakalar,
+    /// eğitim görünümünde verilen eğitim vakaları ve kaçının doğru çözüldüğü gösterilir.
+    /// </summary>
+    private void DedektifSutunlariniAyarla(bool egitim)
+    {
+        grpDedektifler.Text = egitim ? "Dedektifler — eğitim durumu" : "Dedektifler";
+        GridColumn[] buro = { colDedektifAcikVaka, colDedektifKapattigiVaka };
+        GridColumn[] egitimSutunlari = { colDedektifEgitimVaka, colDedektifDogru, colDedektifYanlis };
+        foreach (var sutun in egitim ? buro : egitimSutunlari)
+            sutun.Visible = false;
+        int sira = 2; // Ad Soyad ve Rütbe her zaman başta kalır.
+        foreach (var sutun in egitim ? egitimSutunlari : buro)
+            sutun.VisibleIndex = sira++;
     }
 
     private void VakaFiltresi_CheckedChanged(object sender, ItemClickEventArgs e)

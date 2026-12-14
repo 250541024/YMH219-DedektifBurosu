@@ -69,6 +69,9 @@ partial class AnaForm
         colDedektifRutbe = new DevExpress.XtraGrid.Columns.GridColumn();
         colDedektifAcikVaka = new DevExpress.XtraGrid.Columns.GridColumn();
         colDedektifKapattigiVaka = new DevExpress.XtraGrid.Columns.GridColumn();
+        colDedektifEgitimVaka = new DevExpress.XtraGrid.Columns.GridColumn();
+        colDedektifDogru = new DevExpress.XtraGrid.Columns.GridColumn();
+        colDedektifYanlis = new DevExpress.XtraGrid.Columns.GridColumn();
         ((System.ComponentModel.ISupportInitialize)ribbonControl).BeginInit();
         ((System.ComponentModel.ISupportInitialize)splitListeler).BeginInit();
         ((System.ComponentModel.ISupportInitialize)splitListeler.Panel1).BeginInit();
@@ -437,7 +440,7 @@ partial class AnaForm
         // 
         // viewDedektif
         // 
-        viewDedektif.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colDedektifTamAd, colDedektifRutbe, colDedektifAcikVaka, colDedektifKapattigiVaka });
+        viewDedektif.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colDedektifTamAd, colDedektifRutbe, colDedektifAcikVaka, colDedektifKapattigiVaka, colDedektifEgitimVaka, colDedektifDogru, colDedektifYanlis });
         viewDedektif.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
         viewDedektif.GridControl = gridDedektif;
         viewDedektif.Name = "viewDedektif";
@@ -481,6 +484,24 @@ partial class AnaForm
         colDedektifKapattigiVaka.Name = "colDedektifKapattigiVaka";
         colDedektifKapattigiVaka.Visible = true;
         colDedektifKapattigiVaka.VisibleIndex = 3;
+        // 
+        // colDedektifEgitimVaka
+        // 
+        colDedektifEgitimVaka.Caption = "Verilen";
+        colDedektifEgitimVaka.FieldName = "EgitimVaka";
+        colDedektifEgitimVaka.Name = "colDedektifEgitimVaka";
+        // 
+        // colDedektifDogru
+        // 
+        colDedektifDogru.Caption = "Doğru";
+        colDedektifDogru.FieldName = "DogruCozdugu";
+        colDedektifDogru.Name = "colDedektifDogru";
+        // 
+        // colDedektifYanlis
+        // 
+        colDedektifYanlis.Caption = "Yanlış";
+        colDedektifYanlis.FieldName = "YanlisCozdugu";
+        colDedektifYanlis.Name = "colDedektifYanlis";
         // 
         // AnaForm
         // 
@@ -559,4 +580,7 @@ partial class AnaForm
     private DevExpress.XtraGrid.Columns.GridColumn colDedektifRutbe;
     private DevExpress.XtraGrid.Columns.GridColumn colDedektifAcikVaka;
     private DevExpress.XtraGrid.Columns.GridColumn colDedektifKapattigiVaka;
+    private DevExpress.XtraGrid.Columns.GridColumn colDedektifEgitimVaka;
+    private DevExpress.XtraGrid.Columns.GridColumn colDedektifDogru;
+    private DevExpress.XtraGrid.Columns.GridColumn colDedektifYanlis;
 }
