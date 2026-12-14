@@ -32,17 +32,40 @@ public class GeminiServisi : IYapayZekaServisi
                 "Yapay zeka anahtarı ayarlanmamış. Gemini API anahtarını GEMINI_API_KEY ortam değişkenine kaydedin.");
         string model = OrtamDegiskeni(ModelDegiskeni) ?? VarsayilanModel;
 
-        using var istek = new HttpRequestMessage(HttpMethod.Post, string.Format(AdresKalibi, model))
+        string adres = string.Format(AdresKalibi, model);
+        string govdeJson = IstekGovdesi(sistemTalimati, mesajlar).ToJsonString();
+
+        // Google'ın sunucuları yoğunken "meşgulüm" (5xx) diyebilir. Bu geçici bir durumdur;
+        // dedektife uyarı göstermeden önce kısa beklemelerle birkaç kez daha denenir.
+        for (int deneme = 1; ; deneme++)
         {
-            Content = new StringContent(IstekGovdesi(sistemTalimati, mesajlar).ToJsonString(), Encoding.UTF8, "application/json")
+            var (kod, govde) = await GonderAsync(adres, govdeJson, anahtar, iptal);
+            if (kod == HttpStatusCode.OK)
+                return YanitMetni(govde);
+            if ((int)kod < 500 || deneme == TekrarBeklemeleri.Length + 1)
+                throw new YapayZekaException(HataMesaji(kod, govde));
+            await Task.Delay(TekrarBeklemeleri[deneme - 1], iptal);
+        }
+    }
+
+    /// <summary>Meşgul yanıtından sonra yeniden denemeden önce beklenecek süreler.</summary>
+    private static readonly TimeSpan[] TekrarBeklemeleri = { TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(5) };
+
+    private static async Task<(HttpStatusCode Kod, string Govde)> GonderAsync(
+        string adres, string govdeJson, string anahtar, CancellationToken iptal)
+    {
+        // Bir istek nesnesi yalnızca bir kez gönderilebilir; her denemede yenisi oluşturulur.
+        using var istek = new HttpRequestMessage(HttpMethod.Post, adres)
+        {
+            Content = new StringContent(govdeJson, Encoding.UTF8, "application/json")
         };
         // Anahtar adres satırına değil başlığa yazılır; böylece kayıtlarda görünmez.
         istek.Headers.Add("x-goog-api-key", anahtar);
 
-        HttpResponseMessage yanit;
         try
         {
-            yanit = await Istemci.SendAsync(istek, iptal);
+            using var yanit = await Istemci.SendAsync(istek, iptal);
+            return (yanit.StatusCode, await yanit.Content.ReadAsStringAsync(iptal));
         }
         catch (TaskCanceledException) when (!iptal.IsCancellationRequested)
         {
@@ -51,14 +74,6 @@ public class GeminiServisi : IYapayZekaServisi
         catch (HttpRequestException)
         {
             throw new YapayZekaException("Yapay zeka servisine bağlanılamadı. İnternet bağlantınızı kontrol edin.");
-        }
-
-        using (yanit)
-        {
-            string govde = await yanit.Content.ReadAsStringAsync(iptal);
-            if (!yanit.IsSuccessStatusCode)
-                throw new YapayZekaException(HataMesaji(yanit.StatusCode, govde));
-            return YanitMetni(govde);
         }
     }
 
@@ -107,7 +122,7 @@ public class GeminiServisi : IYapayZekaServisi
         401 or 403 => "Yapay zeka anahtarının Gemini kullanma izni yok. Anahtarı kişisel bir Google hesabıyla oluşturmayı deneyin.",
         404 => "Seçilen yapay zeka modeli bulunamadı.",
         429 => "Yapay zekanın ücretsiz kullanım sınırına ulaşıldı. Bir dakika bekleyip tekrar deneyin.",
-        >= 500 => "Yapay zeka servisi şu anda yoğun veya yanıt veremiyor. Biraz sonra tekrar deneyin.",
+        >= 500 => "Yapay zeka servisi şu anda çok yoğun; birkaç denemeye rağmen yanıt alınamadı. Biraz sonra tekrar deneyin.",
         _ => $"Yapay zeka isteği başarısız oldu (kod {(int)kod})."
     };
 
