@@ -22,7 +22,7 @@ public class VakaAsistani : YapayZekaSohbeti
         - Şüphe yüzdeleri basit bir puanlama modelinden gelir; bunları kesin gerçek gibi sunma.
         - Düz metin yaz: Markdown kullanma (yıldız, diyez, kalın yazı yok). Başlıkları BÜYÜK HARFLE,
           maddeleri "- " ile yaz.
-        - Kısa ve net ol; en fazla 250 kelime kullan.
+        - Kısa ve net ol; en fazla 300 kelime kullan.
         """;
 
     private const string AnalizIstegi = """
@@ -31,16 +31,20 @@ public class VakaAsistani : YapayZekaSohbeti
         ÇELİŞKİLER VE ZAYIF NOKTALAR: Tanık ifadeleri, alibiler ve deliller arasındaki çelişkileri,
         zayıf veya sahte olabilecek delilleri belirt.
         ÖNERİLER: Dedektifin bir sonraki adımda neyi araştırması gerektiğini maddeler halinde yaz.
-        DEĞERLENDİRME: Şu anki bilgilere göre en güçlü şüpheliyi ve nedenini belirt; kesin olmadığını vurgula.
+        TAHMİN: Kendi incelemene göre her şüpheliye, toplamı 100 olan bir suçluluk yüzdesi ver ve bir
+        cümleyle nedenini yaz ("- Ad Soyad: %yüzde — neden"). Bu yüzdeler puanlama modelininkinden
+        farklı olabilir; farklıysa nedenini söyle.
+        DEĞERLENDİRME: En güçlü şüpheliyi ve nedenini belirt; bunun bir tahmin olduğunu, kararın
+        dedektife ait olduğunu vurgula.
         """;
 
     /// <summary>
-    /// Açık bulmacada eklenen kurallar. Asistan gizli çözümü bilmez; dosyayı kendisi inceleyip
+    /// Açık eğitim vakasında eklenen kurallar. Asistan gizli çözümü bilmez; dosyayı kendisi inceleyip
     /// bir tahmin yapar. Suçluyu seçip vakayı kapatmak dedektife kalır.
     /// </summary>
     private const string BulmacaTalimati = """
 
-        BU VAKA BİR BULMACA VAKASIDIR. Gerçek çözüm sana verilmedi; vakayı yalnızca dosyadaki
+        BU VAKA BİR EĞİTİM VAKASIDIR. Gerçek çözüm sana verilmedi; vakayı yalnızca dosyadaki
         bilgilerle sen çözmeye çalışıyorsun.
         - Saatleri, tanık ifadelerini ve belgeleri dikkatle karşılaştır. İlk bakışta en şüpheli
           görünen kişiye hemen karar verme; yanıltıcı olabilecek delilleri ve alibileri sorgula.
@@ -142,11 +146,11 @@ public class VakaAsistani : YapayZekaSohbeti
                 sb.AppendLine($"Kapanış notu: {vaka.KapanisNotu}");
         }
 
-        if (vaka.Bulmaca is not null)
+        if (vaka.OlayAnlatimi is not null)
         {
             sb.AppendLine();
             sb.AppendLine("OLAY ANLATIMI");
-            sb.AppendLine(vaka.Bulmaca.OlayAnlatimi);
+            sb.AppendLine(vaka.OlayAnlatimi);
         }
 
         sb.AppendLine();
@@ -179,12 +183,12 @@ public class VakaAsistani : YapayZekaSohbeti
                           "sahte delil 0 puan alır. Şüphe yüzdesi bu skorların oranıdır.");
         }
 
-        // Bulmaca kapandıysa çözüm artık gizli değildir; asistan oyuncuya açıklayabilir.
+        // Eğitim vakası kapandıysa çözüm artık gizli değildir; asistan dedektife açıklayabilir.
         if (vaka.Bulmaca is not null && vaka.CozumGorunurMu)
         {
             string gercek = vaka.Supheliler.FirstOrDefault(s => s.Id == vaka.Bulmaca.GercekSucluId)?.TamAd ?? "bilinmiyor";
             sb.AppendLine();
-            sb.AppendLine($"BULMACANIN GERÇEK ÇÖZÜMÜ (oyun bitti): Gerçek suçlu {gercek}.");
+            sb.AppendLine($"EĞİTİM VAKASININ GERÇEK ÇÖZÜMÜ (vaka kapandı): Gerçek suçlu {gercek}.");
             sb.AppendLine(vaka.Bulmaca.CozumAciklamasi);
         }
 

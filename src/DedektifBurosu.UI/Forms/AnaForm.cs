@@ -1,6 +1,6 @@
 using System.IO;
 using DedektifBurosu.Business;
-using DedektifBurosu.Business.Bulmacalar;
+using DedektifBurosu.Business.IceAktarma;
 using DedektifBurosu.Entities.Enums;
 using DedektifBurosu.Entities.Exceptions;
 using DedektifBurosu.UI.Modeller;
@@ -113,8 +113,9 @@ public partial class AnaForm : RibbonForm
     }
 
     /// <summary>
-    /// JSON dosyasından bulmaca vakası yükler. Bulmacayı sağdaki listede seçili dedektif
-    /// çözer; yüklenen vakanın dosyası olay anlatımıyla birlikte hemen açılır.
+    /// JSON dosyasından vaka yükler (dışarıdan vaka alma). Vaka sağdaki listede seçili dedektife
+    /// atanır; yüklenen vakanın dosyası olay anlatımıyla birlikte hemen açılır. Dosyada çözüm
+    /// varsa vaka bir eğitim vakası olur.
     /// </summary>
     private void btnBulmacaYukle_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(() =>
     {
@@ -126,20 +127,20 @@ public partial class AnaForm : RibbonForm
         {
             Title = "Vaka Dosyası Seç",
             Filter = "Vaka dosyası (*.json)|*.json",
-            InitialDirectory = Path.Combine(AppContext.BaseDirectory, "Bulmacalar")
+            InitialDirectory = Path.Combine(AppContext.BaseDirectory, "VakaDosyalari")
         };
         if (dialog.ShowDialog(this) != DialogResult.OK)
             return;
 
         string json = File.ReadAllText(dialog.FileName);
 
-        // Aynı vaka yanlışlıkla iki kez yüklenmesin; baştan oynamak isteyen yine yükleyebilir.
-        string? baslik = BulmacaDosyasi.Oku(json).Baslik?.Trim();
+        // Aynı vaka yanlışlıkla iki kez yüklenmesin; isteyen yine de yeni bir kopya yükleyebilir.
+        string? baslik = VakaDosyasi.Oku(json).Baslik?.Trim();
         if (_buro.Vakalar.HepsiniGetir().Any(v => v.Baslik == baslik) &&
             !Mesaj.OnayAl($"\"{baslik}\" vakası listede zaten var.\n\nYine de yeni bir kopyası yüklensin mi?"))
             return;
 
-        int vakaId = _buro.Vakalar.BulmacaYukle(json, dedektif.Id);
+        int vakaId = _buro.Vakalar.VakaYukle(json, dedektif.Id);
         if (chkCozulen.Checked)
             chkTumu.Checked = true;
         Yenile();

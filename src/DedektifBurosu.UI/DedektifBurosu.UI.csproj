@@ -46,9 +46,9 @@
     </Compile>
   </ItemGroup>
 
-  <!-- Hazır bulmaca dosyaları programın yanındaki Bulmacalar klasörüne kopyalanır. -->
+  <!-- Örnek vaka dosyaları programın yanındaki VakaDosyalari klasörüne kopyalanır. -->
   <ItemGroup>
-    <None Include="..\..\bulmacalar\*.json" Link="Bulmacalar\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\vaka-dosyalari\*.json" Link="VakaDosyalari\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <PropertyGroup>

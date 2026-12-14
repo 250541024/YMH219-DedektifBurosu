@@ -30,10 +30,10 @@ public partial class VakaKapatForm : KayitFormu
 
         if (vaka.BulmacaMi)
         {
-            // Bulmacada yüzdeler gösterilmez ve kimse önceden seçilmez; karar oyuncunun.
+            // Eğitim vakasında yüzdeler gösterilmez ve kimse önceden seçilmez; karar dedektifin.
             cmbSuclu.Doldur(vaka.Supheliler.OrderBy(s => s.TamAd)
                 .Select(s => new Secenek<int>(s.Id, s.TamAd)).ToList());
-            lblUyari.Text = "Seçiminizden sonra bulmacanın çözümü açıklanır ve vaka kapanır.";
+            lblUyari.Text = "Seçiminizden sonra eğitim vakasının çözümü açıklanır ve vaka kapanır.";
             KaydetYazisi = "Suçla";
             Text = $"Suçluyu Seç — {vaka.Baslik}";
             return;

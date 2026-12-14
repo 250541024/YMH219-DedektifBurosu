@@ -20,7 +20,7 @@ public class VakaSatiri
     {
         Id = vaka.Id;
         Baslik = vaka.Baslik;
-        Tur = vaka.BulmacaMi ? $"{vaka.Tur.GorunenAd()} (Bulmaca)" : vaka.Tur.GorunenAd();
+        Tur = vaka.BulmacaMi ? $"{vaka.Tur.GorunenAd()} (Eğitim)" : vaka.Tur.GorunenAd();
         AcilisTarihi = vaka.AcilisTarihi;
         Dedektif = vaka.Dedektif?.TamAd ?? "Atanmadı";
         SupheliSayisi = vaka.Supheliler.Count;

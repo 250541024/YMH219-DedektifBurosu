@@ -7,17 +7,19 @@ using DedektifBurosu.UI.Forms;
 
 namespace DedektifBurosu.UI.Yardimcilar;
 
-/// <summary>Bulmacanın olay anlatımını, delil ve şüpheli ayrıntılarını ve sonucunu gösterir.</summary>
+/// <summary>Vakanın olay anlatımını, delil ve şüpheli ayrıntılarını ve eğitim vakasının sonucunu gösterir.</summary>
 public static class BulmacaGosterici
 {
     public static void OlayAnlatiminiGoster(IWin32Window sahip, Vaka vaka)
     {
-        if (vaka.Bulmaca is null)
+        if (vaka.OlayAnlatimi is null)
             return;
 
-        string metin = vaka.Bulmaca.OlayAnlatimi +
-                       "\n\n— — —\nŞüpheliler ve deliller vaka dosyasında. Bir satırın tamamını okumak için " +
-                       "üzerine çift tıklayın. Suçluyu bulduğunuzda \"Suçluyu Seç\" butonuna basın.";
+        string metin = vaka.OlayAnlatimi + "\n\n— — —\n" + (vaka.BulmacaMi
+            ? "Bu bir eğitim vakası; çözümü önceden biliniyor. Şüpheliler ve deliller vaka dosyasında. Bir satırın " +
+              "tamamını okumak için üzerine çift tıklayın. Suçluyu bulduğunuzda \"Suçluyu Seç\" butonuna basın."
+            : "Şüpheliler ve deliller vaka dosyasında. Vakayı Asistan ve sorgu odasıyla inceleyebilir, " +
+              "kararınızı verdiğinizde \"Vakayı Kapat\" ile suçluyu seçebilirsiniz.");
         using var form = new OkumaForm($"Olay Anlatımı — {vaka.Baslik}", vaka.Baslik, metin);
         form.ShowDialog(sahip);
     }
@@ -62,7 +64,7 @@ public static class BulmacaGosterici
         form.ShowDialog(sahip);
     }
 
-    /// <summary>Kapanmış bulmacanın sonucunu ve çözümünü gösterir.</summary>
+    /// <summary>Kapanmış eğitim vakasının sonucunu ve çözümünü gösterir.</summary>
     public static void SonucuGoster(IWin32Window sahip, Vaka vaka)
     {
         if (vaka.Bulmaca is null || !vaka.CozumGorunurMu)
@@ -82,7 +84,7 @@ public static class BulmacaGosterici
         foreach (string adim in vaka.Bulmaca.CozumAdimlari)
             sb.AppendLine($"{sira++}. {adim}").AppendLine();
 
-        using var form = new OkumaForm($"Bulmacanın Çözümü — {vaka.Baslik}", baslik, sb.ToString().TrimEnd(),
+        using var form = new OkumaForm($"Eğitim Vakasının Çözümü — {vaka.Baslik}", baslik, sb.ToString().TrimEnd(),
                                        dogru ? Color.SeaGreen : Color.Firebrick);
         form.ShowDialog(sahip);
     }

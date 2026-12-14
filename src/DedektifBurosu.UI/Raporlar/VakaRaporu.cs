@@ -49,13 +49,13 @@ public class VakaRaporu : XtraReport
             icerik.Controls.Add(Damga());
         }
 
-        // Açık bulmacada yüzdeler ve puanlar yazılmaz; rapor oyuncuya okuma kâğıdı olarak verilebilir.
+        // Açık eğitim vakasında yüzdeler ve puanlar yazılmaz; rapor okuma kâğıdı olarak verilebilir.
         bool yuzdelerGizli = vaka.BulmacaMi && vaka.AcikMi;
-        if (vaka.Bulmaca is not null)
+        if (vaka.OlayAnlatimi is not null)
         {
             _y += 16;
             Yaz(icerik, "OLAY ANLATIMI", 11, bold: true);
-            Yaz(icerik, vaka.Bulmaca.OlayAnlatimi);
+            Yaz(icerik, vaka.OlayAnlatimi);
         }
 
         _y += 16;
@@ -84,8 +84,8 @@ public class VakaRaporu : XtraReport
             Tablo(icerik, new[] { "Delil", "İlgili şüpheli", "Puan" }, new float[] { 502, 160, 65 },
                 deliller.Select(d => new[] { Ozet(d), d.Supheli?.TamAd ?? "İlişkisiz", $"{d.EtkinGuvenilirlik:0}" }));
 
-        // Bulmacada tanık ifadeleri çözümün parçasıdır; tam metinleri yazılır.
-        if (vaka.BulmacaMi)
+        // Dosyadan yüklenen vakalarda tanık ifadeleri incelemenin parçasıdır; tam metinleri yazılır.
+        if (vaka.OlayAnlatimi is not null && deliller.OfType<TanikIfadesi>().Any())
         {
             _y += 16;
             Yaz(icerik, "TANIK İFADELERİ", 11, bold: true);
@@ -102,8 +102,8 @@ public class VakaRaporu : XtraReport
         {
             string gercek = vaka.Supheliler.FirstOrDefault(s => s.Id == vaka.Bulmaca.GercekSucluId)?.TamAd ?? "bilinmiyor";
             _y += 16;
-            Yaz(icerik, vaka.BulmacaDogruCozulduMu == true ? $"BULMACA DOĞRU ÇÖZÜLDÜ — gerçek suçlu {gercek}"
-                                                           : $"BULMACA YANLIŞ ÇÖZÜLDÜ — gerçek suçlu {gercek}", 11, bold: true);
+            Yaz(icerik, vaka.BulmacaDogruCozulduMu == true ? $"EĞİTİM VAKASI DOĞRU ÇÖZÜLDÜ — gerçek suçlu {gercek}"
+                                                           : $"EĞİTİM VAKASI YANLIŞ ÇÖZÜLDÜ — gerçek suçlu {gercek}", 11, bold: true);
             Yaz(icerik, vaka.Bulmaca.CozumAciklamasi);
         }
 

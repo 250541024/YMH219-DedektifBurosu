@@ -22,7 +22,7 @@ public partial class VakaDosyasiForm : XtraForm
     private Vaka _vaka;
 
     /// <param name="asistanOlustur">Vaka numarasından yapay zeka asistanı oluşturan metot.</param>
-    /// <param name="olayAnlatiminiGoster">Yeni yüklenen bulmacada olay anlatımı açılışta gösterilir.</param>
+    /// <param name="olayAnlatiminiGoster">Dosyadan yeni yüklenen vakada olay anlatımı açılışta gösterilir.</param>
     public VakaDosyasiForm(VakaServisi servis, Func<int, VakaAsistani> asistanOlustur, int vakaId,
                            bool olayAnlatiminiGoster = false)
     {
@@ -58,9 +58,9 @@ public partial class VakaDosyasiForm : XtraForm
         lblBaslik.Text = _vaka.Baslik;
         string sonuc = _vaka.BulmacaDogruCozulduMu switch
         {
-            true => "   |   Bulmaca: DOĞRU ÇÖZÜLDÜ",
-            false => "   |   Bulmaca: YANLIŞ ÇÖZÜLDÜ",
-            null => _vaka.BulmacaMi ? "   |   BULMACA — satırlara çift tıklayarak okuyun" : ""
+            true => "   |   Eğitim vakası: DOĞRU ÇÖZÜLDÜ",
+            false => "   |   Eğitim vakası: YANLIŞ ÇÖZÜLDÜ",
+            null => _vaka.BulmacaMi ? "   |   EĞİTİM VAKASI — satırlara çift tıklayarak okuyun" : ""
         };
         lblBilgi.Text = $"{_vaka.Tur.GorunenAd()}   |   Açılış: {_vaka.AcilisTarihi:dd.MM.yyyy}   |   " +
                         $"Dedektif: {_vaka.Dedektif?.TamAd ?? "Atanmadı"}   |   Durum: {_vaka.Durum.GorunenAd()}" +
@@ -75,13 +75,13 @@ public partial class VakaDosyasiForm : XtraForm
         viewDelil.Doldur(_vaka.Deliller.OrderBy(d => d.BulunmaTarihi)
             .Select(d => new DelilSatiri(d)).ToList());
 
-        // Sorgu soruları yalnızca okur; kapalı vakada ve bulmacada da kullanılabilir.
+        // Sorgu soruları yalnızca okur; kapalı vakada ve eğitim vakasında da kullanılabilir.
         btnSupheliYeni.Enabled = btnSupheliDuzenle.Enabled = btnSupheliSil.Enabled = _vaka.AcikMi && !_vaka.BulmacaMi;
         pnlDelilButon.Enabled = btnVakaKapat.Enabled = _vaka.AcikMi;
         btnDelilYeni.Enabled = btnDelilDuzenle.Enabled = btnDelilSil.Enabled = !_vaka.BulmacaMi;
         btnVakaKapat.Text = _vaka.BulmacaMi ? "Suçluyu Seç" : "Vakayı Kapat";
-        btnBulmaca.Visible = _vaka.BulmacaMi;
-        btnBulmaca.Text = _vaka.AcikMi ? "Olay Anlatımı" : "Çözüm";
+        btnBulmaca.Visible = OkumaButonuVar;
+        btnBulmaca.Text = _vaka.CozumGorunurMu ? "Çözüm" : "Olay Anlatımı";
         btnRapor.Text = _vaka.AcikMi ? "Ara Rapor" : "Kapanış Raporu";
         SahteButonunuAyarla();
         BasligiSigdir();
@@ -99,7 +99,7 @@ public partial class VakaDosyasiForm : XtraForm
     private void BasligiSigdir()
     {
         // Form ekranda değilken Visible her zaman false döner; bu yüzden en soldaki buton hesaplanır.
-        int sag = _vaka.BulmacaMi ? btnBulmaca.Left : btnAsistan.Left;
+        int sag = OkumaButonuVar ? btnBulmaca.Left : btnAsistan.Left;
         int genislik = sag - lblBaslik.Padding.Left - 16;
 
         float boyut = 18;
@@ -152,13 +152,16 @@ public partial class VakaDosyasiForm : XtraForm
         BulmacaGosterici.SonucuGoster(this, _vaka);
     });
 
-    /// <summary>Bulmaca açıkken olay anlatımını, kapandıktan sonra çözümü gösterir.</summary>
+    /// <summary>Olay anlatımı olan vakada veya kapanmış eğitim vakasında okuma butonu görünür.</summary>
+    private bool OkumaButonuVar => _vaka.OlayAnlatimi is not null || _vaka.CozumGorunurMu;
+
+    /// <summary>Olay anlatımını, kapanmış eğitim vakasında ise çözümü gösterir.</summary>
     private void btnBulmaca_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
     {
-        if (_vaka.AcikMi)
-            BulmacaGosterici.OlayAnlatiminiGoster(this, _vaka);
-        else
+        if (_vaka.CozumGorunurMu)
             BulmacaGosterici.SonucuGoster(this, _vaka);
+        else
+            BulmacaGosterici.OlayAnlatiminiGoster(this, _vaka);
     });
 
     private readonly bool _olayAnlatiminiGoster;

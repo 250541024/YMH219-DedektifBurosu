@@ -1,4 +1,4 @@
-using DedektifBurosu.Business.Bulmacalar;
+using DedektifBurosu.Business.IceAktarma;
 using DedektifBurosu.Business.Hesaplama;
 using DedektifBurosu.DataAccess;
 using DedektifBurosu.DataAccess.Repositories;
@@ -74,24 +74,28 @@ public class VakaServisi : ServisTabani
     public void Kapat(int vakaId, int sucluSupheliId, string? not = null) =>
         Degistir(vakaId, (_, vaka) => vaka.Kapat(SupheliBul(vaka, sucluSupheliId), not));
 
-    // ---------- Bulmaca ----------
+    // ---------- Dosyadan vaka yükleme ----------
 
     /// <summary>
     /// JSON bulmaca dosyasından yeni bir bulmaca vakası oluşturur ve numarasını döndürür.
     /// Gerçek suçlu, şüpheliler numara aldıktan sonra atanabildiği için iki adımda
     /// kaydedilir; ikisi tek işlemdir, hata olursa hiçbir şey kaydedilmez.
     /// </summary>
-    public int BulmacaYukle(string json, int dedektifId) => Calistir(db =>
+    public int VakaYukle(string json, int dedektifId) => Calistir(db =>
     {
-        var dosya = BulmacaDosyasi.Oku(json);
+        var dosya = VakaDosyasi.Oku(json);
         var (vaka, gercekSuclu, bulmaca) = dosya.Olustur(DedektifBul(db, dedektifId));
 
         using var islem = db.Database.BeginTransaction();
         var repo = new VakaRepository(db);
         repo.Ekle(vaka);
         repo.Kaydet();
-        vaka.BulmacaYap(bulmaca, gercekSuclu);
-        repo.Kaydet();
+        // Dosyada çözüm varsa eğitim vakası olur; gerçek suçlu, şüpheliler numara aldıktan sonra atanır.
+        if (bulmaca is not null && gercekSuclu is not null)
+        {
+            vaka.BulmacaYap(bulmaca, gercekSuclu);
+            repo.Kaydet();
+        }
         islem.Commit();
         return vaka.Id;
     });

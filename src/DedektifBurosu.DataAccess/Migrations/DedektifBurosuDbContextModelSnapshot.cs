@@ -156,6 +156,10 @@ namespace DedektifBurosu.DataAccess.Migrations
                     b.Property<DateTime?>("KapanisTarihi")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("OlayAnlatimi")
+                        .HasMaxLength(5000)
+                        .HasColumnType("TEXT");
+
                     b.Property<int?>("SucluSupheliId")
                         .HasColumnType("INTEGER");
 
@@ -299,12 +303,6 @@ namespace DedektifBurosu.DataAccess.Migrations
                             b1.Property<int>("GercekSucluId")
                                 .HasColumnType("INTEGER")
                                 .HasColumnName("BulmacaGercekSucluId");
-
-                            b1.Property<string>("OlayAnlatimi")
-                                .IsRequired()
-                                .HasMaxLength(5000)
-                                .HasColumnType("TEXT")
-                                .HasColumnName("BulmacaOlayAnlatimi");
 
                             b1.HasKey("VakaId");
 

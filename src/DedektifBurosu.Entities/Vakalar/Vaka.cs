@@ -72,15 +72,32 @@ public class Vaka : IVarlik, IRaporlanabilir
 
     public bool AcikMi => Durum == VakaDurumu.Acik;
 
-    /// <summary>Bulmaca vakasıysa olay anlatımı ve gizli çözüm; normal vakada boştur.</summary>
+    private string? _olayAnlatimi;
+
+    /// <summary>Olayın düz yazıyla anlatımı. Dosyadan yüklenen vakalarda dolu, elle açılanlarda boştur.</summary>
+    public string? OlayAnlatimi
+    {
+        get => _olayAnlatimi;
+        set
+        {
+            AcikOlmali("olay anlatımı değişikliği");
+            _olayAnlatimi = string.IsNullOrWhiteSpace(value) ? null : Dogrula.BosOlamaz(value, "Olay anlatımı", 5000);
+        }
+    }
+
+    /// <summary>
+    /// Eğitim vakasıysa gizli çözüm; gerçek vakada boştur. Gerçek vakanın cevabını kimse bilmez,
+    /// suçluya dedektif karar verir.
+    /// </summary>
     public BulmacaBilgisi? Bulmaca { get; private set; }
 
+    /// <summary>Çözümü önceden bilinen eğitim vakası mı?</summary>
     public bool BulmacaMi => Bulmaca is not null;
 
-    /// <summary>Kapanmış bulmacada oyuncunun doğru suçluyu seçip seçmediği; diğer durumlarda boş.</summary>
+    /// <summary>Kapanmış eğitim vakasında dedektifin doğru suçluyu seçip seçmediği; diğer durumlarda boş.</summary>
     public bool? BulmacaDogruCozulduMu => BulmacaMi && !AcikMi ? Bulmaca!.DogruMu(SucluSupheliId) : null;
 
-    /// <summary>Kapanmış bir bulmacada çözüm gösterilebilir; açıkken gizli kalır.</summary>
+    /// <summary>Kapanmış bir eğitim vakasında çözüm gösterilebilir; açıkken gizli kalır.</summary>
     public bool CozumGorunurMu => BulmacaMi && !AcikMi;
 
     protected Vaka() { }
@@ -107,10 +124,10 @@ public class Vaka : IVarlik, IRaporlanabilir
         dedektif.VakaAta(this);
     }
 
-    // ---------- Bulmaca ----------
+    // ---------- Eğitim vakası ----------
 
     /// <summary>
-    /// Vakayı bulmacaya çevirir. Gerçek suçlu vakanın kayıtlı bir şüphelisi olmalıdır.
+    /// Vakayı çözümü bilinen bir eğitim vakasına çevirir. Gerçek suçlu vakanın kayıtlı bir şüphelisi olmalıdır.
     /// Bundan sonra şüpheli ve delil listesi değiştirilemez; oyuncu yalnızca delilleri
     /// sahte işaretleyebilir.
     /// </summary>
@@ -118,9 +135,9 @@ public class Vaka : IVarlik, IRaporlanabilir
     {
         ArgumentNullException.ThrowIfNull(bulmaca);
         ArgumentNullException.ThrowIfNull(gercekSuclu);
-        AcikOlmali("bulmaca oluşturma");
+        AcikOlmali("eğitim vakası oluşturma");
         if (BulmacaMi)
-            throw new GecersizIslemException("Bu vaka zaten bir bulmaca.");
+            throw new GecersizIslemException("Bu vaka zaten bir eğitim vakası.");
         if (!_supheliler.Contains(gercekSuclu))
             throw new GecersizIslemException($"{gercekSuclu.TamAd} bu vakanın şüphelisi değil.");
         if (gercekSuclu.Id == 0)
@@ -279,11 +296,11 @@ public class Vaka : IVarlik, IRaporlanabilir
             throw new KapaliVakaException(Baslik, islem);
     }
 
-    /// <summary>Bulmacanın şüphelileri ve delilleri oyunun parçasıdır; değiştirilemez.</summary>
+    /// <summary>Eğitim vakasının şüphelileri ve delilleri çözümün parçasıdır; değiştirilemez.</summary>
     public void BulmacaDegistirilemez(string islem)
     {
         if (BulmacaMi)
-            throw new GecersizIslemException($"Bulmaca vakasında {islem} yapılamaz; vaka olduğu gibi çözülmelidir.");
+            throw new GecersizIslemException($"Eğitim vakasında {islem} yapılamaz; vaka olduğu gibi çözülmelidir.");
     }
 
     private void SupheliBuVakadanOlmali(Supheli? supheli)
