@@ -1,0 +1,64 @@
+{
+  "baslik": "Çınaraltı Eczanesinde Kasa Açığı",
+  "tur": "Hırsızlık",
+  "acilisTarihi": "08.12.2026",
+  "olayAnlatimi": "Çınaraltı Eczanesi'nin sahibi Ecz. Nurten Aydemir, 6 Aralık Cumartesi sabahı kasayı açtığında, cuma akşamı kapanışta sayılıp kasaya konan 48.500 TL'nin yerinde olmadığını fark etti. Kasa zorlanmamıştı; anahtarlı ve şifreli bir çelik kasaydı. Kasanın anahtarı yalnızca Nurten Hanım'da ve kalfa Hakan Tekin'de bulunuyor, şifreyi ise eczanedeki üç çalışan da biliyor.\n\nCuma akşamı kapanışı saat 19.00'da kalfa Hakan Tekin ile stajyer eczacı Ceren Uslu birlikte yaptı. Hakan Bey, parayı saydıklarını, kasaya koyduğunu ve kepengi 19.20'de indirip anahtarı yanına aldığını söylüyor. Ceren Hanım ise kendisinin 19.05'te otobüse yetişmek için erken çıktığını, sayımın sonunu görmediğini belirtiyor.\n\nEczanenin arka kapısı, apartmanın ortak koridoruna açılıyor. Temizlik görevlisi Sevgi Karaca'nın bu kapının anahtarı var; cuma akşamları 21.00 ile 22.00 arasında eczaneyi temizliyor. Arka kapının alarmı cuma gecesi 21.12'de devre dışı bırakılmış, 21.58'de yeniden kurulmuş. Alarm kaydında kimin şifresinin kullanıldığı görünmüyor; sistem yalnızca ortak bir şifreyle çalışıyor.\n\nEczanenin içinde tek bir kamera var ve yalnızca vitrini ve ön kapıyı görüyor; kasanın bulunduğu arka oda kameranın görüş alanında değil.",
+  "supheliler": [
+    { "ad": "Hakan", "soyad": "Tekin", "yas": 37, "motivasyon": "Geçen ay kredi kartı borçları nedeniyle maaş avansı istedi, isteği reddedildi. Kasa anahtarı onda.", "alibiVar": true },
+    { "ad": "Ceren", "soyad": "Uslu", "yas": 24, "motivasyon": "Stajı ay sonunda bitiyor ve kadroya alınmayacağı kendisine söylendi; buna çok kırıldığını arkadaşlarına anlatmış.", "alibiVar": true },
+    { "ad": "Sevgi", "soyad": "Karaca", "yas": 51, "motivasyon": "Oğlunun ameliyat masrafları için para biriktirdiğini komşulara söylemiş. Arka kapının anahtarı ve alarm şifresi onda.", "alibiVar": false }
+  ],
+  "deliller": [
+    {
+      "tur": "Belge",
+      "aciklama": "Arka kapı alarm sistemi kaydı: 05.12.2026 saat 21.12'de alarm ortak şifreyle kapatılmış, 21.58'de yeniden kurulmuş.",
+      "bulunmaTarihi": "06.12.2026",
+      "ilgiliSupheli": "Sevgi Karaca",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Parmak İzi",
+      "aciklama": "Çelik kasanın tuş takımı üzerinde bulunan kısmi parmak izi.",
+      "bulunmaTarihi": "06.12.2026",
+      "ilgiliSupheli": "Hakan Tekin",
+      "netlikYuzdesi": 64
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Hakan Tekin'in cuma akşamı birlikte olduğunu söylediği arkadaşı Murat Sezgin'in ifadesi.",
+      "bulunmaTarihi": "07.12.2026",
+      "ilgiliSupheli": "Hakan Tekin",
+      "tanikAdi": "Murat Sezgin",
+      "iliski": "Arkadaş",
+      "gorusMesafesiMetre": 1,
+      "ifade": "Hakan'la saat 20.00 gibi Moda'daki kahvede buluştuk, maç izledik. Gece yarısına kadar oradaydık. Arada bir sigara içmeye çıktı, ama en fazla on dakika. Bütün akşam keyifliydi, hiçbir tuhaflığı yoktu."
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Apartmanın 2. katında oturan komşu Yaşar Erten'in ifadesi.",
+      "bulunmaTarihi": "07.12.2026",
+      "ilgiliSupheli": "Sevgi Karaca",
+      "tanikAdi": "Yaşar Erten",
+      "iliski": "Tanımıyor",
+      "gorusMesafesiMetre": 8,
+      "ifade": "Cuma akşamı dokuzu biraz geçe çöpü atmak için indim. Ortak koridorda eczanenin arka kapısı aralıktı, içeride ışık yanıyordu. Temizlikçi kadın her cuma gelir, o sanırım. Yüzünü görmedim, sadece kapının önünde bir kova ve paspas vardı."
+    },
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "Ön kapı kamerası: 05.12.2026 saat 19.03'te Ceren Uslu'nun eczaneden çıktığı, 19.21'de Hakan Tekin'in kepengi indirdiği görülüyor. Gece boyunca ön kapıdan giren olmamış.",
+      "bulunmaTarihi": "06.12.2026",
+      "ilgiliSupheli": "Ceren Uslu",
+      "kameraKonumu": "Eczane ön kapı ve vitrin",
+      "kalite": "Yüksek"
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Ceren Uslu'nun cep telefonu mesaj dökümü: 05.12.2026 saat 21.40'ta Sevgi Karaca'ya 'Anahtarı nereye bıraktınız, ben de alırım' yazdığı görülüyor. Yanıt silinmiş.",
+      "bulunmaTarihi": "08.12.2026",
+      "ilgiliSupheli": "Ceren Uslu",
+      "orijinalMi": true,
+      "imzaliMi": false
+    }
+  ]
+}

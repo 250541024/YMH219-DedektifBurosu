@@ -123,20 +123,28 @@ API anahtarı koda ve repoya yazılmaz; bilgisayarın ortam değişkeninden okun
 3. Varsayılan model `gemini-flash-lite-latest`'tir; istenirse `GEMINI_MODEL` ortam
    değişkeniyle değiştirilebilir.
 
-## Bulmaca Vakaları
+## Dosyadan Vaka Yükleme
 
-Program, arkadaşlarla oynanabilecek "suçluyu bul" bulmacalarını da destekler. Ana ekrandaki
-**Vaka Yükle** butonu bir JSON dosyasından olay anlatımı, şüpheliler, deliller, tanık
-ifadeleri ve gizli çözümle birlikte yeni bir vaka oluşturur. Hazır bir örnek
-`bulmacalar/kuzeyyaka-muzesi.json` dosyasındadır.
+Ana ekrandaki **Vaka Yükle** butonu, dışarıdan gelen bir vaka dosyasını (JSON) programa
+aktarır: olay anlatımı, şüpheliler, deliller ve tanık ifadeleri tek seferde girilir ve vaka
+seçili dedektife atanır. Örnek dosyalar `vaka-dosyalari/` klasöründedir.
 
-- Bulmaca açıkken şüphe yüzdeleri ve delil puanları gizlenir; şüpheli ve delil listesi
-  değiştirilemez. Oyuncu yalnızca yanıltıcı bulduğu delilleri sahte işaretleyebilir.
+**Gerçek vaka** (`cinaralti-eczanesi.json`): Dosyada çözüm yoktur; suçlunun kim olduğunu
+kimse bilmez. Vaka normal bir vaka gibi açılır ve düzenlenebilir. Puanlama modeli şüphe
+yüzdelerini hesaplar; Vaka Asistanı dosyayı inceleyip her şüpheliye kendi tahmin yüzdesini
+ve gerekçesini verir; sorgu odasında şüpheliler sorgulanabilir. Bunlar tahmindir; suçluyu
+seçip vakayı kapatmak dedektife aittir.
+
+**Eğitim vakası** (`kuzeyyaka-muzesi.json`): Dosyada `cozum` bölümü (gerçek suçlu ve
+açıklaması) da varsa vaka, dedektiflerin pratik yapması için bir eğitim vakası olur.
+
+- Vaka açıkken şüphe yüzdeleri ve delil puanları gizlenir; şüpheli ve delil listesi
+  değiştirilemez. Dedektif yalnızca yanıltıcı bulduğu delilleri sahte işaretleyebilir.
 - Satırlara çift tıklanınca delilin ve tanık ifadesinin tamamı okunur. Ara rapor, olay
   anlatımı ve tanık ifadeleriyle birlikte yazdırılabilir.
 - Vaka Asistanı gizli çözümü bilmez. **Tahmin Et** butonuyla dosyayı kendisi inceler, her
-  şüpheliye bir suçluluk yüzdesi verir ve nedenini açıklar. Suçluyu seçmek dedektife kalır.
-- Oyuncu "Suçluyu Seç" ile kararını verince sonuç (doğru/yanlış) ve adım adım çözüm açıklanır.
+  şüpheliye bir suçluluk yüzdesi verir ve nedenini açıklar.
+- Dedektif **Suçluyu Seç** ile kararını verince sonuç (doğru/yanlış) ve adım adım çözüm açıklanır.
 
 ## Veritabanı
 
