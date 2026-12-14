@@ -1,0 +1,152 @@
+{
+  "baslik": "Ilgaz Tekstil'de Hayalet Tedarikçi",
+  "tur": "Dolandırıcılık",
+  "acilisTarihi": "28.11.2026",
+  "olayAnlatimi": "Ilgaz Tekstil A.Ş.'nin yıl sonu iç denetiminde, Doruk Lojistik adlı bir nakliye firmasına üç ayrı ödeme yapıldığı ortaya çıktı: 15 Eylül'de 180.000 TL, 13 Ekim'de 215.000 TL ve 17 Kasım'da 245.000 TL; toplam 640.000 TL. Denetçiler Doruk Lojistik'in kayıtlı adresine gittiğinde orada boş bir dükkân buldu. Şirketin bu firmadan aldığı tek bir nakliye hizmeti yok.\n\nŞirketin muhasebe programında bir ödemenin çıkması için iki adım gerekir. Önce muhasebe uzmanı faturayı sisteme girip ödemeyi hazırlar; sonra muhasebe müdürü kendi kullanıcı adı ve şifresiyle onaylar. Ödeme ancak onaydan sonra bankaya gider. Ofiste programa her çalışan kendi personel kartıyla girer. Şirket dışından ise programa yalnızca VPN (uzaktan bağlantı) ile girilebilir; o zaman kullanıcı adı ve şifre istenir. Yeni bir tedarikçiyi sisteme yalnızca satın alma birimi ekleyebilir.\n\nŞifresini unutan çalışanlar bilgi işlem destek hattını arar; destek personeli şifreyi sıfırlar ve geçici şifreyi telefonda söyler. Şirkette her masanın kendine ait bir dahili telefon numarası vardır.\n\nÜç ödemenin üçü de muhasebe müdürü Kerem Altun'un kullanıcı adıyla onaylanmış görünüyor. Kerem Bey ödemelerin hiçbirini onaylamadığını, Doruk Lojistik adını denetimde ilk kez duyduğunu söylüyor. Evden hiç çalışmadığını, ofiste hep kartıyla girdiğini ve VPN şifresini neredeyse hiç kullanmadığını da ekliyor. Soruşturma bu dört çalışan üzerinde yoğunlaştı.",
+  "supheliler": [
+    {
+      "ad": "Kerem",
+      "soyad": "Altun",
+      "yas": 45,
+      "motivasyon": "Muhasebe müdürü; ödemeler onun kullanıcı adıyla onaylanmış. Çalışanlar arasında yüklü bir kumar borcu olduğu konuşuluyor.",
+      "alibiVar": false
+    },
+    {
+      "ad": "Selin",
+      "soyad": "Doğru",
+      "yas": 31,
+      "motivasyon": "Muhasebe uzmanı; faturaları sisteme giren ve ödemeleri hazırlayan kişi. Bu yaz beklediği terfiyi alamadı ve buna çok içerlediğini söylemiş.",
+      "alibiVar": true
+    },
+    {
+      "ad": "Burak",
+      "soyad": "Ersoy",
+      "yas": 38,
+      "motivasyon": "Satın alma sorumlusu; Doruk Lojistik'i tedarikçi olarak sisteme o ekledi. Geçen ay maaşına göre pahalı sayılan yeni bir araç aldı.",
+      "alibiVar": true
+    },
+    {
+      "ad": "Nazlı",
+      "soyad": "Kaya",
+      "yas": 27,
+      "motivasyon": "Bilgi işlem destek uzmanı; şifre sıfırlama yetkisi var. Şirketin küçülme planında işten çıkarılacaklar listesinde adı geçiyor.",
+      "alibiVar": true
+    }
+  ],
+  "deliller": [
+    {
+      "tur": "Belge",
+      "aciklama": "Muhasebe programı onay kayıtları: Doruk Lojistik'e yapılan üç ödemeyi hazırlayan kullanıcı Selin Doğru; onaylayan kullanıcı Kerem Altun. Onay saatleri: 14.09.2026 22.47, 12.10.2026 23.05 ve 16.11.2026 22.58. Üç onay da VPN üzerinden, şirket dışından yapılmış.",
+      "bulunmaTarihi": "28.11.2026",
+      "ilgiliSupheli": "Kerem Altun",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "VPN giriş kaydı: Kerem Altun kullanıcı adıyla yapılan üç gece bağlantısının üçü de aynı cihazdan (cihaz kimliği PC-7F3A, şirkete kayıtlı olmayan kişisel bir bilgisayar) ve İstanbul'daki bir ev internetinden gelmiş. Kerem Altun'un kendi şirket dizüstü bilgisayarı bu tarihlerde hiç VPN'e bağlanmamış.",
+      "bulunmaTarihi": "29.11.2026",
+      "ilgiliSupheli": "Kerem Altun",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Özel Akasya Hastanesi ameliyat ve yatış kaydı: Kerem Altun 12.10.2026 günü saat 20.30'da ameliyata alınmış, 01.15'e kadar ameliyathane ve uyandırma odasında kalmış.",
+      "bulunmaTarihi": "30.11.2026",
+      "ilgiliSupheli": "Kerem Altun",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Bilgi işlem destek hattı çağrı kaydı: 10.09.2026 saat 09.12'de dahili 214 numaralı telefondan arayan kişi kendini Kerem Altun olarak tanıtmış ve şifresini unuttuğunu söylemiş. Nazlı Kaya şifreyi sıfırlamış ve geçici şifreyi telefonda söylemiş.",
+      "bulunmaTarihi": "29.11.2026",
+      "ilgiliSupheli": "Nazlı Kaya",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Şirket dahili telefon rehberi (Eylül 2026): 201 Muhasebe Müdürü (Kerem Altun), 214 Muhasebe Uzmanı (Selin Doğru), 230 Satın Alma (Burak Ersoy), 250 Bilgi İşlem Destek (Nazlı Kaya).",
+      "bulunmaTarihi": "29.11.2026",
+      "ilgiliSupheli": null,
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "Muhasebe katı koridor kamerası, 10.09.2026 saat 09.10–09.14: Selin Doğru kendi masasında telefonla konuşuyor; görüşme sırasında elindeki kâğıda bir şey not ediyor. Aynı dakikalarda Kerem Altun'un odası boş ve kapısı kapalı.",
+      "bulunmaTarihi": "01.12.2026",
+      "ilgiliSupheli": "Selin Doğru",
+      "kameraKonumu": "Muhasebe katı koridoru",
+      "kalite": "Orta"
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Tedarikçi açılış formu (05.09.2026): Doruk Lojistik'i sisteme Burak Ersoy eklemiş. Formdaki 'talep eden birim' alanında 'Muhasebe', 'gerekçe' alanında 'muhasebeden gelen acil nakliye faturaları için' yazıyor. Talep eden kişinin adı yazılmamış.",
+      "bulunmaTarihi": "30.11.2026",
+      "ilgiliSupheli": "Burak Ersoy",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Depo şefi Hüseyin Yalın'ın ifadesi. Hüseyin Bey ile Burak Ersoy, geçen yıl aynı müdürlük kadrosu için yarışmışlardı.",
+      "bulunmaTarihi": "01.12.2026",
+      "ilgiliSupheli": "Burak Ersoy",
+      "tanikAdi": "Hüseyin Yalın",
+      "iliski": "Rakip",
+      "gorusMesafesiMetre": 5,
+      "ifade": "Burak geçen ay sıfır kilometre bir arazi aracıyla geldi, o maaşla o araba alınmaz. Doruk Lojistik'i de o açtı. Bence tedarikçilerden pay alıyor, herkes biliyor bunu."
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "İzmir Tekstil Fuarı'nda Ilgaz Tekstil standında görevli hostes Elif Turan'ın ifadesi.",
+      "bulunmaTarihi": "02.12.2026",
+      "ilgiliSupheli": "Burak Ersoy",
+      "tanikAdi": "Elif Turan",
+      "iliski": "Tanımıyor",
+      "gorusMesafesiMetre": 2,
+      "ifade": "16 Kasım akşamı fuarın gala yemeği vardı. Burak Bey saat 22.00'den gece yarısını yarım saat geçene kadar bizim masadaydı, yanında bilgisayarı yoktu, telefonuyla da pek ilgilenmedi; müşterilerle sohbet etti. Gece yarısından sonra otele birlikte servisle döndük."
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Yıllık izin onay formu: Nazlı Kaya 12.09.2026–20.09.2026 arasında yıllık izinde; izni yurt dışında (Tiflis) geçirdiği, pasaport giriş-çıkış damgalarıyla doğrulanmış.",
+      "bulunmaTarihi": "02.12.2026",
+      "ilgiliSupheli": "Nazlı Kaya",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Selin Doğru'nun annesi Gülsüm Doğru'nun ifadesi.",
+      "bulunmaTarihi": "03.12.2026",
+      "ilgiliSupheli": "Selin Doğru",
+      "tanikAdi": "Gülsüm Doğru",
+      "iliski": "Akraba",
+      "gorusMesafesiMetre": 3,
+      "ifade": "Selin akşamları hep evde, benimle. O gecelerde de evdeydi, odasında bilgisayarda dizi izliyordu. Kızım hayatında kimseden bir kuruş almamıştır."
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Banka yazısı: Doruk Lojistik adına ödemelerin yattığı hesap, 03.09.2026 tarihinde Deniz Doğru adına açılmış. Deniz Doğru'nun nüfus kaydındaki annesinin adı Gülsüm.",
+      "bulunmaTarihi": "05.12.2026",
+      "ilgiliSupheli": null,
+      "orijinalMi": true,
+      "imzaliMi": true
+    }
+  ],
+  "cozum": {
+    "gercekSuclu": "Selin Doğru",
+    "aciklama": "Dolandırıcılığı yapan muhasebe uzmanı Selin Doğru'dur. Ödemeler Kerem Altun'un kullanıcı adıyla onaylandığı için ilk bakışta en güçlü şüpheli Kerem Bey görünür; ancak 12.10.2026'daki 23.05 onayı yapıldığında Kerem Bey ameliyattadır. Üç onay da aynı kişisel bilgisayardan (PC-7F3A) geldiği için onu yapan kişi üçünü de yapmıştır; demek ki Kerem Bey'in şifresini başka biri kullanmıştır.\n\nŞifre 10.09.2026'da, dahili 214'ten arayıp kendini Kerem Altun olarak tanıtan biri yüzünden sıfırlanmıştır. Rehbere göre 214 Selin Doğru'nun masasıdır; koridor kamerası da o dakikalarda Selin'i kendi masasında telefonla konuşup not alırken, Kerem Bey'in odasını ise boş gösterir. Geçici şifreyi telefonda öğrenen kişi Selin'dir.\n\nDiğer şüpheliler elenir: Nazlı Kaya şifreyi sıfırlamıştır ama 14.09'daki ilk onay sırasında yurt dışındadır. Burak Ersoy tedarikçiyi açmıştır ama form 'muhasebeden gelen' bir talebe dayanır ve 16.11'deki onay saatinde İzmir'de, yanında bilgisayarı olmadan gala yemeğindedir; ona karşı konuşan tanık rakibidir. Son olarak paranın yattığı hesap, annesi Gülsüm olan Deniz Doğru adına açılmıştır: Selin'in alibisini veren annesiyle aynı aile. Selin hem ödemeleri hazırlamış hem de çaldığı şifreyle kendi hazırladığı ödemeleri onaylamıştır.",
+    "cozumYolu": [
+      "Onay kayıtlarına bak: üç ödeme Kerem Altun'un kullanıcı adıyla, gece saatlerinde ve VPN üzerinden onaylanmış. İlk bakışta suçlu Kerem gibi görünür.",
+      "Hastane kaydını onay saatleriyle karşılaştır: 12.10.2026 23.05'teki onay yapılırken Kerem ameliyattadır. VPN kaydına göre üç onay da aynı kişisel bilgisayardan geldiğinden, Kerem hiçbirini yapmamıştır; şifresini başkası kullanmıştır.",
+      "Şifrenin nasıl ele geçirildiğini bul: bilgi işlem kaydına göre 10.09.2026 09.12'de dahili 214'ten arayan biri kendini Kerem olarak tanıtmış ve geçici şifreyi telefonda almış.",
+      "Dahili 214'ün kime ait olduğunu rehberden bul (Selin Doğru) ve koridor kamerasıyla doğrula: o dakikalarda Selin kendi masasında telefonla konuşup not alıyor, Kerem'in odası boş.",
+      "Diğer şüphelileri ele: Nazlı Kaya 14.09'daki ilk onayda yurt dışında; Burak Ersoy 16.11'deki onay saatinde İzmir'de bilgisayarsız gala yemeğinde. Burak'a karşı konuşan Hüseyin Yalın ise onun rakibi olduğundan güvenilir değil.",
+      "Parayı takip et: Doruk Lojistik'in hesabı Deniz Doğru adına; annesinin adı Gülsüm. Bu, Selin'in annesi ve alibisini veren tanık Gülsüm Doğru'dur. Akraba ifadesi zaten zayıftır; para da Selin'in ailesine gitmiştir."
+    ]
+  }
+}

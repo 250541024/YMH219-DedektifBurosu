@@ -137,7 +137,7 @@ yüzdelerini hesaplar; Vaka Asistanı dosyayı inceleyip her şüpheliye kendi t
 ve gerekçesini verir; sorgu odasında şüpheliler sorgulanabilir. Bunlar tahmindir; suçluyu
 seçip vakayı kapatmak dedektife aittir.
 
-**Eğitim vakası** (`egitim/kuzeyyaka-muzesi.json`): Dosyada `cozum` bölümü (gerçek suçlu ve
+**Eğitim vakası** (`egitim/` klasöründeki üç örnek: müze hırsızlığı, sahte fatura dolandırıcılığı ve tiyatro sabotajı): Dosyada `cozum` bölümü (gerçek suçlu ve
 açıklaması) da varsa vaka, dedektiflerin pratik yapması için bir eğitim vakası olur.
 
 - Vaka açıkken şüphe yüzdeleri ve delil puanları gizlenir; şüpheli ve delil listesi

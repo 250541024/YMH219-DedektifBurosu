@@ -1,0 +1,120 @@
+{
+  "baslik": "Bostancı Sahnesi'nde Prömiyer Gecesi Sabotajı",
+  "tur": "Diğer",
+  "acilisTarihi": "05.12.2026",
+  "olayAnlatimi": "Özel bir tiyatro olan Bostancı Sahnesi, 3 Aralık 2026 akşamı yeni oyunu Fırtına'nın prömiyerini yaptı. Salon tamamen doluydu; davetliler arasında basın mensupları ve sponsorlar vardı. Birinci perde 20.00'de başladı ve 20.30'da bitti. Perde arası 20.30 ile 20.45 arasındaydı.\n\nSaat 20.39'da, perde arası sürerken sahne ve salon ışıklarının tamamı aniden söndü, ses sistemi sustu. Yalnızca acil durum aydınlatması yandı. İkinci perde başlatılamadı ve prömiyer iptal edildi; seyircilere bilet ücretleri iade edildi.\n\nErtesi gün yapılan incelemede, tiyatronun bodrumundaki elektrik dağıtım odasında (dimmer odası) sahneyi besleyen ana kablonun kesildiği anlaşıldı. Dimmer odasının kapısı kartla açılır; kart kapıdan hem girerken hem çıkarken okutulur ve sistem her geçişi kaydeder. Kişisel kartı olan yalnızca iki kişi var: ışık tasarımcısı Tolga Erim ve sahne amiri Deniz Koral. Ayrıca 1, 2 ve 3 numaralı üç yedek kart, sahne amirinin masasının kilitli çekmecesinde durur; bir yedek kart ancak teslim defterine imzayla yazılarak birine verilebilir.\n\nBodruma inen tek merdiven, kulis koridorunun sonundadır. Perde arasında oyuncular ya kulisteki makyaj odasında ya da sahnedeki dekor değişiminde olur. Tiyatro bir süredir ciddi mali sıkıntı içinde. Soruşturma, o gece tiyatroda bulunan dört kişi üzerinde yoğunlaştı.",
+  "supheliler": [
+    { "ad": "Tolga", "soyad": "Erim", "yas": 34, "motivasyon": "Işık tasarımcısı; dimmer odasına kendi kartıyla girebiliyor. Ücret anlaşmazlığı yüzünden prömiyerden sonra tiyatrodan ayrılacağını söylemişti.", "alibiVar": true },
+    { "ad": "Ece", "soyad": "Barlas", "yas": 29, "motivasyon": "Başrolün yedek oyuncusu. Rolün kendisine verilmemesine kırgın; prömiyer bozulursa rolün ona geçebileceği kulislerde konuşuluyordu.", "alibiVar": true },
+    { "ad": "Murat", "soyad": "Sancak", "yas": 52, "motivasyon": "Tiyatronun müdür yardımcısı ve mali işlerden sorumlusu. Tiyatronun bankalara ve sanatçılara ağır borçları var.", "alibiVar": true },
+    { "ad": "Deniz", "soyad": "Koral", "yas": 41, "motivasyon": "Sahne amiri; dimmer odası kartı onda, yedek kartlar da onun çekmecesinde. Geçen hafta yönetmenle sahnede yüksek sesle tartışmıştı.", "alibiVar": true }
+  ],
+  "deliller": [
+    {
+      "tur": "Belge",
+      "aciklama": "Dimmer odası kart geçiş kaydı (03.12.2026): 18.02 giriş / 18.09 çıkış Tolga Erim kişisel kartı; 20.36 giriş / 20.41 çıkış 3 numaralı yedek kart. O akşam başka geçiş yok.",
+      "bulunmaTarihi": "04.12.2026",
+      "ilgiliSupheli": "Deniz Koral",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Parmak İzi",
+      "aciklama": "Dimmer odası kapısının iç kolunda bulunan net parmak izi.",
+      "bulunmaTarihi": "04.12.2026",
+      "ilgiliSupheli": "Tolga Erim",
+      "netlikYuzdesi": 88
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Prömiyer öncesi teknik kontrol listesi (03.12.2026, 18.00): 'Dimmer odası kontrol edildi, tüm hatlar sağlam.' Kontrolü yapan Tolga Erim, onaylayan Deniz Koral.",
+      "bulunmaTarihi": "04.12.2026",
+      "ilgiliSupheli": "Tolga Erim",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "Işık kontrol odası kamerası, 03.12.2026 saat 20.15–20.45: Tolga Erim bütün bu süre boyunca ışık konsolunun başında oturuyor. 20.39'da ışıklar sönünce ayağa fırlıyor, telsizle konuşuyor ve odadan 20.45'te çıkıyor.",
+      "bulunmaTarihi": "04.12.2026",
+      "ilgiliSupheli": "Tolga Erim",
+      "kameraKonumu": "Işık kontrol odası (salonun arka balkonu)",
+      "kalite": "Yüksek"
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Oyunun kadrosundaki oyuncu Sinem Aksu'nun ifadesi. Sinem Hanım ile Ece Barlas aynı rol için seçmelere girmişti.",
+      "bulunmaTarihi": "05.12.2026",
+      "ilgiliSupheli": "Ece Barlas",
+      "tanikAdi": "Sinem Aksu",
+      "iliski": "Rakip",
+      "gorusMesafesiMetre": 10,
+      "ifade": "Perde arasında, 20.35 gibi, Ece'yi kulis koridorunun sonuna, bodrum merdivenine doğru giderken gördüm. Zaten rolü alamadığı için prömiyerin batmasını istiyordu, bunu herkes biliyor."
+    },
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "Kulis koridoru kamerası, 03.12.2026 saat 20.28–20.46 (20.39'dan sonra acil durum aydınlatması altında): Ece Barlas 20.30'da makyaj odasına giriyor ve 20.46'ya kadar çıkmıyor. 20.34'te koyu renk takım elbiseli, kır saçlı bir erkek koridorun sonundaki bodrum merdiveninden aşağı iniyor; aynı kişi 20.42'de yukarı çıkıp koridordan hızla uzaklaşıyor. Yüzü kameraya dönük değil.",
+      "bulunmaTarihi": "05.12.2026",
+      "ilgiliSupheli": "Ece Barlas",
+      "kameraKonumu": "Kulis koridoru (makyaj odası ve bodrum merdiveni)",
+      "kalite": "Orta"
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Yedek kart teslim defteri: 3 numaralı yedek kart 01.12.2026 tarihinde 'sigorta eksperinin bodrumu incelemesi için' Murat Sancak'a teslim edilmiş. Teslim eden Deniz Koral, teslim alan Murat Sancak. İade sütunu boş.",
+      "bulunmaTarihi": "05.12.2026",
+      "ilgiliSupheli": "Murat Sancak",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Sigorta poliçesi ek sözleşmesi (25.11.2026): Tiyatronun poliçesine 'prömiyer gecesinin teknik arıza nedeniyle iptali' teminatı eklenmiş; tazminat tutarı 400.000 TL. Sözleşmeyi tiyatro adına Murat Sancak imzalamış.",
+      "bulunmaTarihi": "05.12.2026",
+      "ilgiliSupheli": "Murat Sancak",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Prömiyerde protokol bölümünde görevli hostes Aylin Şen'in ifadesi.",
+      "bulunmaTarihi": "05.12.2026",
+      "ilgiliSupheli": "Murat Sancak",
+      "tanikAdi": "Aylin Şen",
+      "iliski": "Tanımıyor",
+      "gorusMesafesiMetre": 4,
+      "ifade": "Murat Bey'i kır saçlarından ve lacivert takım elbisesinden tanıdım, protokolün ilk sırasında oturuyordu. Perde arası başlayınca, 20.31 gibi telefonu çaldı, 'hemen geliyorum' deyip kulis kapısına yürüdü. 20.44'te, ışıklar söndükten sonra geri geldi; ceketinin kolunda ve pantolonunun dizinde gri toz izleri vardı, bir peçeteyle silmeye çalışıyordu."
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Oyuncu Kaan Ilgın'ın ifadesi. Kaan Bey, Deniz Koral ile yıllardır aynı tiyatroda çalışan yakın arkadaşıdır.",
+      "bulunmaTarihi": "05.12.2026",
+      "ilgiliSupheli": "Deniz Koral",
+      "tanikAdi": "Kaan Ilgın",
+      "iliski": "Arkadaş",
+      "gorusMesafesiMetre": 2,
+      "ifade": "Perde arası boyunca Deniz bizimle sahnedeydi, ikinci perdenin dekorunu birlikte kurduk. 20.30'dan ışıklar sönene kadar yanımızdan hiç ayrılmadı; ışıklar sönünce de telsizle Tolga'ya bağırıyordu."
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Teknik servis raporu (04.12.2026): Ana besleme kablosu keskin bir aletle kesilmiş. Kablo, dimmer odasında yere yakın, kalın toz tabakasıyla kaplı bir kablo kanalının içinden geçiyor; kesilen noktaya ulaşmak için yere diz çökmek gerekiyor.",
+      "bulunmaTarihi": "04.12.2026",
+      "ilgiliSupheli": null,
+      "orijinalMi": true,
+      "imzaliMi": true
+    }
+  ],
+  "cozum": {
+    "gercekSuclu": "Murat Sancak",
+    "aciklama": "Prömiyeri sabote eden, tiyatronun müdür yardımcısı Murat Sancak'tır. Kablo, dimmer odasına 20.36'da 3 numaralı yedek kartla girilip 20.41'de çıkılan aralıkta kesilmiştir; ışıklar da 20.39'da sönmüştür.\n\nİlk bakışta kapı kolundaki parmak izi Tolga Erim'i, rakibinin ifadesi Ece Barlas'ı, yedek kartların çekmecesinde durması da Deniz Koral'ı gösterir. Ancak Tolga'nın parmak izi 18.00'deki imzalı teknik kontrolden kalmıştır ve kamera onu 20.15–20.45 arasında hiç ayrılmadan ışık konsolunun başında gösterir. Ece'yi gördüğünü söyleyen Sinem Aksu onun rakibidir; kulis kamerası ise Ece'yi 20.30–20.46 arasında makyaj odasında gösterir. Deniz kendi kişisel kartını kullanmamıştır; 3 numaralı yedek kart da teslim defterine göre iki gün önce Murat Sancak'a verilmiş ve iade edilmemiştir.\n\nMurat Bey 20.31'de protokol koltuğundan kalkıp kulise gitmiş, 20.44'te dönmüştür. Kulis kamerası 20.34'te bodruma inen ve 20.42'de çıkan kır saçlı, koyu takım elbiseli bir erkeği gösterir; hostesin tarifi aynıdır. Kablo kanalı tozludur ve kesilen yere diz çökerek ulaşılır; Murat Bey'in kolunda ve dizinde gri toz izleri vardır. Sebep de bellidir: tiyatro borç içindedir ve Murat Bey, prömiyerden sekiz gün önce poliçeye 'prömiyerin teknik arızayla iptali' için 400.000 TL'lik bir teminat eklemiştir.",
+    "cozumYolu": [
+      "Zamanı belirle: dimmer odasına o akşam yalnızca iki kez girilmiş. Işıklar 20.39'da söndüğüne göre kablo, 20.36–20.41 arasında 3 numaralı yedek kartla yapılan girişte kesilmiştir. 18.02'deki Tolga girişi saatlerce öncedir.",
+      "Tolga Erim'i ele: kapı kolundaki parmak izi 18.00'deki imzalı teknik kontrolden kalmıştır; ışık kontrol odası kamerası onu 20.15–20.45 arasında hiç ayrılmadan konsolun başında gösterir.",
+      "Ece Barlas'ı ele: onu bodrum merdiveninde gördüğünü söyleyen Sinem Aksu rakibidir; daha güvenilir olan kulis kamerası Ece'yi 20.30–20.46 arasında makyaj odasında gösterir.",
+      "Deniz Koral'ı ele: kendi kartı değil yedek kart kullanılmıştır. Teslim defterine göre 3 numaralı yedek kart 01.12'de imzayla Murat Sancak'a verilmiş ve iade edilmemiştir. Kaan Ilgın da Deniz'in perde arası boyunca sahnede olduğunu söyler.",
+      "Murat Sancak'ı zamana ve yere yerleştir: hostese göre 20.31'de protokolden kalkıp kulise gitmiş, 20.44'te dönmüş. Kulis kamerasındaki kır saçlı, koyu takım elbiseli adam 20.34'te bodruma iniyor, 20.42'de çıkıyor; tarif hostesinkiyle aynı.",
+      "Fiziksel izi birleştir: teknik rapora göre kablo tozlu bir kanalda ve kesilen noktaya diz çökerek ulaşılıyor; hostes Murat Bey'in kolunda ve dizinde gri toz izleri görmüş.",
+      "Sebebi bul: tiyatro borç içinde. Murat Bey, prömiyerden sekiz gün önce poliçeye 'prömiyerin teknik arızayla iptali' için 400.000 TL teminat eklemiş; sabotaj bu tazminatı almak içindir."
+    ]
+  }
+}
