@@ -73,9 +73,10 @@ public partial class VakaAsistaniForm : XtraForm
         if (sorular is null)
             return;
 
-        // "1. ..." ile başlayan satırlar sorgu odasında hazır soru olarak listelenir.
-        _hazirSorular = Regex.Matches(sorular, @"^\s*[1-9][.)]\s+(.+?)\s*$", RegexOptions.Multiline)
-                             .Select(m => m.Groups[1].Value).ToList();
+        // "1. ..." ile başlayan satırlar sorgu odasında hazır soru olarak listelenir. Model bazen
+        // "- 1." veya "1)" yazar; bu biçimler de tanınır.
+        _hazirSorular = Regex.Matches(sorular, @"^\s*(?:[-–•*]\s*)?([1-9])\s*[.):]\s+(.+?)\s*$", RegexOptions.Multiline)
+                             .Select(m => m.Groups[2].Value).ToList();
         btnSorguBaslat.Visible = true;
     }
 

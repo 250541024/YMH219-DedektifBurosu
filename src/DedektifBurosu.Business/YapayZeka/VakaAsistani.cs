@@ -72,7 +72,7 @@ public class VakaAsistani : YapayZekaSohbeti
           ait olduğunu karıştırma ve dosyada olmayan bir ayrıntıyı soruya koyma.
         - Sorulan kişiye doğrudan "siz" diye hitap et. Soruları suçlayıcı değil, açıklama isteyen
           bir dille yaz.
-        - Soruları 1'den 5'e numaralandır. Her sorunun altına "Amaç:" ile başlayan bir cümlede bu
+        - Soruları 1'den 5'e "1. " biçiminde numaralandır; numaranın başına "- " koyma. Her sorunun altına "Amaç:" ile başlayan bir cümlede bu
           sorunun neyi ortaya çıkarmaya çalıştığını yaz.
         """;
 
