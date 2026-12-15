@@ -181,7 +181,7 @@ public partial class VakaDosyasiForm : XtraForm
         form.ShowDialog(this);
     });
 
-    private void btnRapor_Click(object sender, EventArgs e) => Mesaj.Calistir(() => RaporGosterici.Goster(_vaka));
+    private void btnRapor_Click(object sender, EventArgs e) => Mesaj.Calistir(() => RaporGosterici.Goster(new VakaRaporu(_vaka)));
 
     // ---------- Şüpheli işlemleri ----------
 

@@ -188,7 +188,7 @@ public partial class AnaForm : RibbonForm
     private void btnVakaRapor_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(() =>
     {
         var satir = viewVaka.SeciliSatir<VakaSatiri>("vaka");
-        RaporGosterici.Goster(_buro.Vakalar.Getir(satir.Id));
+        RaporGosterici.Goster(new VakaRaporu(_buro.Vakalar.Getir(satir.Id)));
     });
 
     private void btnVakaDuzenle_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(VakaDuzenle);
