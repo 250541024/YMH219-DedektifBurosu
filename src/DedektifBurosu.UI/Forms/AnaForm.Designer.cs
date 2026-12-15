@@ -39,6 +39,8 @@ partial class AnaForm
         btnDedektifYeni = new DevExpress.XtraBars.BarButtonItem();
         btnDedektifDuzenle = new DevExpress.XtraBars.BarButtonItem();
         btnDedektifSil = new DevExpress.XtraBars.BarButtonItem();
+        btnDedektifRapor = new DevExpress.XtraBars.BarButtonItem();
+        btnExcel = new DevExpress.XtraBars.BarButtonItem();
         chkTumu = new DevExpress.XtraBars.BarCheckItem();
         chkAcik = new DevExpress.XtraBars.BarCheckItem();
         chkCozulen = new DevExpress.XtraBars.BarCheckItem();
@@ -93,9 +95,9 @@ partial class AnaForm
         // 
         ribbonControl.EmptyAreaImageOptions.ImagePadding = new Padding(30, 32, 30, 32);
         ribbonControl.ExpandCollapseItem.Id = 0;
-        ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, barStaticDurum, btnVakaDosya, btnVakaYeni, btnVakaDuzenle, btnVakaSil, btnDedektifYeni, btnDedektifDuzenle, btnDedektifSil, chkTumu, chkAcik, chkCozulen, btnVakaKapat, btnVakaRapor, btnBulmacaYukle, chkBuro, chkEgitim });
+        ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, barStaticDurum, btnVakaDosya, btnVakaYeni, btnVakaDuzenle, btnVakaSil, btnDedektifYeni, btnDedektifDuzenle, btnDedektifSil, chkTumu, chkAcik, chkCozulen, btnVakaKapat, btnVakaRapor, btnBulmacaYukle, chkBuro, chkEgitim, btnDedektifRapor, btnExcel });
         ribbonControl.Location = new Point(0, 0);
-        ribbonControl.MaxItemId = 17;
+        ribbonControl.MaxItemId = 19;
         ribbonControl.Name = "ribbonControl";
         ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPageBuro });
         ribbonControl.Size = new Size(1200, 193);
@@ -128,7 +130,7 @@ partial class AnaForm
         btnVakaDuzenle.Caption = "Düzenle";
         btnVakaDuzenle.Id = 3;
         btnVakaDuzenle.Name = "btnVakaDuzenle";
-        btnVakaDuzenle.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+        btnVakaDuzenle.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.SmallWithText;
         btnVakaDuzenle.ItemClick += btnVakaDuzenle_ItemClick;
         // 
         // btnVakaKapat
@@ -144,7 +146,7 @@ partial class AnaForm
         btnVakaRapor.Caption = "Rapor";
         btnVakaRapor.Id = 13;
         btnVakaRapor.Name = "btnVakaRapor";
-        btnVakaRapor.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+        btnVakaRapor.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.SmallWithText;
         btnVakaRapor.ItemClick += btnVakaRapor_ItemClick;
         // 
         // btnBulmacaYukle
@@ -160,7 +162,7 @@ partial class AnaForm
         btnVakaSil.Caption = "Sil";
         btnVakaSil.Id = 4;
         btnVakaSil.Name = "btnVakaSil";
-        btnVakaSil.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+        btnVakaSil.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.SmallWithText;
         btnVakaSil.ItemClick += btnVakaSil_ItemClick;
         // 
         // btnDedektifYeni
@@ -176,7 +178,7 @@ partial class AnaForm
         btnDedektifDuzenle.Caption = "Düzenle";
         btnDedektifDuzenle.Id = 6;
         btnDedektifDuzenle.Name = "btnDedektifDuzenle";
-        btnDedektifDuzenle.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+        btnDedektifDuzenle.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.SmallWithText;
         btnDedektifDuzenle.ItemClick += btnDedektifDuzenle_ItemClick;
         // 
         // btnDedektifSil
@@ -184,8 +186,24 @@ partial class AnaForm
         btnDedektifSil.Caption = "Sil";
         btnDedektifSil.Id = 7;
         btnDedektifSil.Name = "btnDedektifSil";
-        btnDedektifSil.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+        btnDedektifSil.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.SmallWithText;
         btnDedektifSil.ItemClick += btnDedektifSil_ItemClick;
+        // 
+        // btnDedektifRapor
+        // 
+        btnDedektifRapor.Caption = "Rapor";
+        btnDedektifRapor.Id = 17;
+        btnDedektifRapor.Name = "btnDedektifRapor";
+        btnDedektifRapor.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.SmallWithText;
+        btnDedektifRapor.ItemClick += btnDedektifRapor_ItemClick;
+        // 
+        // btnExcel
+        // 
+        btnExcel.Caption = "Excel'e Aktar";
+        btnExcel.Id = 18;
+        btnExcel.Name = "btnExcel";
+        btnExcel.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.SmallWithText;
+        btnExcel.ItemClick += btnExcel_ItemClick;
         // 
         // chkTumu
         // 
@@ -255,6 +273,7 @@ partial class AnaForm
         ribbonPageGroupVaka.ItemLinks.Add(btnVakaSil);
         ribbonPageGroupVaka.ItemLinks.Add(btnVakaKapat, true);
         ribbonPageGroupVaka.ItemLinks.Add(btnVakaRapor);
+        ribbonPageGroupVaka.ItemLinks.Add(btnExcel);
         ribbonPageGroupVaka.ItemLinks.Add(btnBulmacaYukle, true);
         ribbonPageGroupVaka.Name = "ribbonPageGroupVaka";
         ribbonPageGroupVaka.Text = "Vakalar";
@@ -279,6 +298,7 @@ partial class AnaForm
         ribbonPageGroupDedektif.ItemLinks.Add(btnDedektifYeni);
         ribbonPageGroupDedektif.ItemLinks.Add(btnDedektifDuzenle);
         ribbonPageGroupDedektif.ItemLinks.Add(btnDedektifSil);
+        ribbonPageGroupDedektif.ItemLinks.Add(btnDedektifRapor);
         ribbonPageGroupDedektif.Name = "ribbonPageGroupDedektif";
         ribbonPageGroupDedektif.Text = "Dedektifler";
         // 
@@ -347,6 +367,12 @@ partial class AnaForm
         viewVaka.GridControl = gridVaka;
         viewVaka.Name = "viewVaka";
         viewVaka.OptionsBehavior.Editable = false;
+        viewVaka.OptionsFind.AlwaysVisible = true;
+        viewVaka.OptionsFind.FindFilterColumns = "Baslik;Tur;Dedektif;Durum";
+        viewVaka.OptionsFind.FindNullPrompt = "Vaka, tür, dedektif veya durum ara...";
+        viewVaka.OptionsFind.ParserKind = DevExpress.Data.Filtering.FindPanelParserKind.And;
+        viewVaka.OptionsFind.ShowCloseButton = false;
+        viewVaka.OptionsFind.ShowFindButton = false;
         viewVaka.OptionsMenu.EnableGroupPanelMenu = false;
         viewVaka.OptionsSelection.EnableAppearanceFocusedCell = false;
         viewVaka.OptionsView.ShowGroupPanel = false;
@@ -550,6 +576,8 @@ partial class AnaForm
     private DevExpress.XtraBars.BarButtonItem btnDedektifYeni;
     private DevExpress.XtraBars.BarButtonItem btnDedektifDuzenle;
     private DevExpress.XtraBars.BarButtonItem btnDedektifSil;
+    private DevExpress.XtraBars.BarButtonItem btnDedektifRapor;
+    private DevExpress.XtraBars.BarButtonItem btnExcel;
     private DevExpress.XtraBars.BarCheckItem chkTumu;
     private DevExpress.XtraBars.BarCheckItem chkAcik;
     private DevExpress.XtraBars.BarCheckItem chkCozulen;

@@ -1,7 +1,9 @@
+using System.IO;
 using DedektifBurosu.Entities.Exceptions;
 using DevExpress.Utils;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.XtraPrinting;
 
 namespace DedektifBurosu.UI.Yardimcilar;
 
@@ -32,6 +34,20 @@ public static class TabloUzantilari
     /// <summary>Seçili satırı döndürür; seçim yoksa kullanıcıya gösterilecek hatayı fırlatır.</summary>
     public static T SeciliSatir<T>(this GridView view, string kayitTuru) where T : class =>
         view.GetFocusedRow() as T ?? throw new GecersizIslemException($"Önce listeden bir {kayitTuru} seçin.");
+
+    /// <summary>Listede görünen satırları ve sütunları Excel dosyasına yazar.</summary>
+    public static void ExceleYaz(this GridView view, string dosyaYolu, string sayfaAdi)
+    {
+        try
+        {
+            view.ExportToXlsx(dosyaYolu, new XlsxExportOptionsEx { SheetName = sayfaAdi });
+        }
+        catch (IOException)
+        {
+            throw new GecersizIslemException(
+                "Dosya yazılamadı. Aynı dosya Excel'de açıksa kapatıp yeniden deneyin.");
+        }
+    }
 
     /// <summary>Çift tıklamanın sütun başlığına veya boş alana değil, bir satıra yapıldığını denetler.</summary>
     public static bool SatiraTiklandi(this GridView view, EventArgs e) =>

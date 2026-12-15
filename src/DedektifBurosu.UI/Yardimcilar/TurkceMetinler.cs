@@ -41,7 +41,8 @@ public static class TurkceMetinler
             [GridStringId.MenuColumnBestFit] = "Genişliği sığdır",
             [GridStringId.MenuColumnBestFitAllColumns] = "Tüm genişlikleri sığdır",
             [GridStringId.MenuColumnClearFilter] = "Filtreyi temizle",
-            [GridStringId.PopupFilterAll] = "(Tümü)"
+            [GridStringId.PopupFilterAll] = "(Tümü)",
+            [GridStringId.FindControlClearButton] = "Temizle"
         };
 
         public override string GetLocalizedString(GridStringId id) =>

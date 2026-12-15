@@ -47,7 +47,7 @@ public class Dedektif : Kisi, IRaporlanabilir
 
     public string RaporOlustur()
     {
-        int acik = _vakalar.Count(v => v.Durum == VakaDurumu.Acik);
+        int acik = _vakalar.Count(v => v.AcikMi && !v.BulmacaMi); // eğitim vakaları sayılmaz
 
         var sb = new StringBuilder();
         sb.AppendLine(RaporBasligi);

@@ -53,7 +53,7 @@ Vaka : IRaporlanabilir          └── KameraKaydi    → görüntü kalitesi
 | Kavram | Nerede |
 |---|---|
 | Soyutlama | `Kisi` ve `Delil` soyut sınıflar; doğrudan nesneleri oluşturulamaz |
-| Kalıtım | `Supheli`/`Dedektif` → `Kisi`, dört delil türü → `Delil`, kayıt formları → `KayitFormu` |
+| Kalıtım | `Supheli`/`Dedektif` → `Kisi`, dört delil türü → `Delil`, kayıt formları → `KayitFormu`, raporlar → `BuroRaporu` |
 | Çok biçimlilik | Her delil `GuvenilirlikHesapla()` metodunu kendi kuralıyla uygular; delil formunun alanları `DelilAlanlariTabani` alt sınıflarından gelir |
 | Arayüz | `IYapayZekaServisi` (asistan hangi modeli kullandığını bilmez), `IRaporlanabilir` (Vaka ve Dedektif), `IVarlik` (generic repository kısıtı) |
 | Kapsülleme | Şüphe yüzdesi 0–100 dışına çıkamaz, kapalı vakaya delil eklenemez, listeler salt okunur |
@@ -79,6 +79,10 @@ Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe 
 
 - **Ana panel:** Vakalar ve dedektifler yan yana listelenir; vakalar açık veya çözülen
   olarak süzülebilir. Vakaya çift tıklanınca dosyası açılır, silmeden önce onay istenir.
+- **Arama:** Vaka listesinin üstündeki kutuya yazdıkça liste vaka adı, tür, dedektif ve
+  duruma göre süzülür.
+- **Excel'e Aktar:** Listede o an görünen vakaları (arama ve filtreler dahil) `.xlsx` dosyasına
+  yazar.
 - **Vaka dosyası:** Şüpheliler şüphe yüzdesi çubuklarıyla, deliller puanlarıyla listelenir.
   Bir delil sahte işaretlenince yüzdeler hemen yeniden hesaplanır. Kapanmış vakanın
   dosyası yalnızca okunabilir.
@@ -87,6 +91,9 @@ Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe 
 - **Rapor:** Vaka raporu XtraReports ile hazırlanır; önizlemeden yazdırılabilir veya PDF
   olarak kaydedilebilir. Kapalı vakada kapanış raporu ve "ÇÖZÜLDÜ" damgası, açık vakada
   ara rapor üretilir.
+- **Dedektif raporu:** Seçili dedektifin açık ve kapattığı büro vakaları ile eğitim
+  vakalarındaki başarısını gösterir. İki rapor da `BuroRaporu` temel sınıfından türer ve
+  başlığını `IRaporlanabilir` nesnesinden alır.
 - **Delil formu:** Alt bölümü seçilen türe göre değişir (ör. parmak izinde netlik, tanıkta
   ilişki ve görüş mesafesi).
 - **`KayitFormu`:** Ekleme ve düzenleme formlarının temel sınıfı. Geçersiz alanı işaretler
@@ -240,3 +247,4 @@ Proje 9–20 Aralık 2026 arasında aşamalı olarak geliştirilmektedir.
 - [x] Vaka kapatma ekranı
 - [x] Kapanış raporu (PDF)
 - [x] Yapay zeka destekli Vaka Asistanı
+- [x] Arama, Excel'e aktarma ve dedektif raporu

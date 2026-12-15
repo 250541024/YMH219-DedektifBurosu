@@ -24,6 +24,9 @@ public static class Mesaj
             "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
 
+    public static void BilgiGoster(string metin) =>
+        XtraMessageBox.Show(metin, "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
     /// <summary>Silme gibi geri alınamayan işlemlerden önce onay ister; varsayılan cevap Hayır'dır.</summary>
     public static bool OnayAl(string soru) =>
         XtraMessageBox.Show(soru, "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question,

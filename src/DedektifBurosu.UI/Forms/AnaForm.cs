@@ -33,7 +33,8 @@ public partial class AnaForm : RibbonForm
         btnDedektifYeni.ImageOptions.SvgImage = Simgeler.YeniDedektif;
         btnVakaDuzenle.ImageOptions.SvgImage = btnDedektifDuzenle.ImageOptions.SvgImage = Simgeler.Duzenle;
         btnVakaKapat.ImageOptions.SvgImage = Simgeler.VakaKapat;
-        btnVakaRapor.ImageOptions.SvgImage = Simgeler.Rapor;
+        btnVakaRapor.ImageOptions.SvgImage = btnDedektifRapor.ImageOptions.SvgImage = Simgeler.Rapor;
+        btnExcel.ImageOptions.SvgImage = Simgeler.Excel;
         btnBulmacaYukle.ImageOptions.SvgImage = Simgeler.Bulmaca;
         btnVakaSil.ImageOptions.SvgImage = btnDedektifSil.ImageOptions.SvgImage = Simgeler.Sil;
     }
@@ -81,8 +82,9 @@ public partial class AnaForm : RibbonForm
         GridColumn[] egitimSutunlari = { colDedektifEgitimVaka, colDedektifDogru, colDedektifYanlis };
         foreach (var sutun in egitim ? buro : egitimSutunlari)
             sutun.Visible = false;
-        int sira = 2; // Ad Soyad ve Rütbe her zaman başta kalır.
-        foreach (var sutun in egitim ? egitimSutunlari : buro)
+        // Ad Soyad ve Rütbe her zaman başta kalır; sıra karışmasın diye hepsine yeniden sıra verilir.
+        int sira = 0;
+        foreach (var sutun in new[] { colDedektifTamAd, colDedektifRutbe }.Concat(egitim ? egitimSutunlari : buro))
             sutun.VisibleIndex = sira++;
     }
 
@@ -118,6 +120,7 @@ public partial class AnaForm : RibbonForm
         if (chkCozulen.Checked)
             chkTumu.Checked = true;
         chkBuro.Checked = true;
+        viewVaka.FindFilterText = ""; // arama kutusundaki yazı yeni vakayı gizlemesin
         Yenile();
         viewVaka.SatiraGit(form.KayitId);
     });
@@ -170,6 +173,7 @@ public partial class AnaForm : RibbonForm
             chkEgitim.Checked = true;
         else
             chkBuro.Checked = true;
+        viewVaka.FindFilterText = "";
         Yenile();
         viewVaka.SatiraGit(vakaId);
         DosyayiAc(vakaId, olayAnlatiminiGoster: true);
@@ -189,6 +193,26 @@ public partial class AnaForm : RibbonForm
     {
         var satir = viewVaka.SeciliSatir<VakaSatiri>("vaka");
         RaporGosterici.Goster(new VakaRaporu(_buro.Vakalar.Getir(satir.Id)));
+    });
+
+    /// <summary>Listede o an görünen vakaları (arama ve filtreler uygulanmış haliyle) Excel dosyasına yazar.</summary>
+    private void btnExcel_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(() =>
+    {
+        if (viewVaka.DataRowCount == 0)
+            throw new GecersizIslemException("Listede aktarılacak vaka yok.");
+
+        string tur = chkEgitim.Checked ? "Eğitim Vakaları" : "Büro Vakaları";
+        using var dialog = new SaveFileDialog
+        {
+            Title = "Excel'e Aktar",
+            Filter = "Excel dosyası (*.xlsx)|*.xlsx",
+            FileName = $"{tur} {DateTime.Today:yyyy-MM-dd}.xlsx"
+        };
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+            return;
+
+        viewVaka.ExceleYaz(dialog.FileName, tur);
+        Mesaj.BilgiGoster($"{viewVaka.DataRowCount} vaka Excel dosyasına aktarıldı.\n\n{dialog.FileName}");
     });
 
     private void btnVakaDuzenle_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(VakaDuzenle);
@@ -252,6 +276,12 @@ public partial class AnaForm : RibbonForm
 
         _buro.Dedektifler.Sil(satir.Id);
         Yenile();
+    });
+
+    private void btnDedektifRapor_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(() =>
+    {
+        var satir = viewDedektif.SeciliSatir<DedektifSatiri>("dedektif");
+        RaporGosterici.Goster(new DedektifRaporu(_buro.Dedektifler.Getir(satir.Id)));
     });
 
     private void viewDedektif_DoubleClick(object sender, EventArgs e)
