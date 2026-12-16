@@ -17,16 +17,16 @@ public class VakaRaporu : BuroRaporu
 {
     public VakaRaporu(Vaka vaka) : base(vaka, "DEDEKTİF BÜROSU — GİZLİ VAKA DOSYASI")
     {
-        Yaz($"Tür       : {vaka.Tur.GorunenAd()}");
-        Yaz($"Açılış    : {vaka.AcilisTarihi:dd.MM.yyyy}");
-        Yaz($"Dedektif  : {vaka.Dedektif?.TamAd ?? "Atanmadı"}");
-        Yaz($"Durum     : {vaka.Durum.GorunenAd()}");
+        Bilgi("Tür", vaka.Tur.GorunenAd());
+        Bilgi("Açılış", $"{vaka.AcilisTarihi:dd.MM.yyyy}");
+        Bilgi("Dedektif", vaka.Dedektif?.TamAd ?? "Atanmadı");
+        Bilgi("Durum", vaka.Durum.GorunenAd());
         if (!vaka.AcikMi)
         {
-            Yaz($"Kapanış   : {vaka.KapanisTarihi:dd.MM.yyyy HH:mm}");
-            Yaz($"Suçlu     : {vaka.SucluSupheli?.TamAd}", bold: true);
+            Bilgi("Kapanış", $"{vaka.KapanisTarihi:dd.MM.yyyy HH:mm}");
+            Bilgi("Suçlu", $"{vaka.SucluSupheli?.TamAd}", bold: true);
             if (vaka.KapanisNotu is not null)
-                Yaz($"Not       : {vaka.KapanisNotu}");
+                Bilgi("Not", vaka.KapanisNotu);
             Icerik.Controls.Add(Damga());
         }
 

@@ -1,4 +1,4 @@
-using DevExpress.XtraReports.UI;
+using DedektifBurosu.UI.Forms;
 
 namespace DedektifBurosu.UI.Raporlar;
 
@@ -8,9 +8,7 @@ public static class RaporGosterici
     public static void Goster(BuroRaporu rapor)
     {
         using var kullanilan = rapor;
-        using var arac = new ReportPrintTool(rapor);
-        arac.PreviewRibbonForm.Text = rapor.DisplayName;
-        arac.PreviewRibbonForm.WindowState = FormWindowState.Maximized;
-        arac.ShowRibbonPreviewDialog();
+        using var form = new RaporForm(rapor);
+        form.ShowDialog();
     }
 }

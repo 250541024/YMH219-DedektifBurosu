@@ -15,7 +15,7 @@ namespace DedektifBurosu.UI.Raporlar;
 [DesignerCategory("Code")]
 public abstract class BuroRaporu : XtraReport
 {
-    protected const string YaziTipi = "Courier New";
+    protected const string YaziTipi = "Segoe UI";
     protected const float SayfaGenisligi = 727; // A4 genişliği − kenar boşlukları (1/100 inç)
 
     private readonly Color _murekkep = Color.FromArgb(40, 40, 40);
@@ -45,7 +45,17 @@ public abstract class BuroRaporu : XtraReport
     }
 
     /// <summary>Raporun sonuna sırayla bir satır yazı ekler.</summary>
-    protected void Yaz(string metin, float boyut = 9, bool bold = false)
+    protected void Yaz(string metin, float boyut = 9, bool bold = false) =>
+        Bosluk(Etiket(metin, 0, boyut, bold).HeightF);
+
+    /// <summary>Alan adını ve değerini aynı satıra yazar; değerler alt alta hizalı durur.</summary>
+    protected void Bilgi(string ad, string deger, bool bold = false)
+    {
+        Etiket(ad, 0, 9, bold);
+        Bosluk(Etiket(deger, 110, 9, bold).HeightF);
+    }
+
+    private XRLabel Etiket(string metin, float sol, float boyut, bool bold)
     {
         var etiket = new XRLabel
         {
@@ -55,11 +65,11 @@ public abstract class BuroRaporu : XtraReport
             Multiline = true,
             CanGrow = true,
             WordWrap = true,
-            LocationF = new PointF(0, _y),
-            SizeF = new SizeF(SayfaGenisligi, boyut * 2.2f)
+            LocationF = new PointF(sol, _y),
+            SizeF = new SizeF(SayfaGenisligi - sol, boyut * 2.2f)
         };
         Icerik.Controls.Add(etiket);
-        Bosluk(etiket.HeightF);
+        return etiket;
     }
 
     /// <summary>Başlık satırı gri zeminli, kenarlıklı bir tablo ekler.</summary>

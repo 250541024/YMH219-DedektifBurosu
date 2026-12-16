@@ -44,6 +44,9 @@
     <Compile Update="Forms\OkumaForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\RaporForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
   </ItemGroup>
 
   <!-- Örnek vaka dosyaları programın yanındaki VakaDosyalari klasörüne kopyalanır. -->

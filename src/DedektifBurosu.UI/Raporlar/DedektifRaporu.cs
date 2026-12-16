@@ -16,10 +16,10 @@ public class DedektifRaporu : BuroRaporu
         var buro = dedektif.Vakalar.Where(v => !v.BulmacaMi).OrderByDescending(v => v.AcilisTarihi).ToList();
         var egitim = dedektif.Vakalar.Where(v => v.BulmacaMi).OrderByDescending(v => v.AcilisTarihi).ToList();
 
-        Yaz($"Rütbe          : {dedektif.Rutbe.GorunenAd()}");
-        Yaz($"Yaş            : {dedektif.Yas}");
-        Yaz($"Açık vaka      : {buro.Count(v => v.AcikMi)}");
-        Yaz($"Kapattığı vaka : {dedektif.KapattigiVakaSayisi}");
+        Bilgi("Rütbe", dedektif.Rutbe.GorunenAd());
+        Bilgi("Yaş", $"{dedektif.Yas}");
+        Bilgi("Açık vaka", $"{buro.Count(v => v.AcikMi)}");
+        Bilgi("Kapattığı vaka", $"{dedektif.KapattigiVakaSayisi}");
 
         Bosluk(16);
         Yaz("BÜRO VAKALARI", 11, bold: true);
