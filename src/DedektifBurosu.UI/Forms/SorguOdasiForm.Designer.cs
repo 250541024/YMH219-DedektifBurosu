@@ -139,6 +139,7 @@ partial class SorguOdasiForm
         MinimizeBox = false;
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
+        MinimumSize = new Size(640, 480);
         Text = "Sorgu Odası";
         ((System.ComponentModel.ISupportInitialize)pnlUst).EndInit();
         ((System.ComponentModel.ISupportInitialize)cboHazirSoru.Properties).EndInit();

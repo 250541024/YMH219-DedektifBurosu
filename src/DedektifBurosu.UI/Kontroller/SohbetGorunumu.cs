@@ -88,7 +88,8 @@ public class SohbetGorunumu : XtraScrollableControl
     private void Yerlestir()
     {
         _karsilama.Visible = _balonlar.Count == 0;
-        int kenar = LogicalToDeviceUnits(22);
+        // Geniş pencerede sohbet ortada toplanır, balonlar iki uca dağılmaz.
+        int kenar = Math.Max(LogicalToDeviceUnits(22), (ClientSize.Width - LogicalToDeviceUnits(900)) / 2);
         int genislik = ClientSize.Width - 2 * kenar;
         if (genislik < kenar)
             return;

@@ -248,6 +248,7 @@ partial class VakaDosyasiForm
         viewSupheli.RowClick += viewSupheli_RowClick;
         viewSupheli.FocusedRowObjectChanged += viewSupheli_FocusedRowObjectChanged;
         viewSupheli.DoubleClick += viewSupheli_DoubleClick;
+        viewSupheli.KeyDown += viewSupheli_KeyDown;
         // 
         // colSupheliTamAd
         // 
@@ -358,6 +359,7 @@ partial class VakaDosyasiForm
         viewDelil.RowClick += viewDelil_RowClick;
         viewDelil.FocusedRowObjectChanged += viewDelil_FocusedRowObjectChanged;
         viewDelil.DoubleClick += viewDelil_DoubleClick;
+        viewDelil.KeyDown += viewDelil_KeyDown;
         // 
         // colDelilTur
         // 
@@ -547,6 +549,7 @@ partial class VakaDosyasiForm
         Controls.Add(splitAna);
         Controls.Add(pnlUst);
         Name = "VakaDosyasiForm";
+        MinimumSize = new Size(980, 600);
         MinimizeBox = false;
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;

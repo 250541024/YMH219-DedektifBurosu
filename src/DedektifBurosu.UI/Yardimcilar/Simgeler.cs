@@ -8,7 +8,6 @@ public static class Simgeler
 {
     public static SvgImage VakaKapat => Getir("icon%20builder/actions_checkcircled");
     public static SvgImage Rapor => Getir("outlook%20inspired/customerprofilereport");
-    public static SvgImage Excel => Getir("export/exporttoxlsx");
     public static SvgImage Duzenle => Getir("dashboards/edit");
     public static SvgImage Sil => Getir("dashboards/delete");
 

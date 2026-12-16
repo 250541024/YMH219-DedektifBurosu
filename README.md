@@ -83,7 +83,9 @@ Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe 
   tıktadır. Silmeden önce onay istenir.
 - **Arama:** Vaka listesinin üstündeki kutuya yazdıkça liste vaka adı, tür, dedektif ve
   duruma göre süzülür.
-- **Excel'e Aktar:** (İşlemler menüsünde) Listede o an görünen vakaları (arama ve filtreler dahil) `.xlsx` dosyasına
+- **Kısayollar:** Ctrl+N yeni kayıt, Ctrl+F arama; listelerde Enter açar, F2 düzenler, Delete
+  siler. Vaka dosyasında Esc pencereyi kapatır.
+- **Excel'e Aktar:** Listede o an görünen vakaları (arama ve filtreler dahil) `.xlsx` dosyasına
   yazar.
 - **Vaka dosyası:** Şüpheliler şüphe yüzdesi çubuklarıyla, deliller puanlarıyla listelenir.
   Seçilen satırın ayrıntısı ve o satırla ilgili butonlar sağdaki bölümde görünür. Bir delil

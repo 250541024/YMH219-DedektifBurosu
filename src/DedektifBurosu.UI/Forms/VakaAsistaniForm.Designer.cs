@@ -158,6 +158,7 @@ partial class VakaAsistaniForm
         MinimizeBox = false;
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
+        MinimumSize = new Size(640, 480);
         Text = "Vaka Asistanı";
         ((System.ComponentModel.ISupportInitialize)stkUst).EndInit();
         ((System.ComponentModel.ISupportInitialize)pnlUst).EndInit();

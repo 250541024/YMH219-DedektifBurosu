@@ -19,6 +19,7 @@ public partial class VakaAsistaniForm : XtraForm
     {
         _sorgulanacakSupheli = sorgulanacakSupheli;
         InitializeComponent();
+        this.ProgramIkonu();
         _asistan = asistan;
         _vakaBasligi = vakaBasligi;
         Text = $"Vaka Asistanı — {vakaBasligi}";

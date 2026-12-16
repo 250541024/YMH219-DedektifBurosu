@@ -49,6 +49,11 @@
     </Compile>
   </ItemGroup>
 
+  <!-- Pencerelerin ikonu program dosyasının içine gömülür. -->
+  <ItemGroup>
+    <EmbeddedResource Include="DedektifBurosu.ico" LogicalName="DedektifBurosu.ico" />
+  </ItemGroup>
+
   <!-- Örnek vaka dosyaları programın yanındaki VakaDosyalari klasörüne kopyalanır. -->
   <ItemGroup>
     <None Include="..\..\vaka-dosyalari\**\*.json" Link="VakaDosyalari\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
@@ -56,6 +61,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
+    <ApplicationIcon>DedektifBurosu.ico</ApplicationIcon>
     <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>

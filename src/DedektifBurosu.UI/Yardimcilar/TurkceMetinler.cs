@@ -1,5 +1,6 @@
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid.Localization;
+using DevExpress.XtraPrinting.Preview;
 
 namespace DedektifBurosu.UI.Yardimcilar;
 
@@ -10,6 +11,8 @@ public static class TurkceMetinler
     {
         Localizer.Active = new EditorMetinleri();
         GridLocalizer.Active = new TabloMetinleri();
+        // DevExpress'in İngilizce yazdırma penceresi yerine Windows'unki açılır.
+        PrintDialogRunner.Instance = new SystemPrintDialogRunner();
     }
 
     /// <summary>Mesaj kutuları ve giriş kontrolleri.</summary>

@@ -28,11 +28,15 @@ public partial class VakaDosyasiForm : XtraForm
     {
         _olayAnlatiminiGoster = olayAnlatiminiGoster;
         InitializeComponent();
+        this.ProgramIkonu();
+        lblBaslik.BasligiSigdir();
         viewSupheli.SadeGorunum();
         viewDelil.SadeGorunum();
         viewSupheli.BosListeYazisiGoster(() => "Henüz şüpheli eklenmedi.");
         viewDelil.BosListeYazisiGoster(() => "Henüz delil eklenmedi.");
         btnVakaKapat.AnaButon();
+        btnSupheliDuzenle.ToolTip = btnDelilDuzenle.ToolTip = "F2";
+        btnSupheliSil.ToolTip = btnDelilSil.ToolTip = "Delete";
         lblBilgi.ForeColor = Tema.IkincilYazi;
         pnlDetay.BackColor = pnlDetayMetin.BackColor = txtDetay.BackColor = lblDetayBaslik.BackColor =
             pnlSupheliButon.BackColor = pnlDelilButon.BackColor = Tema.AyrintiZemini;
@@ -42,6 +46,9 @@ public partial class VakaDosyasiForm : XtraForm
         _yuzdeSirasi = colSupheliSupheYuzdesi.VisibleIndex;
         _puanSirasi = colDelilPuan.VisibleIndex;
         Goster();
+        // Sekme tuşuyla bir listeye geçilince ayrıntı da o listenin satırını gösterir.
+        gridSupheli.Enter += (_, _) => AyrintiSec(delil: false);
+        gridDelil.Enter += (_, _) => AyrintiSec(delil: true);
     }
 
     private readonly int _yuzdeSirasi;
@@ -113,6 +120,9 @@ public partial class VakaDosyasiForm : XtraForm
         var supheli = delil is null && viewSupheli.GetFocusedRow() is SupheliSatiri s
             ? _vaka.Supheliler.FirstOrDefault(x => x.Id == s.Id) : null;
 
+        // Yalnızca ayrıntısı gösterilen satır renkli kalır; iki liste birden seçili görünmez.
+        SecimiGoster(viewDelil, delil is not null);
+        SecimiGoster(viewSupheli, delil is null);
         pnlDelilButon.Visible = delil is not null;
         pnlSupheliButon.Visible = supheli is not null;
         btnSahte.Text = delil is { SahteMi: true } ? "Sahte Değil" : "Sahte İşaretle";
@@ -121,6 +131,9 @@ public partial class VakaDosyasiForm : XtraForm
                             : supheli is not null ? AyrintiMetni.Supheli(supheli)
                             : [new("", "Bir şüpheli veya delil seçince bütün bilgileri burada görünür.")]);
     }
+
+    private static void SecimiGoster(GridView view, bool gorunsun) =>
+        view.OptionsSelection.EnableAppearanceFocusedRow = view.OptionsSelection.EnableAppearanceHideSelection = gorunsun;
 
     private void AyrintiSec(bool delil)
     {
@@ -165,7 +178,7 @@ public partial class VakaDosyasiForm : XtraForm
     {
         if (viewDelil.GetRow(e.RowHandle) is DelilSatiri { SahteMi: true })
         {
-            e.Appearance.ForeColor = Color.Gray;
+            e.Appearance.ForeColor = Tema.IkincilYazi;
             e.Appearance.FontStyleDelta = FontStyle.Strikeout;
         }
     }
@@ -253,6 +266,27 @@ public partial class VakaDosyasiForm : XtraForm
     {
         if (Duzenlenebilir && viewSupheli.SatiraTiklandi(e))
             Mesaj.Calistir(SupheliDuzenle);
+    }
+
+    private void viewSupheli_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (Duzenlenebilir && viewSupheli.DataRowCount > 0)
+            KisayolCalistir(e.KeyCode, btnSupheliDuzenle, btnSupheliSil);
+    }
+
+    private void viewDelil_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (Duzenlenebilir && viewDelil.DataRowCount > 0)
+            KisayolCalistir(e.KeyCode, btnDelilDuzenle, btnDelilSil);
+    }
+
+    /// <summary>Listelerde F2 düzenler, Delete siler.</summary>
+    private static void KisayolCalistir(Keys tus, SimpleButton duzenle, SimpleButton sil)
+    {
+        if (tus == Keys.F2)
+            duzenle.PerformClick();
+        else if (tus == Keys.Delete)
+            sil.PerformClick();
     }
 
     // ---------- Delil işlemleri ----------

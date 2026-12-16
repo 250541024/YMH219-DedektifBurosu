@@ -16,6 +16,8 @@ public partial class SorguOdasiForm : XtraForm
     public SorguOdasiForm(SupheliSorgusu sorgu, string vakaBasligi, IEnumerable<string> hazirSorular)
     {
         InitializeComponent();
+        this.ProgramIkonu();
+        lblBaslik.BasligiSigdir();
         _sorgu = sorgu;
         Text = $"Sorgu Odası — {sorgu.SupheliAdi} ({vakaBasligi})";
         lblBaslik.Text = $"Sorgu Odası — {sorgu.SupheliAdi}";

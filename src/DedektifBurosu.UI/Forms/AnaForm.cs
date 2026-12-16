@@ -24,6 +24,7 @@ public partial class AnaForm : XtraForm
     public AnaForm(BuroYonetimi buro)
     {
         InitializeComponent();
+        this.ProgramIkonu();
         _buro = buro;
         viewVaka.SadeGorunum();
         viewDedektif.SadeGorunum();
@@ -31,14 +32,20 @@ public partial class AnaForm : XtraForm
         viewDedektif.BosListeYazisiGoster(() => "Dedektif bulunamadı.");
         btnVakaYeni.AnaButon();
         btnDedektifYeni.AnaButon();
+        chkTumu.SuzgecButonu();
+        chkAcik.SuzgecButonu();
+        chkCozulen.SuzgecButonu();
         lblOzet.ForeColor = Tema.IkincilYazi;
         MenuRenkleri();
 
         btnVakaDuzenle.ImageOptions.SvgImage = btnDedektifDuzenle.ImageOptions.SvgImage = Simgeler.Duzenle;
         btnVakaKapat.ImageOptions.SvgImage = Simgeler.VakaKapat;
         btnVakaRapor.ImageOptions.SvgImage = Simgeler.Rapor;
-        btnExcel.ImageOptions.SvgImage = Simgeler.Excel;
         btnVakaSil.ImageOptions.SvgImage = btnDedektifSil.ImageOptions.SvgImage = Simgeler.Sil;
+        btnVakaDuzenle.ShortcutKeyDisplayString = btnDedektifDuzenle.ShortcutKeyDisplayString = "F2";
+        btnVakaSil.ShortcutKeyDisplayString = btnDedektifSil.ShortcutKeyDisplayString = "Delete";
+        btnVakaYeni.ToolTip = btnDedektifYeni.ToolTip = btnBulmacaYukle.ToolTip = "Ctrl+N";
+        araVaka.ToolTip = araDedektif.ToolTip = "Ctrl+F";
     }
 
     protected override void OnLoad(EventArgs e)
@@ -83,7 +90,7 @@ public partial class AnaForm : XtraForm
         pnlVakalar.Visible = !DedektifSayfasi;
         pnlDedektifler.Visible = DedektifSayfasi;
         btnVakaYeni.Visible = !DedektifSayfasi && !EgitimSayfasi;
-        btnBulmacaYukle.Visible = !DedektifSayfasi;
+        btnBulmacaYukle.Visible = btnExcel.Visible = !DedektifSayfasi;
         btnBulmacaYukle.AnaButon(EgitimSayfasi); // eğitim vakaları yalnızca dosyadan gelir
         btnDedektifYeni.Visible = DedektifSayfasi;
     }
@@ -125,7 +132,7 @@ public partial class AnaForm : XtraForm
     {
         if (e.Column == colVakaDurum && viewVaka.GetRow(e.RowHandle) is VakaSatiri satir)
         {
-            e.Appearance.ForeColor = satir.AcikMi ? Color.Firebrick : Color.SeaGreen;
+            e.Appearance.ForeColor = satir.AcikMi ? Tema.AcikVaka : Tema.CozulenVaka;
             e.Appearance.FontStyleDelta = FontStyle.Bold;
         }
     }
@@ -234,7 +241,7 @@ public partial class AnaForm : XtraForm
     });
 
     /// <summary>Listede o an görünen vakaları (arama ve filtreler uygulanmış haliyle) Excel dosyasına yazar.</summary>
-    private void btnExcel_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(() =>
+    private void btnExcel_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
     {
         if (viewVaka.DataRowCount == 0)
             throw new GecersizIslemException("Listede aktarılacak vaka yok.");
@@ -286,8 +293,49 @@ public partial class AnaForm : XtraForm
 
     private void viewVaka_KeyDown(object sender, KeyEventArgs e)
     {
-        if (e.KeyCode == Keys.Enter && viewVaka.DataRowCount > 0)
-            Mesaj.Calistir(DosyayiAc);
+        if (viewVaka.DataRowCount == 0)
+            return;
+        switch (e.KeyCode)
+        {
+            case Keys.Enter: Mesaj.Calistir(DosyayiAc); break;
+            case Keys.F2: Mesaj.Calistir(VakaDuzenle); break;
+            case Keys.Delete: btnVakaSil.PerformClick(); break;
+        }
+    }
+
+    private void viewDedektif_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (viewDedektif.DataRowCount == 0)
+            return;
+        if (e.KeyCode is Keys.Enter or Keys.F2)
+            Mesaj.Calistir(DedektifDuzenle);
+        else if (e.KeyCode == Keys.Delete)
+            btnDedektifSil.PerformClick();
+    }
+
+    /// <summary>Her sayfada çalışan kısayollar: Ctrl+N yeni kayıt, Ctrl+F arama.</summary>
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        switch (keyData)
+        {
+            case Keys.Control | Keys.N:
+                (DedektifSayfasi ? btnDedektifYeni : EgitimSayfasi ? btnBulmacaYukle : btnVakaYeni).PerformClick();
+                return true;
+            case Keys.Control | Keys.F:
+                (DedektifSayfasi ? araDedektif : araVaka).Focus();
+                return true;
+            default:
+                return base.ProcessCmdKey(ref msg, keyData);
+        }
+    }
+
+    /// <summary>Kapalı vaka düzenlenemez ve yeniden kapatılamaz; menüde bu seçenekler görünmez.</summary>
+    private void popupVaka_BeforePopup(object sender, System.ComponentModel.CancelEventArgs e)
+    {
+        var satir = viewVaka.GetFocusedRow() as VakaSatiri;
+        btnVakaDuzenle.Visibility = btnVakaKapat.Visibility = satir is { AcikMi: true } ? BarItemVisibility.Always : BarItemVisibility.Never;
+        btnVakaKapat.Caption = EgitimSayfasi ? "Suçluyu Seç" : "Vakayı Kapat";
+        btnVakaRapor.Enabled = btnVakaSil.Enabled = satir is not null;
     }
 
     /// <summary>Satıra sağ tıklanınca "İşlemler" menüsü açılır.</summary>

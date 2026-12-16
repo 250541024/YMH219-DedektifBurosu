@@ -38,6 +38,7 @@ partial class AnaForm
         lblOzet = new DevExpress.XtraEditors.LabelControl();
         btnVakaYeni = new DevExpress.XtraEditors.SimpleButton();
         btnBulmacaYukle = new DevExpress.XtraEditors.SimpleButton();
+        btnExcel = new DevExpress.XtraEditors.SimpleButton();
         btnDedektifYeni = new DevExpress.XtraEditors.SimpleButton();
         stkAna = new DevExpress.Utils.Layout.StackPanel();
         pnlBaslik = new DevExpress.XtraEditors.PanelControl();
@@ -77,7 +78,6 @@ partial class AnaForm
         btnVakaDuzenle = new DevExpress.XtraBars.BarButtonItem();
         btnVakaKapat = new DevExpress.XtraBars.BarButtonItem();
         btnVakaRapor = new DevExpress.XtraBars.BarButtonItem();
-        btnExcel = new DevExpress.XtraBars.BarButtonItem();
         btnVakaSil = new DevExpress.XtraBars.BarButtonItem();
         btnDedektifDuzenle = new DevExpress.XtraBars.BarButtonItem();
         btnDedektifSil = new DevExpress.XtraBars.BarButtonItem();
@@ -196,6 +196,14 @@ partial class AnaForm
         btnBulmacaYukle.Text = "Vaka Yükle";
         btnBulmacaYukle.Click += btnBulmacaYukle_Click;
         // 
+        // btnExcel
+        // 
+        btnExcel.Margin = new Padding(4, 3, 4, 3);
+        btnExcel.Name = "btnExcel";
+        btnExcel.Size = new Size(130, 36);
+        btnExcel.Text = "Excel'e Aktar";
+        btnExcel.Click += btnExcel_Click;
+        // 
         // btnDedektifYeni
         // 
         btnDedektifYeni.Margin = new Padding(4, 3, 4, 3);
@@ -208,12 +216,13 @@ partial class AnaForm
         // 
         stkAna.Controls.Add(btnVakaYeni);
         stkAna.Controls.Add(btnBulmacaYukle);
+        stkAna.Controls.Add(btnExcel);
         stkAna.Controls.Add(btnDedektifYeni);
         stkAna.Dock = DockStyle.Right;
         stkAna.LayoutDirection = DevExpress.Utils.Layout.StackPanelLayoutDirection.RightToLeft;
         stkAna.Name = "stkAna";
         stkAna.Padding = new Padding(0, 0, 18, 0);
-        stkAna.Size = new Size(420, 92);
+        stkAna.Size = new Size(560, 92);
         // 
         // pnlBaslik
         // 
@@ -233,13 +242,13 @@ partial class AnaForm
         araVaka.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
         araVaka.Properties.Client = gridVaka;
         araVaka.Properties.NullValuePrompt = "Vaka, tür, dedektif veya durum ara";
-        araVaka.Size = new Size(300, 34);
+        araVaka.Size = new Size(250, 34);
         // 
         // chkTumu
         // 
         chkTumu.Checked = true;
         chkTumu.GroupIndex = 1;
-        chkTumu.Location = new Point(316, 8);
+        chkTumu.Location = new Point(266, 8);
         chkTumu.Name = "chkTumu";
         chkTumu.Size = new Size(76, 36);
         chkTumu.Text = "Tümü";
@@ -248,7 +257,7 @@ partial class AnaForm
         // chkAcik
         // 
         chkAcik.GroupIndex = 1;
-        chkAcik.Location = new Point(394, 8);
+        chkAcik.Location = new Point(344, 8);
         chkAcik.Name = "chkAcik";
         chkAcik.Size = new Size(76, 36);
         chkAcik.Text = "Açık";
@@ -257,7 +266,7 @@ partial class AnaForm
         // chkCozulen
         // 
         chkCozulen.GroupIndex = 1;
-        chkCozulen.Location = new Point(472, 8);
+        chkCozulen.Location = new Point(422, 8);
         chkCozulen.Name = "chkCozulen";
         chkCozulen.Size = new Size(90, 36);
         chkCozulen.Text = "Çözülen";
@@ -273,7 +282,7 @@ partial class AnaForm
         // 
         // btnVakaIslem
         // 
-        btnVakaIslem.Margin = new Padding(4, 3, 4, 3);
+        btnVakaIslem.Margin = new Padding(4, 3, 0, 3);
         btnVakaIslem.Name = "btnVakaIslem";
         btnVakaIslem.Size = new Size(120, 36);
         btnVakaIslem.Text = "İşlemler";
@@ -410,11 +419,11 @@ partial class AnaForm
         araDedektif.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
         araDedektif.Properties.Client = gridDedektif;
         araDedektif.Properties.NullValuePrompt = "Dedektif veya rütbe ara";
-        araDedektif.Size = new Size(300, 34);
+        araDedektif.Size = new Size(250, 34);
         // 
         // btnDedektifIslem
         // 
-        btnDedektifIslem.Margin = new Padding(4, 3, 4, 3);
+        btnDedektifIslem.Margin = new Padding(4, 3, 0, 3);
         btnDedektifIslem.Name = "btnDedektifIslem";
         btnDedektifIslem.Size = new Size(120, 36);
         btnDedektifIslem.Text = "İşlemler";
@@ -469,6 +478,7 @@ partial class AnaForm
         viewDedektif.OptionsView.ShowGroupPanel = false;
         viewDedektif.OptionsView.ShowIndicator = false;
         viewDedektif.PopupMenuShowing += viewDedektif_PopupMenuShowing;
+        viewDedektif.KeyDown += viewDedektif_KeyDown;
         viewDedektif.DoubleClick += viewDedektif_DoubleClick;
         // 
         // colDedektifTamAd
@@ -566,37 +576,31 @@ partial class AnaForm
         btnVakaRapor.Name = "btnVakaRapor";
         btnVakaRapor.ItemClick += btnVakaRapor_ItemClick;
         // 
-        // btnExcel
-        // 
-        btnExcel.Caption = "Listeyi Excel'e Aktar";
-        btnExcel.Id = 3;
-        btnExcel.Name = "btnExcel";
-        btnExcel.ItemClick += btnExcel_ItemClick;
-        // 
         // btnVakaSil
         // 
         btnVakaSil.Caption = "Sil";
-        btnVakaSil.Id = 4;
+        btnVakaSil.Id = 3;
         btnVakaSil.Name = "btnVakaSil";
         btnVakaSil.ItemClick += btnVakaSil_ItemClick;
         // 
         // btnDedektifDuzenle
         // 
         btnDedektifDuzenle.Caption = "Düzenle";
-        btnDedektifDuzenle.Id = 5;
+        btnDedektifDuzenle.Id = 4;
         btnDedektifDuzenle.Name = "btnDedektifDuzenle";
         btnDedektifDuzenle.ItemClick += btnDedektifDuzenle_ItemClick;
         // 
         // btnDedektifSil
         // 
         btnDedektifSil.Caption = "Sil";
-        btnDedektifSil.Id = 6;
+        btnDedektifSil.Id = 5;
         btnDedektifSil.Name = "btnDedektifSil";
         btnDedektifSil.ItemClick += btnDedektifSil_ItemClick;
         // 
         // popupVaka
         // 
-        popupVaka.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] { new DevExpress.XtraBars.LinkPersistInfo(btnVakaDuzenle), new DevExpress.XtraBars.LinkPersistInfo(btnVakaKapat), new DevExpress.XtraBars.LinkPersistInfo(btnVakaRapor, true), new DevExpress.XtraBars.LinkPersistInfo(btnExcel), new DevExpress.XtraBars.LinkPersistInfo(btnVakaSil, true) });
+        popupVaka.BeforePopup += popupVaka_BeforePopup;
+        popupVaka.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] { new DevExpress.XtraBars.LinkPersistInfo(btnVakaDuzenle), new DevExpress.XtraBars.LinkPersistInfo(btnVakaKapat), new DevExpress.XtraBars.LinkPersistInfo(btnVakaRapor, true), new DevExpress.XtraBars.LinkPersistInfo(btnVakaSil, true) });
         popupVaka.Manager = barManager;
         popupVaka.Name = "popupVaka";
         // 
@@ -609,8 +613,8 @@ partial class AnaForm
         // barManager
         // 
         barManager.Form = this;
-        barManager.Items.AddRange(new DevExpress.XtraBars.BarItem[] { btnVakaDuzenle, btnVakaKapat, btnVakaRapor, btnExcel, btnVakaSil, btnDedektifDuzenle, btnDedektifSil });
-        barManager.MaxItemId = 7;
+        barManager.Items.AddRange(new DevExpress.XtraBars.BarItem[] { btnVakaDuzenle, btnVakaKapat, btnVakaRapor, btnVakaSil, btnDedektifDuzenle, btnDedektifSil });
+        barManager.MaxItemId = 6;
         // 
         // AnaForm
         // 
@@ -622,6 +626,7 @@ partial class AnaForm
         Controls.Add(pnlBaslik);
         Controls.Add(pnlMenu);
         Name = "AnaForm";
+        MinimumSize = new Size(1060, 560);
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Dedektif Bürosu Vaka Otomasyonu";
         ((System.ComponentModel.ISupportInitialize)menu).EndInit();
@@ -667,6 +672,7 @@ partial class AnaForm
     private DevExpress.XtraEditors.LabelControl lblOzet;
     private DevExpress.XtraEditors.SimpleButton btnVakaYeni;
     private DevExpress.XtraEditors.SimpleButton btnBulmacaYukle;
+    private DevExpress.XtraEditors.SimpleButton btnExcel;
     private DevExpress.XtraEditors.SimpleButton btnDedektifYeni;
     private DevExpress.Utils.Layout.StackPanel stkAna;
     private DevExpress.XtraEditors.PanelControl pnlBaslik;
@@ -706,7 +712,6 @@ partial class AnaForm
     private DevExpress.XtraBars.BarButtonItem btnVakaDuzenle;
     private DevExpress.XtraBars.BarButtonItem btnVakaKapat;
     private DevExpress.XtraBars.BarButtonItem btnVakaRapor;
-    private DevExpress.XtraBars.BarButtonItem btnExcel;
     private DevExpress.XtraBars.BarButtonItem btnVakaSil;
     private DevExpress.XtraBars.BarButtonItem btnDedektifDuzenle;
     private DevExpress.XtraBars.BarButtonItem btnDedektifSil;

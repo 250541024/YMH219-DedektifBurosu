@@ -118,6 +118,7 @@ partial class OkumaForm
         MinimizeBox = false;
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
+        MinimumSize = new Size(520, 400);
         Text = "Okuma";
         ((System.ComponentModel.ISupportInitialize)pnlUst).EndInit();
         ((System.ComponentModel.ISupportInitialize)pnlMetin).EndInit();

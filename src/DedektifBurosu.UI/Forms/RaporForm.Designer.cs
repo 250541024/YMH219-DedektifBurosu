@@ -125,6 +125,7 @@ partial class RaporForm
         MinimizeBox = false;
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
+        MinimumSize = new Size(820, 480);
         Text = "Rapor";
         ((System.ComponentModel.ISupportInitialize)stkUst).EndInit();
         ((System.ComponentModel.ISupportInitialize)pnlUst).EndInit();

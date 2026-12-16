@@ -12,6 +12,8 @@ public partial class OkumaForm : XtraForm
     public OkumaForm(string pencereBasligi, string baslik, List<Bolum> bolumler, Color? baslikRengi = null)
     {
         InitializeComponent();
+        this.ProgramIkonu();
+        lblBaslik.BasligiSigdir();
         Text = pencereBasligi;
         lblBaslik.Text = baslik;
         if (baslikRengi is Color renk)
