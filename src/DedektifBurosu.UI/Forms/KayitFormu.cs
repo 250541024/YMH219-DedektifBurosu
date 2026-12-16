@@ -16,6 +16,7 @@ public partial class KayitFormu : XtraForm
     public KayitFormu()
     {
         InitializeComponent();
+        btnKaydet.AnaButon();
     }
 
     /// <summary>Kaydı veritabanına yazar. Geçersiz veride hata fırlatır; form açık kalır.</summary>

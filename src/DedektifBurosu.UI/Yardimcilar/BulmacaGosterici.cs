@@ -1,4 +1,3 @@
-using System.Text;
 using DedektifBurosu.Entities.Vakalar;
 using DedektifBurosu.UI.Forms;
 
@@ -12,13 +11,14 @@ public static class BulmacaGosterici
         if (vaka.OlayAnlatimi is null)
             return;
 
-        string metin = vaka.OlayAnlatimi + "\n\n— — —\n" + (vaka.BulmacaMi
+        string yonerge = vaka.BulmacaMi
             ? "Bu bir eğitim vakası; çözümü önceden biliniyor. Sorgu yapılmaz; şüphelilerin ifadeleri, deliller ve " +
-              "tanık ifadeleri vaka dosyasında. Bir satırın " +
-              "tamamı, seçince sağda görünür. Suçluyu bulduğunuzda \"Suçluyu Seç\" butonuna basın."
+              "tanık ifadeleri vaka dosyasında. Bir satırı seçince " +
+              "tamamı sağda görünür. Suçluyu bulduğunuzda \"Suçluyu Seç\" butonuna basın."
             : "Şüpheliler ve deliller vaka dosyasında. Vakayı Asistan ve sorgu odasıyla inceleyebilir, " +
-              "kararınızı verdiğinizde \"Vakayı Kapat\" ile suçluyu seçebilirsiniz.");
-        using var form = new OkumaForm($"Olay Anlatımı — {vaka.Baslik}", vaka.Baslik, metin);
+              "kararınızı verdiğinizde \"Vakayı Kapat\" ile suçluyu seçebilirsiniz.";
+        using var form = new OkumaForm($"Olay Anlatımı — {vaka.Baslik}", vaka.Baslik,
+                                       new() { new("", vaka.OlayAnlatimi), new("Ne yapmalı?", yonerge) });
         form.ShowDialog(sahip);
     }
 
@@ -30,19 +30,20 @@ public static class BulmacaGosterici
 
         bool dogru = vaka.BulmacaDogruCozulduMu == true;
         string gercek = vaka.Supheliler.FirstOrDefault(s => s.Id == vaka.Bulmaca.GercekSucluId)?.TamAd ?? "bilinmiyor";
-        string baslik = dogru ? $"DOĞRU! Suçlu {gercek}." : $"YANLIŞ! Gerçek suçlu {gercek}.";
+        string baslik = dogru ? $"Doğru! Suçlu {gercek}." : $"Yanlış. Gerçek suçlu {gercek}.";
 
-        var sb = new StringBuilder();
-        sb.AppendLine(dogru
+        string sonuc = dogru
             ? $"Tebrikler dedektif, {gercek} adlı şüpheliyi doğru seçtiniz."
-            : $"{vaka.SucluSupheli?.TamAd} adlı şüpheliyi seçtiniz; ama gerçek suçlu {gercek}.");
-        sb.AppendLine().AppendLine("ÇÖZÜM").AppendLine(vaka.Bulmaca.CozumAciklamasi);
-        sb.AppendLine().AppendLine("ADIM ADIM ÇÖZÜM YOLU");
-        int sira = 1;
-        foreach (string adim in vaka.Bulmaca.CozumAdimlari)
-            sb.AppendLine($"{sira++}. {adim}").AppendLine();
+            : $"{vaka.SucluSupheli?.TamAd} adlı şüpheliyi seçtiniz; ama gerçek suçlu {gercek}.";
+        var adimlar = vaka.Bulmaca.CozumAdimlari.Select((adim, i) => $"{i + 1}. {adim}");
+        var bolumler = new List<Bolum>
+        {
+            new("", sonuc),
+            new("Çözüm", vaka.Bulmaca.CozumAciklamasi),
+            new("Adım adım çözüm yolu", string.Join("\n\n", adimlar))
+        };
 
-        using var form = new OkumaForm($"Eğitim Vakasının Çözümü — {vaka.Baslik}", baslik, sb.ToString().TrimEnd(),
+        using var form = new OkumaForm($"Eğitim Vakasının Çözümü — {vaka.Baslik}", baslik, bolumler,
                                        dogru ? Color.SeaGreen : Color.Firebrick);
         form.ShowDialog(sahip);
     }

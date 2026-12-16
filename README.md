@@ -89,10 +89,10 @@ Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe 
   Seçilen satırın ayrıntısı ve o satırla ilgili butonlar sağdaki bölümde görünür. Bir delil
   sahte işaretlenince yüzdeler hemen yeniden hesaplanır. Kapanmış vakanın dosyası yalnızca
   okunabilir.
-- **Vaka kapatma:** Dedektif suçluyu seçer (en yüksek yüzdeli şüpheli önceden seçili gelir)
-  ve isteğe bağlı not yazar. Kapanan vaka "Çözüldü" olur ve bir daha değiştirilemez.
-- **Rapor:** Vaka raporu XtraReports ile hazırlanır; önizlemeden yazdırılabilir veya PDF
-  olarak kaydedilebilir. Kapalı vakada kapanış raporu ve "ÇÖZÜLDÜ" damgası, açık vakada
+- **Vaka kapatma:** Dedektif suçluyu seçer (şüpheliler yüzdeye göre sıralıdır, kimse önceden
+  seçili gelmez) ve isteğe bağlı not yazar. Kapanan vaka "Çözüldü" olur ve bir daha değiştirilemez.
+- **Rapor:** Vaka raporu XtraReports ile hazırlanır; önizleme penceresinden (`RaporForm`)
+  yazdırılabilir veya PDF olarak kaydedilebilir. Kapalı vakada kapanış raporu ve "ÇÖZÜLDÜ" damgası, açık vakada
   ara rapor üretilir.
 - **Dedektif raporu:** Seçili dedektifin açık ve kapattığı büro vakaları ile eğitim
   vakalarındaki başarısını gösterir. İki rapor da `BuroRaporu` temel sınıfından türer ve
@@ -114,6 +114,8 @@ Ardından **Sorguyu Başlat** ile sorgu odası açılır: yapay zeka şüpheliyi
 onun ağzından, yalnızca dosyadaki bilgilere dayanarak yanıt verir. Bu bir canlandırmadır; yanıtlar
 vaka dosyasına kaydedilmez ve delil sayılmaz.
 
+- Asistan ve sorgu odası aynı sohbet bileşenini (`SohbetGorunumu`) kullanır: sorular sağda,
+  yanıtlar solda balon olarak sıralanır; balona sağ tıklayınca metin kopyalanabilir.
 - Asistan yalnızca dosyadaki bilgilere dayanacak ve kimseyi kesin olarak suçlamayacak
   şekilde yönlendirilir; karar her zaman dedektife aittir.
 - İstek sürerken ekran donmaz (`async`/`await`); form kapatılırsa istek iptal edilir.

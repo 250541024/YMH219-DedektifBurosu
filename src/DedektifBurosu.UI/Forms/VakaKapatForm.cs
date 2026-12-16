@@ -39,10 +39,9 @@ public partial class VakaKapatForm : KayitFormu
             return;
         }
 
-        // Şüpheliler yüzdeye göre sıralanır; en şüpheli kişi önceden seçili gelir.
+        // Şüpheliler yüzdeye göre sıralanır; kimse önceden seçilmez, karar dedektifin.
         var supheliler = vaka.Supheliler.OrderByDescending(s => s.SupheYuzdesi).ToList();
         cmbSuclu.Doldur(supheliler.ConvertAll(s => new Secenek<int>(s.Id, $"{s.TamAd} (%{s.SupheYuzdesi:0.0})")));
-        cmbSuclu.EditValue = supheliler[0].Id;
 
         KaydetYazisi = "Vakayı Kapat";
         Text = $"Vakayı Kapat — {vaka.Baslik}";

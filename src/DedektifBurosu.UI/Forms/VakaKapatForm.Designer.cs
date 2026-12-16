@@ -71,7 +71,7 @@ partial class VakaKapatForm
         // 
         // lblUyari
         // 
-        lblUyari.Appearance.ForeColor = Color.DarkGoldenrod;
+        lblUyari.Appearance.ForeColor = Color.FromArgb(84, 94, 110);
         lblUyari.Appearance.Options.UseForeColor = true;
         lblUyari.Appearance.Options.UseTextOptions = true;
         lblUyari.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
@@ -86,7 +86,7 @@ partial class VakaKapatForm
         // 
         AutoScaleDimensions = new SizeF(7F, 16F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(480, 340);
+        ClientSize = new Size(480, 330);
         Controls.Add(lblSuclu);
         Controls.Add(cmbSuclu);
         Controls.Add(lblNot);
