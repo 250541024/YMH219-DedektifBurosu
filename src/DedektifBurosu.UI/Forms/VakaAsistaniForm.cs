@@ -22,45 +22,25 @@ public partial class VakaAsistaniForm : XtraForm
         _asistan = asistan;
         _vakaBasligi = vakaBasligi;
         Text = $"Vaka Asistanı — {vakaBasligi}";
-        lblBaslik.Text = $"Vaka Asistanı — {vakaBasligi}";
-        memoSohbet.Text = "Vakanın genel değerlendirmesi için \"Vakayı Analiz Et\" butonuna basın veya " +
+        btnSor.AnaButon();
+        sohbet.Karsilama = "Vakanın genel değerlendirmesi için \"Vakayı Analiz Et\" butonuna basın veya " +
                           "aşağıya bir soru yazın. Örnek: \"Tanık ifadesi ne kadar güvenilir?\"";
 
         if (asistan.BulmacaModu)
         {
             // Bulmaca: asistan gizli çözümü bilmez; dosyayı inceleyip kendi tahminini verir.
             btnAnaliz.Text = "Tahmin Et";
-            lblBilgi.Text = "Asistan gizli çözümü bilmez; dosyayı inceleyip tahmin yapar. Suçluyu seçip vakayı " +
-                            "kapatmak size aittir. Yanıtlar Google Gemini ile üretilir.";
-            memoSohbet.Text = "Asistanın her şüpheli için suçluluk yüzdesi ve gerekçesi için \"Tahmin Et\" " +
+            lblBilgi.Text = "Asistan gizli çözümü bilmez, tahmin yapar. Vaka bilgileri Google Gemini'ye " +
+                            "gönderilir; karar dedektife aittir.";
+            sohbet.Karsilama = "Asistanın her şüpheli için suçluluk yüzdesi ve gerekçesi için \"Tahmin Et\" " +
                               "butonuna basın veya bir soru yazın. Örnek: \"Selim'in alibisi sağlam mı?\"";
         }
-        BasligiSigdir();
-        ActiveControl = txtSoru; // Açılışta imleç soru kutusunda olur, karşılama yazısı seçili görünmez.
+        ActiveControl = txtSoru;
     }
 
     private readonly string? _sorgulanacakSupheli;
     private readonly string _vakaBasligi;
     private List<string> _hazirSorular = new();
-
-    protected override void OnResize(EventArgs e)
-    {
-        base.OnResize(e);
-        if (lblBaslik is not null)
-            BasligiSigdir();
-    }
-
-    /// <summary>Uzun vaka adı pencereye sığmazsa başlığın yazısı küçültülür.</summary>
-    private void BasligiSigdir()
-    {
-        int genislik = ClientSize.Width - lblBaslik.Padding.Horizontal - 8;
-        var yazi = lblBaslik.Appearance.Font;
-        float boyut = 16;
-        while (boyut > 10 && TextRenderer.MeasureText(lblBaslik.Text, new Font(yazi.FontFamily, boyut, FontStyle.Bold)).Width > genislik)
-            boyut -= 1;
-        if (Math.Abs(yazi.Size - boyut) > 0.1)
-            lblBaslik.Appearance.Font = new Font(yazi.FontFamily, boyut, FontStyle.Bold);
-    }
 
     protected override async void OnShown(EventArgs e)
     {
@@ -98,7 +78,7 @@ public partial class VakaAsistaniForm : XtraForm
     }
 
     /// <summary>
-    /// Soruyu sohbete yazar, yanıtı bekler ve ekler. Beklerken butonlar kilitlenir.
+    /// Soruyu sohbete yazar, yanıtı bekler ve ekler. Yanıt gelmezse soru sohbetten geri alınır.
     /// Başarılıysa true döner.
     /// </summary>
     private async Task<bool> IstekGonder(string soruMetni, Func<CancellationToken, Task<string>> istek)
@@ -110,11 +90,10 @@ public partial class VakaAsistaniForm : XtraForm
         }
 
         Mesgul(true);
+        sohbet.SoruGonder(soruMetni, "Asistan", "Dosyayı inceliyor…");
         try
         {
-            string yanit = await istek(_iptal.Token);
-            Ekle("DEDEKTİF", soruMetni);
-            Ekle("ASİSTAN", yanit);
+            sohbet.YanitGeldi(await istek(_iptal.Token));
             return true;
         }
         catch (OperationCanceledException)
@@ -123,6 +102,7 @@ public partial class VakaAsistaniForm : XtraForm
         }
         catch (Exception hata)
         {
+            sohbet.Vazgec();
             Mesaj.HataGoster(hata);
             return false;
         }
@@ -133,26 +113,9 @@ public partial class VakaAsistaniForm : XtraForm
         }
     }
 
-    private bool _sohbetBasladi;
-
-    private void Ekle(string kim, string metin)
-    {
-        if (!_sohbetBasladi)
-        {
-            memoSohbet.Text = string.Empty;
-            _sohbetBasladi = true;
-        }
-
-        string ayrac = memoSohbet.Text.Length == 0 ? "" : Environment.NewLine + Environment.NewLine;
-        memoSohbet.Text += $"{ayrac}{kim}:{Environment.NewLine}{metin.Replace("\n", Environment.NewLine)}";
-        memoSohbet.SelectionStart = memoSohbet.Text.Length;
-        memoSohbet.ScrollToCaret();
-    }
-
     private void Mesgul(bool mesgul)
     {
         btnAnaliz.Enabled = btnSor.Enabled = txtSoru.Enabled = btnSorguBaslat.Enabled = !mesgul;
-        pnlBekle.Visible = mesgul;
         UseWaitCursor = mesgul;
         if (!mesgul)
             txtSoru.Focus();

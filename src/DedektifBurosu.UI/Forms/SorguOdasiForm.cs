@@ -12,7 +12,6 @@ public partial class SorguOdasiForm : XtraForm
 {
     private readonly SupheliSorgusu _sorgu;
     private readonly CancellationTokenSource _iptal = new();
-    private bool _sohbetBasladi;
 
     public SorguOdasiForm(SupheliSorgusu sorgu, string vakaBasligi, IEnumerable<string> hazirSorular)
     {
@@ -20,7 +19,8 @@ public partial class SorguOdasiForm : XtraForm
         _sorgu = sorgu;
         Text = $"Sorgu Odası — {sorgu.SupheliAdi} ({vakaBasligi})";
         lblBaslik.Text = $"Sorgu Odası — {sorgu.SupheliAdi}";
-        memoSohbet.Text = $"{sorgu.SupheliAdi} sorgu odasında. Yukarıdaki listeden asistanın hazırladığı bir soruyu " +
+        btnSor.AnaButon();
+        sohbet.Karsilama = $"{sorgu.SupheliAdi} sorgu odasında. Aşağıdaki listeden asistanın hazırladığı bir soruyu " +
                           "seçin ya da kendi sorunuzu yazıp \"Sor\" butonuna basın.";
 
         cboHazirSoru.Properties.Items.AddRange(hazirSorular.ToArray());
@@ -51,11 +51,10 @@ public partial class SorguOdasiForm : XtraForm
         }
 
         Mesgul(true);
+        sohbet.SoruGonder(soru, _sorgu.SupheliAdi, "Düşünüyor…");
         try
         {
-            string yanit = await _sorgu.SorAsync(soru, _iptal.Token);
-            Ekle("DEDEKTİF", soru);
-            Ekle(_sorgu.SupheliAdi.ToUpper(new System.Globalization.CultureInfo("tr-TR")), yanit);
+            sohbet.YanitGeldi(await _sorgu.SorAsync(soru, _iptal.Token));
             txtSoru.Text = string.Empty;
 
             // Sorulan hazır soru listeden çıkarılır; sıradaki sorular kalır.
@@ -69,6 +68,7 @@ public partial class SorguOdasiForm : XtraForm
         }
         catch (Exception hata)
         {
+            sohbet.Vazgec();
             Mesaj.HataGoster(hata);
         }
         finally
@@ -78,25 +78,10 @@ public partial class SorguOdasiForm : XtraForm
         }
     }
 
-    private void Ekle(string kim, string metin)
-    {
-        if (!_sohbetBasladi)
-        {
-            memoSohbet.Text = string.Empty;
-            _sohbetBasladi = true;
-        }
-
-        string ayrac = memoSohbet.Text.Length == 0 ? "" : Environment.NewLine + Environment.NewLine;
-        memoSohbet.Text += $"{ayrac}{kim}:{Environment.NewLine}{metin.Replace("\n", Environment.NewLine)}";
-        memoSohbet.SelectionStart = memoSohbet.Text.Length;
-        memoSohbet.ScrollToCaret();
-    }
-
     private void Mesgul(bool mesgul)
     {
         btnSor.Enabled = txtSoru.Enabled = !mesgul;
         cboHazirSoru.Enabled = !mesgul && cboHazirSoru.Properties.Items.Count > 0;
-        pnlBekle.Visible = mesgul;
         UseWaitCursor = mesgul;
         if (!mesgul)
             txtSoru.Focus();
