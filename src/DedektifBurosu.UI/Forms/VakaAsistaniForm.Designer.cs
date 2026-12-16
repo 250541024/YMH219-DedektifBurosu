@@ -49,7 +49,7 @@ partial class VakaAsistaniForm
         // 
         // lblBaslik
         // 
-        lblBaslik.Appearance.Font = new Font("Courier New", 16F, FontStyle.Bold);
+        lblBaslik.Appearance.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
         lblBaslik.Appearance.Options.UseFont = true;
         lblBaslik.Dock = DockStyle.Top;
         lblBaslik.Location = new Point(0, 0);

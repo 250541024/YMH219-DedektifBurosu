@@ -38,7 +38,7 @@ partial class OkumaForm
         // 
         // lblBaslik
         // 
-        lblBaslik.Appearance.Font = new Font("Courier New", 15F, FontStyle.Bold);
+        lblBaslik.Appearance.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
         lblBaslik.Appearance.Options.UseFont = true;
         lblBaslik.Appearance.Options.UseForeColor = true;
         lblBaslik.Appearance.Options.UseTextOptions = true;

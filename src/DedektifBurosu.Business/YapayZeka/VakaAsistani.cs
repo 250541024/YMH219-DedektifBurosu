@@ -129,7 +129,7 @@ public class VakaAsistani : YapayZekaSohbeti
     {
         // Eğitim vakasında yapay zekanın ürettiği cevaplar senaryoya yeni bilgi katabilir; sorgu kapalıdır.
         if (EgitimVakasi)
-            throw new YapayZekaException("Eğitim vakalarında sorgu yapılmaz. Şüphelilerin ifadeleri vaka dosyasındadır; okumak için şüpheliye çift tıklayın.");
+            throw new YapayZekaException("Eğitim vakalarında sorgu yapılmaz. Şüphelilerin ifadeleri vaka dosyasındadır; okumak için şüpheliyi seçin.");
         if (!_supheliler.Contains(supheliAdi))
             throw new YapayZekaException($"{supheliAdi} bu vakanın şüphelileri arasında yok.");
     }

@@ -13,6 +13,9 @@ public class SupheliSatiri
     public int DelilSayisi { get; }
     public double SupheYuzdesi { get; }
 
+    /// <summary>Yüzdenin yanındaki çubuğun uzunluğu; aynı değer ayrı sütunda çizilir.</summary>
+    public double SupheCubugu => SupheYuzdesi;
+
     public SupheliSatiri(Supheli supheli)
     {
         Id = supheli.Id;

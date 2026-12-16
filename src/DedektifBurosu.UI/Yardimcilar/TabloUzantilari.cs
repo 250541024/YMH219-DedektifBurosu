@@ -1,6 +1,7 @@
 using System.IO;
 using DedektifBurosu.Entities.Exceptions;
 using DevExpress.Utils;
+using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraPrinting;
@@ -15,6 +16,10 @@ public static class TabloUzantilari
     {
         object? seciliId = view.GetFocusedRowCellValue("Id");
         view.GridControl.DataSource = satirlar;
+        // Sayılar sağa yaslıdır; başlıkları da aynı hizada dursun.
+        foreach (GridColumn sutun in view.Columns)
+            if (sutun.ColumnType == typeof(int) || sutun.ColumnType == typeof(double))
+                sutun.AppearanceHeader.TextOptions.HAlignment = HorzAlignment.Far;
         if (seciliId is int id)
             view.SatiraGit(id);
     }
@@ -57,13 +62,14 @@ public static class TabloUzantilari
     /// Liste boşken tablonun ortasına açıklama yazılmasını sağlar. Bağlantı formun kodunda
     /// kurulur; Visual Studio tasarımcısı başka sınıftaki olay metotlarını korumaz.
     /// </summary>
-    public static void BosListeYazisiGoster(this GridView view) => view.CustomDrawEmptyForeground += BosListeYazisi;
-
-    private static void BosListeYazisi(object? sender, CustomDrawEventArgs e)
-    {
-        if (sender is not GridView view || view.DataRowCount > 0)
-            return;
-        e.Appearance.DrawString(e.Cache, "Gösterilecek kayıt yok.", Rectangle.Inflate(e.Bounds, -12, -12));
-        e.Handled = true;
-    }
+    public static void BosListeYazisiGoster(this GridView view, Func<string> metin) =>
+        view.CustomDrawEmptyForeground += (_, e) =>
+        {
+            if (view.DataRowCount > 0)
+                return;
+            e.Appearance.ForeColor = Tema.IkincilYazi;
+            e.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
+            e.Appearance.DrawString(e.Cache, metin(), Rectangle.Inflate(e.Bounds, -12, -12));
+            e.Handled = true;
+        };
 }

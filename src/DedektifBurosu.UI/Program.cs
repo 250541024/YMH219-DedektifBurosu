@@ -1,5 +1,3 @@
-using DevExpress.LookAndFeel;
-using DevExpress.XtraEditors;
 using DedektifBurosu.Business;
 using DedektifBurosu.UI.Forms;
 using DedektifBurosu.UI.Yardimcilar;
@@ -17,8 +15,7 @@ static class Program
         ApplicationConfiguration.Initialize();
 
         // DevExpress görünüm ayarları: tüm formlar aynı temayı kullanır.
-        WindowsFormsSettings.EnableFormSkins();
-        UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
+        Tema.Uygula();
         TurkceMetinler.Uygula();
 
         // Formlarda yakalanmayan hatalar uygulamayı kapatmak yerine mesaj olarak gösterilir.

@@ -20,6 +20,8 @@ public abstract class DelilAlanlariTabani : XtraUserControl
 
     protected DelilAlanlariTabani()
     {
+        // Yazı tipine göre ölçekleme, bütün satırlar eklendikten sonra (form ResumeLayout çağırınca) yapılır.
+        SuspendLayout();
         AutoScaleDimensions = new SizeF(7F, 16F);
         AutoScaleMode = AutoScaleMode.Font;
         Size = new Size(480, 0);

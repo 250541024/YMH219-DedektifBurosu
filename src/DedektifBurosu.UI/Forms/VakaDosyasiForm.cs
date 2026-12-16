@@ -12,7 +12,7 @@ using DevExpress.XtraGrid.Views.Grid;
 namespace DedektifBurosu.UI.Forms;
 
 /// <summary>
-/// Bir vakanın dosyası: üstte şüpheliler ve şüphe yüzdeleri, altta deliller.
+/// Bir vakanın dosyası: solda şüpheliler ve deliller, sağda seçili kaydın bütün ayrıntısı.
 /// Kapanmış vakanın dosyası yalnızca okunabilir.
 /// </summary>
 public partial class VakaDosyasiForm : XtraForm
@@ -28,8 +28,14 @@ public partial class VakaDosyasiForm : XtraForm
     {
         _olayAnlatiminiGoster = olayAnlatiminiGoster;
         InitializeComponent();
-        viewSupheli.BosListeYazisiGoster();
-        viewDelil.BosListeYazisiGoster();
+        viewSupheli.SadeGorunum();
+        viewDelil.SadeGorunum();
+        viewSupheli.BosListeYazisiGoster(() => "Henüz şüpheli eklenmedi.");
+        viewDelil.BosListeYazisiGoster(() => "Henüz delil eklenmedi.");
+        btnVakaKapat.AnaButon();
+        lblBilgi.ForeColor = Tema.IkincilYazi;
+        pnlDetay.BackColor = pnlDetayMetin.BackColor = txtDetay.BackColor = lblDetayBaslik.BackColor =
+            pnlSupheliButon.BackColor = pnlDelilButon.BackColor = Tema.AyrintiZemini;
         _servis = servis;
         _asistanOlustur = asistanOlustur;
         _vaka = servis.Getir(vakaId);
@@ -60,56 +66,83 @@ public partial class VakaDosyasiForm : XtraForm
         {
             true => "   |   Eğitim vakası: DOĞRU ÇÖZÜLDÜ",
             false => "   |   Eğitim vakası: YANLIŞ ÇÖZÜLDÜ",
-            null => _vaka.BulmacaMi ? "   |   EĞİTİM VAKASI — satırlara çift tıklayarak okuyun" : ""
+            null => _vaka.BulmacaMi ? "   |   Eğitim vakası" : ""
         };
         lblBilgi.Text = $"{_vaka.Tur.GorunenAd()}   |   Açılış: {_vaka.AcilisTarihi:dd.MM.yyyy}   |   " +
                         $"Dedektif: {_vaka.Dedektif?.TamAd ?? "Atanmadı"}   |   Durum: {_vaka.Durum.GorunenAd()}" +
                         (_vaka.SucluSupheli is null ? "" : $"   |   Suçlu: {_vaka.SucluSupheli.TamAd}") + sonuc;
 
         SutunGoster(colSupheliSupheYuzdesi, _yuzdeSirasi, !YuzdelerGizli);
+        SutunGoster(colSupheliCubuk, _yuzdeSirasi + 1, !YuzdelerGizli);
         SutunGoster(colDelilPuan, _puanSirasi, !YuzdelerGizli);
 
         var supheliler = YuzdelerGizli ? _vaka.Supheliler.OrderBy(s => s.TamAd)
                                        : _vaka.Supheliler.OrderByDescending(s => s.SupheYuzdesi);
+        _yukleniyor = true;
         viewSupheli.Doldur(supheliler.Select(s => new SupheliSatiri(s)).ToList());
         viewDelil.Doldur(_vaka.Deliller.OrderBy(d => d.BulunmaTarihi)
             .Select(d => new DelilSatiri(d)).ToList());
+        _yukleniyor = false;
 
-        // Sorgu soruları yalnızca okur; kapalı vakada da kullanılabilir.
-        btnSupheliYeni.Enabled = btnSupheliDuzenle.Enabled = btnSupheliSil.Enabled = _vaka.AcikMi && !_vaka.BulmacaMi;
-        // Eğitim vakası sabit bir senaryodur; şüpheliler sorgulanmaz, ifadeleri dosyadadır.
+        // Kullanılamayan işlemler gri durmaz, hiç görünmez.
+        // Eğitim vakası sabit bir senaryodur; düzenlenmez ve şüphelileri sorgulanmaz, ifadeleri dosyadadır.
+        // Sorgu soruları yalnızca okur; kapalı büro vakasında da kullanılabilir.
+        btnSupheliYeni.Visible = btnSupheliDuzenle.Visible = btnSupheliSil.Visible =
+            btnDelilYeni.Visible = btnDelilDuzenle.Visible = btnDelilSil.Visible = Duzenlenebilir;
         btnSorgu.Visible = !_vaka.BulmacaMi;
-        pnlDelilButon.Enabled = btnVakaKapat.Enabled = _vaka.AcikMi;
-        btnDelilYeni.Enabled = btnDelilDuzenle.Enabled = btnDelilSil.Enabled = !_vaka.BulmacaMi;
+        btnSahte.Visible = btnVakaKapat.Visible = _vaka.AcikMi;
         btnVakaKapat.Text = _vaka.BulmacaMi ? "Suçluyu Seç" : "Vakayı Kapat";
         btnBulmaca.Visible = OkumaButonuVar;
         btnBulmaca.Text = _vaka.CozumGorunurMu ? "Çözüm" : "Olay Anlatımı";
         btnRapor.Text = _vaka.AcikMi ? "Ara Rapor" : "Kapanış Raporu";
-        SahteButonunuAyarla();
-        BasligiSigdir();
+        AyrintiyiGoster();
     }
 
-    protected override void OnResize(EventArgs e)
+    private bool Duzenlenebilir => _vaka.AcikMi && !_vaka.BulmacaMi;
+
+    // ---------- Ayrıntı bölümü ----------
+
+    private bool _delilSecili;  // ayrıntıda delil mi, şüpheli mi gösteriliyor
+    private bool _yukleniyor;   // listeler dolarken gelen seçim olayları sayılmaz
+
+    /// <summary>Son seçilen şüphelinin veya delilin bütün bilgilerini sağdaki bölüme yazar.</summary>
+    private void AyrintiyiGoster()
     {
-        base.OnResize(e);
-        // Form kurulurken de çağrılır; o sırada vaka henüz yüklenmemiştir.
-        if (_vaka is not null)
-            BasligiSigdir();
+        var delil = _delilSecili && viewDelil.GetFocusedRow() is DelilSatiri d
+            ? _vaka.Deliller.FirstOrDefault(x => x.Id == d.Id) : null;
+        var supheli = delil is null && viewSupheli.GetFocusedRow() is SupheliSatiri s
+            ? _vaka.Supheliler.FirstOrDefault(x => x.Id == s.Id) : null;
+
+        pnlDelilButon.Visible = delil is not null;
+        pnlSupheliButon.Visible = supheli is not null;
+        btnSahte.Text = delil is { SahteMi: true } ? "Sahte Değil" : "Sahte İşaretle";
+        lblDetayBaslik.Text = delil?.TurAdi ?? supheli?.TamAd ?? "Ayrıntı";
+        txtDetay.BolumleriYaz(delil is not null ? AyrintiMetni.Delil(delil)
+                            : supheli is not null ? AyrintiMetni.Supheli(supheli)
+                            : [new("", "Bir şüpheli veya delil seçince bütün bilgileri burada görünür.")]);
     }
 
-    /// <summary>Uzun başlık sağdaki butonların altında kalmasın diye yazı boyutu küçültülür.</summary>
-    private void BasligiSigdir()
+    private void AyrintiSec(bool delil)
     {
-        // Form ekranda değilken Visible her zaman false döner; bu yüzden en soldaki buton hesaplanır.
-        int sag = OkumaButonuVar ? btnBulmaca.Left : btnAsistan.Left;
-        int genislik = sag - lblBaslik.Padding.Left - 16;
+        if (_yukleniyor)
+            return;
+        _delilSecili = delil;
+        AyrintiyiGoster();
+    }
 
-        float boyut = 18;
-        while (boyut > 10 && TextRenderer.MeasureText(lblBaslik.Text,
-                   new Font(lblBaslik.Appearance.Font.FontFamily, boyut, FontStyle.Bold)).Width > genislik)
-            boyut -= 1;
-        if (Math.Abs(lblBaslik.Appearance.Font.Size - boyut) > 0.1)
-            lblBaslik.Appearance.Font = new Font(lblBaslik.Appearance.Font.FontFamily, boyut, FontStyle.Bold);
+    private void viewSupheli_FocusedRowObjectChanged(object sender, FocusedRowObjectChangedEventArgs e) => AyrintiSec(delil: false);
+    private void viewDelil_FocusedRowObjectChanged(object sender, FocusedRowObjectChangedEventArgs e) => AyrintiSec(delil: true);
+
+    // Zaten seçili olan satıra yeniden tıklanınca seçim değişmez; ayrıntı yine de o satıra geçer.
+    private void viewSupheli_RowClick(object sender, RowClickEventArgs e) => AyrintiSec(delil: false);
+    private void viewDelil_RowClick(object sender, RowClickEventArgs e) => AyrintiSec(delil: true);
+
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if (keyData != Keys.Escape)
+            return base.ProcessCmdKey(ref msg, keyData);
+        Close();
+        return true;
     }
 
     private static void SutunGoster(DevExpress.XtraGrid.Columns.GridColumn sutun, int sira, bool gorunsun)
@@ -121,7 +154,7 @@ public partial class VakaDosyasiForm : XtraForm
             sutun.VisibleIndex = sira;
     }
 
-    /// <summary>Çubuk tam sayıya yuvarladığı için yüzde, ondalığıyla birlikte ayrıca yazılır.</summary>
+    /// <summary>Yüzde, çubuğun solundaki sütuna ondalığıyla yazılır.</summary>
     private void viewSupheli_CustomColumnDisplayText(object sender, CustomColumnDisplayTextEventArgs e)
     {
         if (e.Column == colSupheliSupheYuzdesi && e.Value is double yuzde)
@@ -136,12 +169,6 @@ public partial class VakaDosyasiForm : XtraForm
             e.Appearance.FontStyleDelta = FontStyle.Strikeout;
         }
     }
-
-    private void viewDelil_FocusedRowObjectChanged(object sender, FocusedRowObjectChangedEventArgs e) =>
-        SahteButonunuAyarla();
-
-    private void SahteButonunuAyarla() =>
-        btnSahte.Text = viewDelil.GetFocusedRow() is DelilSatiri { SahteMi: true } ? "Sahte Değil" : "Sahte İşaretle";
 
     // ---------- Vaka işlemleri ----------
 
@@ -222,16 +249,10 @@ public partial class VakaDosyasiForm : XtraForm
         Yenile();
     });
 
-    /// <summary>Açık normal vakada düzenleme, bulmacada veya kapalı vakada okuma penceresi açılır.</summary>
     private void viewSupheli_DoubleClick(object sender, EventArgs e)
     {
-        if (!viewSupheli.SatiraTiklandi(e))
-            return;
-        if (_vaka.AcikMi && !_vaka.BulmacaMi)
+        if (Duzenlenebilir && viewSupheli.SatiraTiklandi(e))
             Mesaj.Calistir(SupheliDuzenle);
-        else
-            Mesaj.Calistir(() => BulmacaGosterici.SupheliGoster(this,
-                _vaka.Supheliler.First(s => s.Id == viewSupheli.SeciliSatir<SupheliSatiri>("şüpheli").Id)));
     }
 
     // ---------- Delil işlemleri ----------
@@ -274,12 +295,7 @@ public partial class VakaDosyasiForm : XtraForm
 
     private void viewDelil_DoubleClick(object sender, EventArgs e)
     {
-        if (!viewDelil.SatiraTiklandi(e))
-            return;
-        if (_vaka.AcikMi && !_vaka.BulmacaMi)
+        if (Duzenlenebilir && viewDelil.SatiraTiklandi(e))
             Mesaj.Calistir(DelilDuzenle);
-        else
-            Mesaj.Calistir(() => BulmacaGosterici.DelilGoster(this,
-                _vaka.Deliller.First(d => d.Id == viewDelil.SeciliSatir<DelilSatiri>("delil").Id)));
     }
 }

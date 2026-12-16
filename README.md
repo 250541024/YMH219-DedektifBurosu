@@ -19,7 +19,7 @@ yüzdesi** çıkarır. Vaka kapatılınca kapanış raporu üretilir.
 ## Kullanılan Teknolojiler
 
 - Visual Studio 2026, C#, .NET 10 (Windows Forms)
-- DevExpress WinForms 26.1 (Ribbon, GridControl, LookUpEdit, DateEdit, XtraReports)
+- DevExpress WinForms 26.1 (AccordionControl, GridControl, LookUpEdit, DateEdit, XtraReports)
 - SQLite + Entity Framework Core 10 (code-first, migration)
 - Yapay zeka: Google Gemini API ile "Vaka Asistanı" (`HttpClient`, `System.Text.Json`)
 
@@ -77,15 +77,18 @@ Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe 
 
 ### Arayüz
 
-- **Ana panel:** Vakalar ve dedektifler yan yana listelenir; vakalar açık veya çözülen
-  olarak süzülebilir. Vakaya çift tıklanınca dosyası açılır, silmeden önce onay istenir.
+- **Ana ekran:** Soldaki menüden Büro Vakaları, Eğitim Vakaları ve Dedektifler sayfalarına
+  geçilir. Vakalar açık veya çözülen olarak süzülebilir. Vaka dosyası **Dosyayı Aç**, çift
+  tıklama veya Enter ile açılır; düzenleme, rapor ve silme **İşlemler** menüsünde ve sağ
+  tıktadır. Silmeden önce onay istenir.
 - **Arama:** Vaka listesinin üstündeki kutuya yazdıkça liste vaka adı, tür, dedektif ve
   duruma göre süzülür.
-- **Excel'e Aktar:** Listede o an görünen vakaları (arama ve filtreler dahil) `.xlsx` dosyasına
+- **Excel'e Aktar:** (İşlemler menüsünde) Listede o an görünen vakaları (arama ve filtreler dahil) `.xlsx` dosyasına
   yazar.
 - **Vaka dosyası:** Şüpheliler şüphe yüzdesi çubuklarıyla, deliller puanlarıyla listelenir.
-  Bir delil sahte işaretlenince yüzdeler hemen yeniden hesaplanır. Kapanmış vakanın
-  dosyası yalnızca okunabilir.
+  Seçilen satırın ayrıntısı ve o satırla ilgili butonlar sağdaki bölümde görünür. Bir delil
+  sahte işaretlenince yüzdeler hemen yeniden hesaplanır. Kapanmış vakanın dosyası yalnızca
+  okunabilir.
 - **Vaka kapatma:** Dedektif suçluyu seçer (en yüksek yüzdeli şüpheli önceden seçili gelir)
   ve isteğe bağlı not yazar. Kapanan vaka "Çözüldü" olur ve bir daha değiştirilemez.
 - **Rapor:** Vaka raporu XtraReports ile hazırlanır; önizlemeden yazdırılabilir veya PDF
@@ -105,7 +108,7 @@ Vaka dosyasındaki **Vaka Asistanı** butonu, vakanın şüphelilerini, deliller
 ifadelerini Google Gemini modeline gönderir. Asistan vakayı özetler, ifadeler ve deliller
 arasındaki çelişkileri gösterir ve dedektife sonraki adımları önerir. Dedektif ayrıca serbest
 soru sorabilir; önceki sorular hatırlandığı için devam soruları da anlaşılır.
-Şüpheli listesindeki **Sorgu Soruları** butonu, seçili şüpheli için motivasyonuna, alibisine
+Şüpheli seçilince görünen **Sorgu Soruları** butonu, seçili şüpheli için motivasyonuna, alibisine
 ve ona bağlı delillere dayanan 5 sorgu sorusunu amaçlarıyla birlikte hazırlar.
 Ardından **Sorguyu Başlat** ile sorgu odası açılır: yapay zeka şüpheliyi canlandırır ve sorulara
 onun ağzından, yalnızca dosyadaki bilgilere dayanarak yanıt verir. Bu bir canlandırmadır; yanıtlar
@@ -133,8 +136,8 @@ API anahtarı koda ve repoya yazılmaz; bilgisayarın ortam değişkeninden okun
 ## Dosyadan Vaka Yükleme
 
 Ana ekrandaki **Vaka Yükle** butonu, dışarıdan gelen bir vaka dosyasını (JSON) programa
-aktarır: olay anlatımı, şüpheliler, deliller ve tanık ifadeleri tek seferde girilir ve vaka
-seçili dedektife atanır. Örnek dosyalar `vaka-dosyalari/gercek/` ve `vaka-dosyalari/egitim/`
+aktarır: olay anlatımı, şüpheliler, deliller ve tanık ifadeleri tek seferde girilir. Vakayı
+hangi dedektifin çözeceği yükleme sırasında sorulur. Örnek dosyalar `vaka-dosyalari/gercek/` ve `vaka-dosyalari/egitim/`
 klasörlerindedir. Ana ekranda **Büro Vakaları** ve **Eğitim Vakaları** ayrı listelenir; eğitim
 vakaları büronun açık/çözülen sayılarına ve dedektiflerin kapattığı vaka sayısına katılmaz.
 
@@ -150,8 +153,8 @@ açıklaması) da varsa vaka, dedektiflerin pratik yapması için bir eğitim va
 - Vaka açıkken şüphe yüzdeleri ve delil puanları gizlenir; şüpheli ve delil listesi
   değiştirilemez. Dedektif yalnızca yanıltıcı bulduğu delilleri sahte işaretleyebilir.
 - Eğitim vakası sabit bir senaryodur: şüpheliler sorgulanmaz (Sorgu Soruları ve sorgu odası
-  kapalıdır). Her şüphelinin önceden alınmış ifadesi dosyadadır; şüpheliye çift tıklanınca okunur.
-- Satırlara çift tıklanınca delilin ve tanık ifadesinin tamamı okunur. Ara rapor, olay
+  kapalıdır). Her şüphelinin önceden alınmış ifadesi dosyadadır; şüpheli seçilince sağda okunur.
+- Bir delil seçilince açıklamasının ve tanık ifadesinin tamamı sağda okunur. Ara rapor, olay
   anlatımı ve tanık ifadeleriyle birlikte yazdırılabilir.
 - Vaka Asistanı gizli çözümü bilmez. **Tahmin Et** butonuyla dosyayı kendisi inceler, her
   şüpheliye bir suçluluk yüzdesi verir ve nedenini açıklar.

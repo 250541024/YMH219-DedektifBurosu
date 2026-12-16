@@ -68,6 +68,7 @@ public partial class DelilForm : KayitFormu
 
         _alanlar?.Dispose();
         _alanlar = Turler[tur].AlanlariOlustur();
+        _alanlar.ResumeLayout(performLayout: true);
         _alanlar.Location = new Point(0, 0);
         pnlAlanlar.Controls.Add(_alanlar);
         HatalariTemizle();
