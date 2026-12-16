@@ -14,8 +14,8 @@ using DevExpress.XtraGrid.Views.Grid;
 namespace DedektifBurosu.UI.Forms;
 
 /// <summary>
-/// Büronun ana ekranı: soldaki menüden büro vakaları, eğitim vakaları veya dedektifler seçilir.
-/// Vakaya çift tıklanınca dosyası, dedektife çift tıklanınca düzenleme formu açılır.
+/// Büronun ana ekranı: soldaki menüden büro vakaları, eğitim vakaları, ekipler
+/// veya dedektifler seçilir. Vakaya çift tıklanınca dosyası, ekibe veya dedektife çift tıklanınca düzenleme formu açılır.
 /// </summary>
 public partial class AnaForm : XtraForm
 {
@@ -27,10 +27,13 @@ public partial class AnaForm : XtraForm
         this.ProgramIkonu();
         _buro = buro;
         viewVaka.SadeGorunum();
+        viewEkip.SadeGorunum();
         viewDedektif.SadeGorunum();
         viewVaka.BosListeYazisiGoster(BosVakaYazisi);
+        viewEkip.BosListeYazisiGoster(() => viewEkip.FindFilterText != "" ? "Aramaya uyan ekip yok." : "Henüz ekip yok. \"Yeni Ekip\" ile ilk ekibi kurun.");
         viewDedektif.BosListeYazisiGoster(() => "Dedektif bulunamadı.");
         btnVakaYeni.AnaButon();
+        btnEkipYeni.AnaButon();
         btnDedektifYeni.AnaButon();
         chkTumu.SuzgecButonu();
         chkAcik.SuzgecButonu();
@@ -38,20 +41,21 @@ public partial class AnaForm : XtraForm
         lblOzet.ForeColor = Tema.IkincilYazi;
         MenuRenkleri();
 
-        btnVakaDuzenle.ImageOptions.SvgImage = btnDedektifDuzenle.ImageOptions.SvgImage = Simgeler.Duzenle;
+        btnVakaDuzenle.ImageOptions.SvgImage = btnEkipDuzenle.ImageOptions.SvgImage = btnDedektifDuzenle.ImageOptions.SvgImage = Simgeler.Duzenle;
         btnVakaKapat.ImageOptions.SvgImage = Simgeler.VakaKapat;
         btnVakaRapor.ImageOptions.SvgImage = Simgeler.Rapor;
-        btnVakaSil.ImageOptions.SvgImage = btnDedektifSil.ImageOptions.SvgImage = Simgeler.Sil;
-        btnVakaDuzenle.ShortcutKeyDisplayString = btnDedektifDuzenle.ShortcutKeyDisplayString = "F2";
-        btnVakaSil.ShortcutKeyDisplayString = btnDedektifSil.ShortcutKeyDisplayString = "Delete";
-        btnVakaYeni.ToolTip = btnDedektifYeni.ToolTip = btnBulmacaYukle.ToolTip = "Ctrl+N";
-        araVaka.ToolTip = araDedektif.ToolTip = "Ctrl+F";
+        btnVakaSil.ImageOptions.SvgImage = btnEkipSil.ImageOptions.SvgImage = btnDedektifSil.ImageOptions.SvgImage = Simgeler.Sil;
+        btnVakaDuzenle.ShortcutKeyDisplayString = btnEkipDuzenle.ShortcutKeyDisplayString = btnDedektifDuzenle.ShortcutKeyDisplayString = "F2";
+        btnVakaSil.ShortcutKeyDisplayString = btnEkipSil.ShortcutKeyDisplayString = btnDedektifSil.ShortcutKeyDisplayString = "Delete";
+        btnVakaYeni.ToolTip = btnEkipYeni.ToolTip = btnDedektifYeni.ToolTip = btnBulmacaYukle.ToolTip = "Ctrl+N";
+        araVaka.ToolTip = araEkip.ToolTip = araDedektif.ToolTip = "Ctrl+F";
     }
 
     protected override void OnLoad(EventArgs e)
     {
         base.OnLoad(e);
-        gridDedektif.ForceInitialize(); // dedektif listesi açılışta gizlidir, yine de hazır olsun
+        gridEkip.ForceInitialize(); // bu listeler açılışta gizlidir, yine de hazır olsunlar
+        gridDedektif.ForceInitialize();
         menu.SelectedElement = elmBuro;
         Mesaj.Calistir(Yenile);
     }
@@ -59,6 +63,7 @@ public partial class AnaForm : XtraForm
     // ---------- Sol menü ----------
 
     private bool EgitimSayfasi => menu.SelectedElement == elmEgitim;
+    private bool EkipSayfasi => menu.SelectedElement == elmEkipler;
     private bool DedektifSayfasi => menu.SelectedElement == elmDedektifler;
 
     private void MenuRenkleri()
@@ -83,16 +88,25 @@ public partial class AnaForm : XtraForm
     {
         BuroOzeti ozet = _buro.OzetGetir();
         lblSayfa.Text = menu.SelectedElement?.Text;
-        lblOzet.Text = DedektifSayfasi ? $"{ozet.Dedektif} dedektif görev yapıyor"
+        lblOzet.Text = EkipSayfasi ? $"{ozet.Ekip} ekip; büro vakalarını ekipler soruşturur"
+                     : DedektifSayfasi ? $"{ozet.Dedektif} dedektif görev yapıyor"
                      : EgitimSayfasi ? $"{ozet.EgitimVaka} vaka, çözümü önceden bilinen alıştırmalar"
                      : $"{ozet.AcikVaka} açık, {ozet.CozulenVaka} çözülen vaka";
 
-        pnlVakalar.Visible = !DedektifSayfasi;
+        bool vakaSayfasi = !EkipSayfasi && !DedektifSayfasi;
+        pnlVakalar.Visible = vakaSayfasi;
+        pnlEkipler.Visible = EkipSayfasi;
         pnlDedektifler.Visible = DedektifSayfasi;
-        btnVakaYeni.Visible = !DedektifSayfasi && !EgitimSayfasi;
-        btnBulmacaYukle.Visible = btnExcel.Visible = !DedektifSayfasi;
+        btnVakaYeni.Visible = vakaSayfasi && !EgitimSayfasi;
+        btnBulmacaYukle.Visible = btnExcel.Visible = vakaSayfasi;
         btnBulmacaYukle.AnaButon(EgitimSayfasi); // eğitim vakaları yalnızca dosyadan gelir
+        btnEkipYeni.Visible = EkipSayfasi;
         btnDedektifYeni.Visible = DedektifSayfasi;
+
+        // Eğitim vakasını ekip değil tek bir dedektif çözer.
+        colVakaEkip.VisibleIndex = EgitimSayfasi ? -1 : colVakaAcilisTarihi.VisibleIndex + 1;
+        colVakaDedektif.Caption = EgitimSayfasi ? "Dedektif" : "Sorumlu";
+        araVaka.Properties.NullValuePrompt = $"Vaka, tür, {(EgitimSayfasi ? "dedektif" : "ekip")} veya durum ara";
     }
 
     // ---------- Listeleme ----------
@@ -102,6 +116,7 @@ public partial class AnaForm : XtraForm
     {
         SayfayiGoster();
         VakalariYenile();
+        viewEkip.Doldur(_buro.Ekipler.HepsiniGetir().ConvertAll(e => new EkipSatiri(e)));
         viewDedektif.Doldur(_buro.Dedektifler.HepsiniGetir().ConvertAll(d => new DedektifSatiri(d)));
     }
 
@@ -141,8 +156,8 @@ public partial class AnaForm : XtraForm
 
     private void btnVakaYeni_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
     {
-        if (viewDedektif.DataRowCount == 0)
-            throw new GecersizIslemException("Vaka açmak için önce bir dedektif ekleyin.");
+        if (_buro.OzetGetir().Ekip == 0)
+            throw new GecersizIslemException("Vaka açmak için önce bir ekip kurun.");
 
         using var form = new VakaForm(_buro);
         if (form.ShowDialog(this) != DialogResult.OK)
@@ -170,14 +185,12 @@ public partial class AnaForm : XtraForm
     }
 
     /// <summary>
-    /// JSON dosyasından vaka yükler (dışarıdan vaka alma). Vakayı çözecek dedektif sorulur; yüklenen vakanın dosyası olay anlatımıyla birlikte hemen açılır. Dosyada çözüm
-    /// varsa vaka bir eğitim vakası olur.
+    /// JSON dosyasından vaka yükler (dışarıdan vaka alma). Dosyada çözüm varsa vaka bir eğitim
+    /// vakası olur ve onu çözecek dedektif, yoksa soruşturacak ekip sorulur. Yüklenen vakanın
+    /// dosyası olay anlatımıyla birlikte hemen açılır.
     /// </summary>
     private void btnBulmacaYukle_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
     {
-        if (viewDedektif.DataRowCount == 0)
-            throw new GecersizIslemException("Vaka yüklemek için önce bir dedektif ekleyin.");
-
         using var dialog = new OpenFileDialog
         {
             Title = "Vaka Dosyası Seç",
@@ -190,37 +203,48 @@ public partial class AnaForm : XtraForm
         string json = File.ReadAllText(dialog.FileName);
 
         // Aynı vaka yanlışlıkla iki kez yüklenmesin; isteyen yine de yeni bir kopya yükleyebilir.
-        string? baslik = VakaDosyasi.Oku(json).Baslik?.Trim();
+        var dosya = VakaDosyasi.Oku(json);
+        string? baslik = dosya.Baslik?.Trim();
         if (_buro.Vakalar.HepsiniGetir().Any(v => v.Baslik == baslik) &&
             !Mesaj.OnayAl($"\"{baslik}\" vakası listede zaten var.\n\nYine de yeni bir kopyası yüklensin mi?"))
             return;
 
-        if (DedektifSor() is not int dedektifId)
+        bool egitim = dosya.Cozum is not null;
+        if ((egitim ? DedektifSor() : EkipSor()) is not int atananId)
             return;
 
-        int vakaId = _buro.Vakalar.VakaYukle(json, dedektifId);
+        int vakaId = _buro.Vakalar.VakaYukle(json, atananId);
         if (chkCozulen.Checked)
             chkTumu.Checked = true;
         // Yüklenen vaka kendi listesinde gösterilir: çözümlü dosya eğitim, çözümsüz dosya büro vakası.
         araVaka.ClearFilter();
-        menu.SelectedElement = _buro.Vakalar.Getir(vakaId).BulmacaMi ? elmEgitim : elmBuro;
+        menu.SelectedElement = egitim ? elmEgitim : elmBuro;
         Yenile();
         viewVaka.SatiraGit(vakaId);
         DosyayiAc(vakaId, olayAnlatiminiGoster: true);
     });
 
-    /// <summary>Yüklenen vakanın hangi dedektife verileceğini sorar; vazgeçilirse boş döner.</summary>
-    private int? DedektifSor()
+    private int? DedektifSor() =>
+        VakaKimeVerilsin("Eğitim vakasını hangi dedektif çözecek?", _buro.Dedektifler.Secenekler(), viewDedektif.GetFocusedRowCellValue("Id"));
+
+    private int? EkipSor() =>
+        VakaKimeVerilsin("Vakayı hangi ekip soruşturacak?", _buro.Ekipler.Secenekler(), viewEkip.GetFocusedRowCellValue("Id"));
+
+    /// <summary>Yüklenen vakanın kime verileceğini sorar; vazgeçilirse boş döner.</summary>
+    private int? VakaKimeVerilsin(string soru, List<Secenek<int>> secenekler, object? seciliGelen)
     {
+        if (secenekler.Count == 0)
+            throw new GecersizIslemException("Vakayı verecek kimse yok; önce Ekipler veya Dedektifler sayfasından kayıt ekleyin.");
+
         var kutu = new LookUpEdit();
-        kutu.Doldur(_buro.Dedektifler.HepsiniGetir().ConvertAll(d => new Secenek<int>(d.Id, $"{d.TamAd} ({d.Rutbe.GorunenAd()})")));
+        kutu.Doldur(secenekler);
         return XtraInputBox.Show(new XtraInputBoxArgs
         {
             Owner = this,
             Caption = "Vaka Yükle",
-            Prompt = "Vakayı hangi dedektif çözecek?",
+            Prompt = soru,
             Editor = kutu,
-            DefaultResponse = viewDedektif.GetFocusedRowCellValue("Id")
+            DefaultResponse = seciliGelen
         }) as int?;
     }
 
@@ -303,6 +327,16 @@ public partial class AnaForm : XtraForm
         }
     }
 
+    private void viewEkip_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (viewEkip.DataRowCount == 0)
+            return;
+        if (e.KeyCode is Keys.Enter or Keys.F2)
+            Mesaj.Calistir(EkipDuzenle);
+        else if (e.KeyCode == Keys.Delete)
+            btnEkipSil.PerformClick();
+    }
+
     private void viewDedektif_KeyDown(object sender, KeyEventArgs e)
     {
         if (viewDedektif.DataRowCount == 0)
@@ -319,10 +353,10 @@ public partial class AnaForm : XtraForm
         switch (keyData)
         {
             case Keys.Control | Keys.N:
-                (DedektifSayfasi ? btnDedektifYeni : EgitimSayfasi ? btnBulmacaYukle : btnVakaYeni).PerformClick();
+                (DedektifSayfasi ? btnDedektifYeni : EkipSayfasi ? btnEkipYeni : EgitimSayfasi ? btnBulmacaYukle : btnVakaYeni).PerformClick();
                 return true;
             case Keys.Control | Keys.F:
-                (DedektifSayfasi ? araDedektif : araVaka).Focus();
+                (DedektifSayfasi ? araDedektif : EkipSayfasi ? araEkip : araVaka).Focus();
                 return true;
             default:
                 return base.ProcessCmdKey(ref msg, keyData);
@@ -345,10 +379,55 @@ public partial class AnaForm : XtraForm
             popupVaka.ShowPopup(MousePosition);
     }
 
+    private void viewEkip_PopupMenuShowing(object sender, PopupMenuShowingEventArgs e)
+    {
+        if (e.HitInfo.InRow)
+            popupEkip.ShowPopup(MousePosition);
+    }
+
     private void viewDedektif_PopupMenuShowing(object sender, PopupMenuShowingEventArgs e)
     {
         if (e.HitInfo.InRow)
             popupDedektif.ShowPopup(MousePosition);
+    }
+
+    // ---------- Ekip işlemleri ----------
+
+    private void btnEkipYeni_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
+    {
+        using var form = new EkipForm(_buro);
+        if (form.ShowDialog(this) != DialogResult.OK)
+            return;
+
+        araEkip.ClearFilter();
+        Yenile();
+        viewEkip.SatiraGit(form.KayitId);
+    });
+
+    private void btnEkipDuzenle_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(EkipDuzenle);
+
+    private void EkipDuzenle()
+    {
+        var satir = viewEkip.SeciliSatir<EkipSatiri>("ekip");
+        using var form = new EkipForm(_buro, _buro.Ekipler.Getir(satir.Id));
+        if (form.ShowDialog(this) == DialogResult.OK)
+            Yenile();
+    }
+
+    private void btnEkipSil_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(() =>
+    {
+        var satir = viewEkip.SeciliSatir<EkipSatiri>("ekip");
+        if (!Mesaj.OnayAl($"{satir.Ad} ekibi kalıcı olarak silinecek; üyeleri büroda ekipsiz kalacak.\n\nDevam edilsin mi?"))
+            return;
+
+        _buro.Ekipler.Sil(satir.Id);
+        Yenile();
+    });
+
+    private void viewEkip_DoubleClick(object sender, EventArgs e)
+    {
+        if (viewEkip.SatiraTiklandi(e))
+            Mesaj.Calistir(EkipDuzenle);
     }
 
     // ---------- Dedektif işlemleri ----------

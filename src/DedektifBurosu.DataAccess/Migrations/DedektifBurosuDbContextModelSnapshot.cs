@@ -69,6 +69,9 @@ namespace DedektifBurosu.DataAccess.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("EkipId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("KapattigiVakaSayisi")
                         .HasColumnType("INTEGER");
 
@@ -87,7 +90,25 @@ namespace DedektifBurosu.DataAccess.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("EkipId");
+
                     b.ToTable("Dedektifler", (string)null);
+                });
+
+            modelBuilder.Entity("DedektifBurosu.Entities.Kisiler.Ekip", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Ad")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Ekipler", (string)null);
                 });
 
             modelBuilder.Entity("DedektifBurosu.Entities.Kisiler.Supheli", b =>
@@ -153,6 +174,9 @@ namespace DedektifBurosu.DataAccess.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("EkipId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("KapanisNotu")
                         .HasMaxLength(500)
                         .HasColumnType("TEXT");
@@ -175,6 +199,8 @@ namespace DedektifBurosu.DataAccess.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("DedektifId");
+
+                    b.HasIndex("EkipId");
 
                     b.HasIndex("SucluSupheliId");
 
@@ -264,6 +290,16 @@ namespace DedektifBurosu.DataAccess.Migrations
                     b.Navigation("Vaka");
                 });
 
+            modelBuilder.Entity("DedektifBurosu.Entities.Kisiler.Dedektif", b =>
+                {
+                    b.HasOne("DedektifBurosu.Entities.Kisiler.Ekip", "Ekip")
+                        .WithMany("Uyeler")
+                        .HasForeignKey("EkipId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Ekip");
+                });
+
             modelBuilder.Entity("DedektifBurosu.Entities.Kisiler.Supheli", b =>
                 {
                     b.HasOne("DedektifBurosu.Entities.Vakalar.Vaka", "Vaka")
@@ -280,6 +316,11 @@ namespace DedektifBurosu.DataAccess.Migrations
                     b.HasOne("DedektifBurosu.Entities.Kisiler.Dedektif", "Dedektif")
                         .WithMany("Vakalar")
                         .HasForeignKey("DedektifId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DedektifBurosu.Entities.Kisiler.Ekip", "Ekip")
+                        .WithMany("Vakalar")
+                        .HasForeignKey("EkipId")
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("DedektifBurosu.Entities.Kisiler.Supheli", "SucluSupheli")
@@ -320,11 +361,20 @@ namespace DedektifBurosu.DataAccess.Migrations
 
                     b.Navigation("Dedektif");
 
+                    b.Navigation("Ekip");
+
                     b.Navigation("SucluSupheli");
                 });
 
             modelBuilder.Entity("DedektifBurosu.Entities.Kisiler.Dedektif", b =>
                 {
+                    b.Navigation("Vakalar");
+                });
+
+            modelBuilder.Entity("DedektifBurosu.Entities.Kisiler.Ekip", b =>
+                {
+                    b.Navigation("Uyeler");
+
                     b.Navigation("Vakalar");
                 });
 

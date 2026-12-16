@@ -9,7 +9,7 @@ namespace DedektifBurosu.Business;
 
 /// <summary>
 /// Büronun ana sınıfı ve arayüzün iş katmanına tek giriş noktası.
-/// Veritabanını hazırlar, vaka ve dedektif servislerini bir arada sunar.
+/// Veritabanını hazırlar, vaka, dedektif ve ekip servislerini bir arada sunar.
 /// </summary>
 public class BuroYonetimi
 {
@@ -18,6 +18,7 @@ public class BuroYonetimi
 
     public VakaServisi Vakalar { get; }
     public DedektifServisi Dedektifler { get; }
+    public EkipServisi Ekipler { get; }
 
     /// <param name="veritabaniYolu">Boş bırakılırsa varsayılan konum kullanılır.</param>
     /// <param name="yapayZeka">Boş bırakılırsa Gemini kullanılır.</param>
@@ -27,6 +28,7 @@ public class BuroYonetimi
         _yapayZeka = yapayZeka ?? new GeminiServisi();
         Vakalar = new VakaServisi(BaglamOlustur, new SupheMotoru());
         Dedektifler = new DedektifServisi(BaglamOlustur);
+        Ekipler = new EkipServisi(BaglamOlustur);
     }
 
     /// <summary>Tabloları kurar; veritabanı boşsa demo veriyi yükler. Açılışta bir kez çağrılır.</summary>
@@ -44,7 +46,8 @@ public class BuroYonetimi
             AcikVaka: db.Vakalar.Count(v => v.Durum == VakaDurumu.Acik && v.Bulmaca == null),
             CozulenVaka: db.Vakalar.Count(v => v.Durum == VakaDurumu.Kapali && v.Bulmaca == null),
             EgitimVaka: db.Vakalar.Count(v => v.Bulmaca != null),
-            Dedektif: db.Dedektifler.Count());
+            Dedektif: db.Dedektifler.Count(),
+            Ekip: db.Ekipler.Count());
     }
 
     /// <summary>Vakanın güncel bilgileriyle yeni bir asistan sohbeti başlatır.</summary>

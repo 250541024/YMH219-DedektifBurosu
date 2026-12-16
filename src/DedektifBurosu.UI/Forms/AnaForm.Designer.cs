@@ -30,6 +30,7 @@ partial class AnaForm
         components = new System.ComponentModel.Container();
         elmBuro = new DevExpress.XtraBars.Navigation.AccordionControlElement();
         elmEgitim = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+        elmEkipler = new DevExpress.XtraBars.Navigation.AccordionControlElement();
         elmDedektifler = new DevExpress.XtraBars.Navigation.AccordionControlElement();
         menu = new DevExpress.XtraBars.Navigation.AccordionControl();
         lblMarka = new DevExpress.XtraEditors.LabelControl();
@@ -39,6 +40,7 @@ partial class AnaForm
         btnVakaYeni = new DevExpress.XtraEditors.SimpleButton();
         btnBulmacaYukle = new DevExpress.XtraEditors.SimpleButton();
         btnExcel = new DevExpress.XtraEditors.SimpleButton();
+        btnEkipYeni = new DevExpress.XtraEditors.SimpleButton();
         btnDedektifYeni = new DevExpress.XtraEditors.SimpleButton();
         stkAna = new DevExpress.Utils.Layout.StackPanel();
         pnlBaslik = new DevExpress.XtraEditors.PanelControl();
@@ -55,6 +57,7 @@ partial class AnaForm
         colVakaBaslik = new DevExpress.XtraGrid.Columns.GridColumn();
         colVakaTur = new DevExpress.XtraGrid.Columns.GridColumn();
         colVakaAcilisTarihi = new DevExpress.XtraGrid.Columns.GridColumn();
+        colVakaEkip = new DevExpress.XtraGrid.Columns.GridColumn();
         colVakaDedektif = new DevExpress.XtraGrid.Columns.GridColumn();
         colVakaSupheliSayisi = new DevExpress.XtraGrid.Columns.GridColumn();
         colVakaDelilSayisi = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -69,19 +72,37 @@ partial class AnaForm
         viewDedektif = new DevExpress.XtraGrid.Views.Grid.GridView();
         colDedektifTamAd = new DevExpress.XtraGrid.Columns.GridColumn();
         colDedektifRutbe = new DevExpress.XtraGrid.Columns.GridColumn();
+        colDedektifEkip = new DevExpress.XtraGrid.Columns.GridColumn();
         colDedektifAcikVaka = new DevExpress.XtraGrid.Columns.GridColumn();
         colDedektifKapattigiVaka = new DevExpress.XtraGrid.Columns.GridColumn();
         colDedektifEgitimVaka = new DevExpress.XtraGrid.Columns.GridColumn();
         colDedektifDogru = new DevExpress.XtraGrid.Columns.GridColumn();
         colDedektifYanlis = new DevExpress.XtraGrid.Columns.GridColumn();
         pnlDedektifler = new DevExpress.XtraEditors.PanelControl();
+        araEkip = new DevExpress.XtraEditors.SearchControl();
+        btnEkipIslem = new DevExpress.XtraEditors.DropDownButton();
+        stkEkip = new DevExpress.Utils.Layout.StackPanel();
+        pnlEkipArac = new DevExpress.XtraEditors.PanelControl();
+        gridEkip = new DevExpress.XtraGrid.GridControl();
+        viewEkip = new DevExpress.XtraGrid.Views.Grid.GridView();
+        colEkipAd = new DevExpress.XtraGrid.Columns.GridColumn();
+        colEkipKidemli = new DevExpress.XtraGrid.Columns.GridColumn();
+        colEkipDedektifler = new DevExpress.XtraGrid.Columns.GridColumn();
+        colEkipStajyer = new DevExpress.XtraGrid.Columns.GridColumn();
+        colEkipKadro = new DevExpress.XtraGrid.Columns.GridColumn();
+        colEkipAcikVaka = new DevExpress.XtraGrid.Columns.GridColumn();
+        colEkipCozdugu = new DevExpress.XtraGrid.Columns.GridColumn();
+        pnlEkipler = new DevExpress.XtraEditors.PanelControl();
         btnVakaDuzenle = new DevExpress.XtraBars.BarButtonItem();
         btnVakaKapat = new DevExpress.XtraBars.BarButtonItem();
         btnVakaRapor = new DevExpress.XtraBars.BarButtonItem();
         btnVakaSil = new DevExpress.XtraBars.BarButtonItem();
         btnDedektifDuzenle = new DevExpress.XtraBars.BarButtonItem();
         btnDedektifSil = new DevExpress.XtraBars.BarButtonItem();
+        btnEkipDuzenle = new DevExpress.XtraBars.BarButtonItem();
+        btnEkipSil = new DevExpress.XtraBars.BarButtonItem();
         popupVaka = new DevExpress.XtraBars.PopupMenu(components);
+        popupEkip = new DevExpress.XtraBars.PopupMenu(components);
         popupDedektif = new DevExpress.XtraBars.PopupMenu(components);
         barManager = new DevExpress.XtraBars.BarManager(components);
         ((System.ComponentModel.ISupportInitialize)menu).BeginInit();
@@ -100,7 +121,14 @@ partial class AnaForm
         ((System.ComponentModel.ISupportInitialize)gridDedektif).BeginInit();
         ((System.ComponentModel.ISupportInitialize)viewDedektif).BeginInit();
         ((System.ComponentModel.ISupportInitialize)pnlDedektifler).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)araEkip.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)stkEkip).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)pnlEkipArac).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)gridEkip).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)viewEkip).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)pnlEkipler).BeginInit();
         ((System.ComponentModel.ISupportInitialize)popupVaka).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)popupEkip).BeginInit();
         ((System.ComponentModel.ISupportInitialize)popupDedektif).BeginInit();
         ((System.ComponentModel.ISupportInitialize)barManager).BeginInit();
         pnlMenu.SuspendLayout();
@@ -112,6 +140,9 @@ partial class AnaForm
         stkDedektif.SuspendLayout();
         pnlDedektifArac.SuspendLayout();
         pnlDedektifler.SuspendLayout();
+        stkEkip.SuspendLayout();
+        pnlEkipArac.SuspendLayout();
+        pnlEkipler.SuspendLayout();
         SuspendLayout();
         // 
         // elmBuro
@@ -126,6 +157,12 @@ partial class AnaForm
         elmEgitim.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
         elmEgitim.Text = "Eğitim Vakaları";
         // 
+        // elmEkipler
+        // 
+        elmEkipler.Name = "elmEkipler";
+        elmEkipler.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+        elmEkipler.Text = "Ekipler";
+        // 
         // elmDedektifler
         // 
         elmDedektifler.Name = "elmDedektifler";
@@ -136,7 +173,7 @@ partial class AnaForm
         // 
         menu.AllowItemSelection = true;
         menu.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-        menu.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { elmBuro, elmEgitim, elmDedektifler });
+        menu.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { elmBuro, elmEgitim, elmEkipler, elmDedektifler });
         menu.Location = new Point(0, 84);
         menu.Name = "menu";
         menu.ScrollBarMode = DevExpress.XtraBars.Navigation.ScrollBarMode.Hidden;
@@ -204,6 +241,14 @@ partial class AnaForm
         btnExcel.Text = "Excel'e Aktar";
         btnExcel.Click += btnExcel_Click;
         // 
+        // btnEkipYeni
+        // 
+        btnEkipYeni.Margin = new Padding(4, 3, 4, 3);
+        btnEkipYeni.Name = "btnEkipYeni";
+        btnEkipYeni.Size = new Size(130, 36);
+        btnEkipYeni.Text = "Yeni Ekip";
+        btnEkipYeni.Click += btnEkipYeni_Click;
+        // 
         // btnDedektifYeni
         // 
         btnDedektifYeni.Margin = new Padding(4, 3, 4, 3);
@@ -217,6 +262,7 @@ partial class AnaForm
         stkAna.Controls.Add(btnVakaYeni);
         stkAna.Controls.Add(btnBulmacaYukle);
         stkAna.Controls.Add(btnExcel);
+        stkAna.Controls.Add(btnEkipYeni);
         stkAna.Controls.Add(btnDedektifYeni);
         stkAna.Dock = DockStyle.Right;
         stkAna.LayoutDirection = DevExpress.Utils.Layout.StackPanelLayoutDirection.RightToLeft;
@@ -241,7 +287,7 @@ partial class AnaForm
         araVaka.Name = "araVaka";
         araVaka.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
         araVaka.Properties.Client = gridVaka;
-        araVaka.Properties.NullValuePrompt = "Vaka, tür, dedektif veya durum ara";
+        araVaka.Properties.NullValuePrompt = "Vaka, tür, ekip veya durum ara";
         araVaka.Size = new Size(250, 34);
         // 
         // chkTumu
@@ -321,11 +367,11 @@ partial class AnaForm
         // 
         // viewVaka
         // 
-        viewVaka.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colVakaBaslik, colVakaTur, colVakaAcilisTarihi, colVakaDedektif, colVakaSupheliSayisi, colVakaDelilSayisi, colVakaDurum });
+        viewVaka.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colVakaBaslik, colVakaTur, colVakaAcilisTarihi, colVakaEkip, colVakaDedektif, colVakaSupheliSayisi, colVakaDelilSayisi, colVakaDurum });
         viewVaka.GridControl = gridVaka;
         viewVaka.Name = "viewVaka";
         viewVaka.OptionsBehavior.Editable = false;
-        viewVaka.OptionsFind.FindFilterColumns = "Baslik;Tur;Dedektif;Durum";
+        viewVaka.OptionsFind.FindFilterColumns = "Baslik;Tur;Ekip;Dedektif;Durum";
         viewVaka.OptionsFind.ParserKind = DevExpress.Data.Filtering.FindPanelParserKind.And;
         viewVaka.OptionsMenu.EnableGroupPanelMenu = false;
         viewVaka.OptionsSelection.EnableAppearanceFocusedCell = false;
@@ -343,7 +389,7 @@ partial class AnaForm
         colVakaBaslik.Name = "colVakaBaslik";
         colVakaBaslik.Visible = true;
         colVakaBaslik.VisibleIndex = 0;
-        colVakaBaslik.Width = 300;
+        colVakaBaslik.Width = 280;
         // 
         // colVakaTur
         // 
@@ -365,14 +411,23 @@ partial class AnaForm
         colVakaAcilisTarihi.VisibleIndex = 2;
         colVakaAcilisTarihi.Width = 95;
         // 
+        // colVakaEkip
+        // 
+        colVakaEkip.Caption = "Ekip";
+        colVakaEkip.FieldName = "Ekip";
+        colVakaEkip.Name = "colVakaEkip";
+        colVakaEkip.Visible = true;
+        colVakaEkip.VisibleIndex = 3;
+        colVakaEkip.Width = 90;
+        // 
         // colVakaDedektif
         // 
-        colVakaDedektif.Caption = "Dedektif";
+        colVakaDedektif.Caption = "Sorumlu";
         colVakaDedektif.FieldName = "Dedektif";
         colVakaDedektif.Name = "colVakaDedektif";
         colVakaDedektif.Visible = true;
-        colVakaDedektif.VisibleIndex = 3;
-        colVakaDedektif.Width = 140;
+        colVakaDedektif.VisibleIndex = 4;
+        colVakaDedektif.Width = 130;
         // 
         // colVakaSupheliSayisi
         // 
@@ -380,7 +435,7 @@ partial class AnaForm
         colVakaSupheliSayisi.FieldName = "SupheliSayisi";
         colVakaSupheliSayisi.Name = "colVakaSupheliSayisi";
         colVakaSupheliSayisi.Visible = true;
-        colVakaSupheliSayisi.VisibleIndex = 4;
+        colVakaSupheliSayisi.VisibleIndex = 5;
         colVakaSupheliSayisi.Width = 70;
         // 
         // colVakaDelilSayisi
@@ -389,7 +444,7 @@ partial class AnaForm
         colVakaDelilSayisi.FieldName = "DelilSayisi";
         colVakaDelilSayisi.Name = "colVakaDelilSayisi";
         colVakaDelilSayisi.Visible = true;
-        colVakaDelilSayisi.VisibleIndex = 5;
+        colVakaDelilSayisi.VisibleIndex = 6;
         colVakaDelilSayisi.Width = 60;
         // 
         // colVakaDurum
@@ -398,7 +453,7 @@ partial class AnaForm
         colVakaDurum.FieldName = "Durum";
         colVakaDurum.Name = "colVakaDurum";
         colVakaDurum.Visible = true;
-        colVakaDurum.VisibleIndex = 6;
+        colVakaDurum.VisibleIndex = 7;
         colVakaDurum.Width = 90;
         // 
         // pnlVakalar
@@ -418,7 +473,7 @@ partial class AnaForm
         araDedektif.Name = "araDedektif";
         araDedektif.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
         araDedektif.Properties.Client = gridDedektif;
-        araDedektif.Properties.NullValuePrompt = "Dedektif veya rütbe ara";
+        araDedektif.Properties.NullValuePrompt = "Dedektif, rütbe veya ekip ara";
         araDedektif.Size = new Size(250, 34);
         // 
         // btnDedektifIslem
@@ -467,11 +522,11 @@ partial class AnaForm
         // 
         // viewDedektif
         // 
-        viewDedektif.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colDedektifTamAd, colDedektifRutbe, colDedektifAcikVaka, colDedektifKapattigiVaka, colDedektifEgitimVaka, colDedektifDogru, colDedektifYanlis });
+        viewDedektif.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colDedektifTamAd, colDedektifRutbe, colDedektifEkip, colDedektifAcikVaka, colDedektifKapattigiVaka, colDedektifEgitimVaka, colDedektifDogru, colDedektifYanlis });
         viewDedektif.GridControl = gridDedektif;
         viewDedektif.Name = "viewDedektif";
         viewDedektif.OptionsBehavior.Editable = false;
-        viewDedektif.OptionsFind.FindFilterColumns = "TamAd;Rutbe";
+        viewDedektif.OptionsFind.FindFilterColumns = "TamAd;Rutbe;Ekip";
         viewDedektif.OptionsFind.ParserKind = DevExpress.Data.Filtering.FindPanelParserKind.And;
         viewDedektif.OptionsMenu.EnableGroupPanelMenu = false;
         viewDedektif.OptionsSelection.EnableAppearanceFocusedCell = false;
@@ -488,7 +543,7 @@ partial class AnaForm
         colDedektifTamAd.Name = "colDedektifTamAd";
         colDedektifTamAd.Visible = true;
         colDedektifTamAd.VisibleIndex = 0;
-        colDedektifTamAd.Width = 200;
+        colDedektifTamAd.Width = 160;
         // 
         // colDedektifRutbe
         // 
@@ -497,7 +552,16 @@ partial class AnaForm
         colDedektifRutbe.Name = "colDedektifRutbe";
         colDedektifRutbe.Visible = true;
         colDedektifRutbe.VisibleIndex = 1;
-        colDedektifRutbe.Width = 160;
+        colDedektifRutbe.Width = 140;
+        // 
+        // colDedektifEkip
+        // 
+        colDedektifEkip.Caption = "Ekip";
+        colDedektifEkip.FieldName = "Ekip";
+        colDedektifEkip.Name = "colDedektifEkip";
+        colDedektifEkip.Visible = true;
+        colDedektifEkip.VisibleIndex = 2;
+        colDedektifEkip.Width = 90;
         // 
         // colDedektifAcikVaka
         // 
@@ -505,7 +569,7 @@ partial class AnaForm
         colDedektifAcikVaka.FieldName = "AcikVaka";
         colDedektifAcikVaka.Name = "colDedektifAcikVaka";
         colDedektifAcikVaka.Visible = true;
-        colDedektifAcikVaka.VisibleIndex = 2;
+        colDedektifAcikVaka.VisibleIndex = 3;
         colDedektifAcikVaka.Width = 100;
         // 
         // colDedektifKapattigiVaka
@@ -514,7 +578,7 @@ partial class AnaForm
         colDedektifKapattigiVaka.FieldName = "KapattigiVaka";
         colDedektifKapattigiVaka.Name = "colDedektifKapattigiVaka";
         colDedektifKapattigiVaka.Visible = true;
-        colDedektifKapattigiVaka.VisibleIndex = 3;
+        colDedektifKapattigiVaka.VisibleIndex = 4;
         colDedektifKapattigiVaka.Width = 110;
         // 
         // colDedektifEgitimVaka
@@ -523,25 +587,25 @@ partial class AnaForm
         colDedektifEgitimVaka.FieldName = "EgitimVaka";
         colDedektifEgitimVaka.Name = "colDedektifEgitimVaka";
         colDedektifEgitimVaka.Visible = true;
-        colDedektifEgitimVaka.VisibleIndex = 4;
+        colDedektifEgitimVaka.VisibleIndex = 5;
         colDedektifEgitimVaka.Width = 110;
         // 
         // colDedektifDogru
         // 
-        colDedektifDogru.Caption = "Doğru çözdüğü";
+        colDedektifDogru.Caption = "Doğru çözüm";
         colDedektifDogru.FieldName = "DogruCozdugu";
         colDedektifDogru.Name = "colDedektifDogru";
         colDedektifDogru.Visible = true;
-        colDedektifDogru.VisibleIndex = 5;
+        colDedektifDogru.VisibleIndex = 6;
         colDedektifDogru.Width = 115;
         // 
         // colDedektifYanlis
         // 
-        colDedektifYanlis.Caption = "Yanlış çözdüğü";
+        colDedektifYanlis.Caption = "Yanlış çözüm";
         colDedektifYanlis.FieldName = "YanlisCozdugu";
         colDedektifYanlis.Name = "colDedektifYanlis";
         colDedektifYanlis.Visible = true;
-        colDedektifYanlis.VisibleIndex = 6;
+        colDedektifYanlis.VisibleIndex = 7;
         colDedektifYanlis.Width = 115;
         // 
         // pnlDedektifler
@@ -554,6 +618,141 @@ partial class AnaForm
         pnlDedektifler.Size = new Size(980, 708);
         pnlDedektifler.Padding = new Padding(22, 0, 22, 18);
         pnlDedektifler.Visible = false;
+        // 
+        // araEkip
+        // 
+        araEkip.Client = gridEkip;
+        araEkip.Location = new Point(0, 9);
+        araEkip.Name = "araEkip";
+        araEkip.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Repository.ClearButton(), new DevExpress.XtraEditors.Repository.SearchButton() });
+        araEkip.Properties.Client = gridEkip;
+        araEkip.Properties.NullValuePrompt = "Ekip veya üye ara";
+        araEkip.Size = new Size(250, 34);
+        // 
+        // btnEkipIslem
+        // 
+        btnEkipIslem.Margin = new Padding(4, 3, 0, 3);
+        btnEkipIslem.Name = "btnEkipIslem";
+        btnEkipIslem.Size = new Size(120, 36);
+        btnEkipIslem.Text = "İşlemler";
+        btnEkipIslem.DropDownArrowStyle = DevExpress.XtraEditors.DropDownArrowStyle.Show;
+        btnEkipIslem.DropDownControl = popupEkip;
+        // 
+        // stkEkip
+        // 
+        stkEkip.Controls.Add(btnEkipIslem);
+        stkEkip.Dock = DockStyle.Right;
+        stkEkip.LayoutDirection = DevExpress.Utils.Layout.StackPanelLayoutDirection.RightToLeft;
+        stkEkip.Name = "stkEkip";
+        stkEkip.Padding = new Padding(0, 0, 0, 0);
+        stkEkip.Size = new Size(300, 52);
+        // 
+        // pnlEkipArac
+        // 
+        pnlEkipArac.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+        pnlEkipArac.Controls.Add(araEkip);
+        pnlEkipArac.Controls.Add(stkEkip);
+        pnlEkipArac.Dock = DockStyle.Top;
+        pnlEkipArac.Name = "pnlEkipArac";
+        pnlEkipArac.Size = new Size(980, 52);
+        // 
+        // gridEkip
+        // 
+        gridEkip.Dock = DockStyle.Fill;
+        gridEkip.MainView = viewEkip;
+        gridEkip.Name = "gridEkip";
+        gridEkip.Size = new Size(980, 656);
+        gridEkip.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { viewEkip });
+        // 
+        // viewEkip
+        // 
+        viewEkip.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colEkipAd, colEkipKidemli, colEkipDedektifler, colEkipStajyer, colEkipKadro, colEkipAcikVaka, colEkipCozdugu });
+        viewEkip.GridControl = gridEkip;
+        viewEkip.Name = "viewEkip";
+        viewEkip.OptionsBehavior.Editable = false;
+        viewEkip.OptionsFind.FindFilterColumns = "Ad;Kidemli;Dedektifler;Stajyer";
+        viewEkip.OptionsFind.ParserKind = DevExpress.Data.Filtering.FindPanelParserKind.And;
+        viewEkip.OptionsMenu.EnableGroupPanelMenu = false;
+        viewEkip.OptionsSelection.EnableAppearanceFocusedCell = false;
+        viewEkip.OptionsView.ShowGroupPanel = false;
+        viewEkip.OptionsView.ShowIndicator = false;
+        viewEkip.PopupMenuShowing += viewEkip_PopupMenuShowing;
+        viewEkip.KeyDown += viewEkip_KeyDown;
+        viewEkip.DoubleClick += viewEkip_DoubleClick;
+        // 
+        // colEkipAd
+        // 
+        colEkipAd.Caption = "Ekip";
+        colEkipAd.FieldName = "Ad";
+        colEkipAd.Name = "colEkipAd";
+        colEkipAd.Visible = true;
+        colEkipAd.VisibleIndex = 0;
+        colEkipAd.Width = 90;
+        // 
+        // colEkipKidemli
+        // 
+        colEkipKidemli.Caption = "Kıdemli dedektif";
+        colEkipKidemli.FieldName = "Kidemli";
+        colEkipKidemli.Name = "colEkipKidemli";
+        colEkipKidemli.Visible = true;
+        colEkipKidemli.VisibleIndex = 1;
+        colEkipKidemli.Width = 130;
+        // 
+        // colEkipDedektifler
+        // 
+        colEkipDedektifler.Caption = "Dedektifler";
+        colEkipDedektifler.FieldName = "Dedektifler";
+        colEkipDedektifler.Name = "colEkipDedektifler";
+        colEkipDedektifler.Visible = true;
+        colEkipDedektifler.VisibleIndex = 2;
+        colEkipDedektifler.Width = 185;
+        // 
+        // colEkipStajyer
+        // 
+        colEkipStajyer.Caption = "Stajyer";
+        colEkipStajyer.FieldName = "Stajyer";
+        colEkipStajyer.Name = "colEkipStajyer";
+        colEkipStajyer.Visible = true;
+        colEkipStajyer.VisibleIndex = 3;
+        colEkipStajyer.Width = 120;
+        // 
+        // colEkipKadro
+        // 
+        colEkipKadro.Caption = "Kadro";
+        colEkipKadro.FieldName = "Kadro";
+        colEkipKadro.Name = "colEkipKadro";
+        colEkipKadro.Visible = true;
+        colEkipKadro.VisibleIndex = 4;
+        colEkipKadro.Width = 185;
+        // 
+        // colEkipAcikVaka
+        // 
+        colEkipAcikVaka.Caption = "Açık vaka";
+        colEkipAcikVaka.FieldName = "AcikVaka";
+        colEkipAcikVaka.Name = "colEkipAcikVaka";
+        colEkipAcikVaka.Visible = true;
+        colEkipAcikVaka.VisibleIndex = 5;
+        colEkipAcikVaka.Width = 80;
+        // 
+        // colEkipCozdugu
+        // 
+        colEkipCozdugu.Caption = "Çözdüğü vaka";
+        colEkipCozdugu.FieldName = "CozduguVaka";
+        colEkipCozdugu.Name = "colEkipCozdugu";
+        colEkipCozdugu.Visible = true;
+        colEkipCozdugu.VisibleIndex = 6;
+        colEkipCozdugu.Width = 105;
+        // 
+        // pnlEkipler
+        // 
+        pnlEkipler.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+        pnlEkipler.Controls.Add(gridEkip);
+        pnlEkipler.Controls.Add(pnlEkipArac);
+        pnlEkipler.Dock = DockStyle.Fill;
+        pnlEkipler.Name = "pnlEkipler";
+        pnlEkipler.Size = new Size(980, 708);
+        pnlEkipler.Padding = new Padding(22, 0, 22, 18);
+        pnlEkipler.Visible = false;
         // 
         // btnVakaDuzenle
         // 
@@ -597,12 +796,32 @@ partial class AnaForm
         btnDedektifSil.Name = "btnDedektifSil";
         btnDedektifSil.ItemClick += btnDedektifSil_ItemClick;
         // 
+        // btnEkipDuzenle
+        // 
+        btnEkipDuzenle.Caption = "Düzenle";
+        btnEkipDuzenle.Id = 6;
+        btnEkipDuzenle.Name = "btnEkipDuzenle";
+        btnEkipDuzenle.ItemClick += btnEkipDuzenle_ItemClick;
+        // 
+        // btnEkipSil
+        // 
+        btnEkipSil.Caption = "Sil";
+        btnEkipSil.Id = 7;
+        btnEkipSil.Name = "btnEkipSil";
+        btnEkipSil.ItemClick += btnEkipSil_ItemClick;
+        // 
         // popupVaka
         // 
         popupVaka.BeforePopup += popupVaka_BeforePopup;
         popupVaka.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] { new DevExpress.XtraBars.LinkPersistInfo(btnVakaDuzenle), new DevExpress.XtraBars.LinkPersistInfo(btnVakaKapat), new DevExpress.XtraBars.LinkPersistInfo(btnVakaRapor, true), new DevExpress.XtraBars.LinkPersistInfo(btnVakaSil, true) });
         popupVaka.Manager = barManager;
         popupVaka.Name = "popupVaka";
+        // 
+        // popupEkip
+        // 
+        popupEkip.LinksPersistInfo.AddRange(new DevExpress.XtraBars.LinkPersistInfo[] { new DevExpress.XtraBars.LinkPersistInfo(btnEkipDuzenle), new DevExpress.XtraBars.LinkPersistInfo(btnEkipSil, true) });
+        popupEkip.Manager = barManager;
+        popupEkip.Name = "popupEkip";
         // 
         // popupDedektif
         // 
@@ -613,8 +832,8 @@ partial class AnaForm
         // barManager
         // 
         barManager.Form = this;
-        barManager.Items.AddRange(new DevExpress.XtraBars.BarItem[] { btnVakaDuzenle, btnVakaKapat, btnVakaRapor, btnVakaSil, btnDedektifDuzenle, btnDedektifSil });
-        barManager.MaxItemId = 6;
+        barManager.Items.AddRange(new DevExpress.XtraBars.BarItem[] { btnVakaDuzenle, btnVakaKapat, btnVakaRapor, btnVakaSil, btnDedektifDuzenle, btnDedektifSil, btnEkipDuzenle, btnEkipSil });
+        barManager.MaxItemId = 8;
         // 
         // AnaForm
         // 
@@ -622,6 +841,7 @@ partial class AnaForm
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(1120, 690);
         Controls.Add(pnlVakalar);
+        Controls.Add(pnlEkipler);
         Controls.Add(pnlDedektifler);
         Controls.Add(pnlBaslik);
         Controls.Add(pnlMenu);
@@ -645,7 +865,14 @@ partial class AnaForm
         ((System.ComponentModel.ISupportInitialize)gridDedektif).EndInit();
         ((System.ComponentModel.ISupportInitialize)viewDedektif).EndInit();
         ((System.ComponentModel.ISupportInitialize)pnlDedektifler).EndInit();
+        ((System.ComponentModel.ISupportInitialize)araEkip.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)stkEkip).EndInit();
+        ((System.ComponentModel.ISupportInitialize)pnlEkipArac).EndInit();
+        ((System.ComponentModel.ISupportInitialize)gridEkip).EndInit();
+        ((System.ComponentModel.ISupportInitialize)viewEkip).EndInit();
+        ((System.ComponentModel.ISupportInitialize)pnlEkipler).EndInit();
         ((System.ComponentModel.ISupportInitialize)popupVaka).EndInit();
+        ((System.ComponentModel.ISupportInitialize)popupEkip).EndInit();
         ((System.ComponentModel.ISupportInitialize)popupDedektif).EndInit();
         ((System.ComponentModel.ISupportInitialize)barManager).EndInit();
         pnlMenu.ResumeLayout(false);
@@ -657,6 +884,9 @@ partial class AnaForm
         stkDedektif.ResumeLayout(false);
         pnlDedektifArac.ResumeLayout(false);
         pnlDedektifler.ResumeLayout(false);
+        stkEkip.ResumeLayout(false);
+        pnlEkipArac.ResumeLayout(false);
+        pnlEkipler.ResumeLayout(false);
         ResumeLayout(false);
     }
 
@@ -664,6 +894,7 @@ partial class AnaForm
 
     private DevExpress.XtraBars.Navigation.AccordionControlElement elmBuro;
     private DevExpress.XtraBars.Navigation.AccordionControlElement elmEgitim;
+    private DevExpress.XtraBars.Navigation.AccordionControlElement elmEkipler;
     private DevExpress.XtraBars.Navigation.AccordionControlElement elmDedektifler;
     private DevExpress.XtraBars.Navigation.AccordionControl menu;
     private DevExpress.XtraEditors.LabelControl lblMarka;
@@ -673,6 +904,7 @@ partial class AnaForm
     private DevExpress.XtraEditors.SimpleButton btnVakaYeni;
     private DevExpress.XtraEditors.SimpleButton btnBulmacaYukle;
     private DevExpress.XtraEditors.SimpleButton btnExcel;
+    private DevExpress.XtraEditors.SimpleButton btnEkipYeni;
     private DevExpress.XtraEditors.SimpleButton btnDedektifYeni;
     private DevExpress.Utils.Layout.StackPanel stkAna;
     private DevExpress.XtraEditors.PanelControl pnlBaslik;
@@ -689,6 +921,7 @@ partial class AnaForm
     private DevExpress.XtraGrid.Columns.GridColumn colVakaBaslik;
     private DevExpress.XtraGrid.Columns.GridColumn colVakaTur;
     private DevExpress.XtraGrid.Columns.GridColumn colVakaAcilisTarihi;
+    private DevExpress.XtraGrid.Columns.GridColumn colVakaEkip;
     private DevExpress.XtraGrid.Columns.GridColumn colVakaDedektif;
     private DevExpress.XtraGrid.Columns.GridColumn colVakaSupheliSayisi;
     private DevExpress.XtraGrid.Columns.GridColumn colVakaDelilSayisi;
@@ -703,19 +936,37 @@ partial class AnaForm
     private DevExpress.XtraGrid.Views.Grid.GridView viewDedektif;
     private DevExpress.XtraGrid.Columns.GridColumn colDedektifTamAd;
     private DevExpress.XtraGrid.Columns.GridColumn colDedektifRutbe;
+    private DevExpress.XtraGrid.Columns.GridColumn colDedektifEkip;
     private DevExpress.XtraGrid.Columns.GridColumn colDedektifAcikVaka;
     private DevExpress.XtraGrid.Columns.GridColumn colDedektifKapattigiVaka;
     private DevExpress.XtraGrid.Columns.GridColumn colDedektifEgitimVaka;
     private DevExpress.XtraGrid.Columns.GridColumn colDedektifDogru;
     private DevExpress.XtraGrid.Columns.GridColumn colDedektifYanlis;
     private DevExpress.XtraEditors.PanelControl pnlDedektifler;
+    private DevExpress.XtraEditors.SearchControl araEkip;
+    private DevExpress.XtraEditors.DropDownButton btnEkipIslem;
+    private DevExpress.Utils.Layout.StackPanel stkEkip;
+    private DevExpress.XtraEditors.PanelControl pnlEkipArac;
+    private DevExpress.XtraGrid.GridControl gridEkip;
+    private DevExpress.XtraGrid.Views.Grid.GridView viewEkip;
+    private DevExpress.XtraGrid.Columns.GridColumn colEkipAd;
+    private DevExpress.XtraGrid.Columns.GridColumn colEkipKidemli;
+    private DevExpress.XtraGrid.Columns.GridColumn colEkipDedektifler;
+    private DevExpress.XtraGrid.Columns.GridColumn colEkipStajyer;
+    private DevExpress.XtraGrid.Columns.GridColumn colEkipKadro;
+    private DevExpress.XtraGrid.Columns.GridColumn colEkipAcikVaka;
+    private DevExpress.XtraGrid.Columns.GridColumn colEkipCozdugu;
+    private DevExpress.XtraEditors.PanelControl pnlEkipler;
     private DevExpress.XtraBars.BarButtonItem btnVakaDuzenle;
     private DevExpress.XtraBars.BarButtonItem btnVakaKapat;
     private DevExpress.XtraBars.BarButtonItem btnVakaRapor;
     private DevExpress.XtraBars.BarButtonItem btnVakaSil;
     private DevExpress.XtraBars.BarButtonItem btnDedektifDuzenle;
     private DevExpress.XtraBars.BarButtonItem btnDedektifSil;
+    private DevExpress.XtraBars.BarButtonItem btnEkipDuzenle;
+    private DevExpress.XtraBars.BarButtonItem btnEkipSil;
     private DevExpress.XtraBars.PopupMenu popupVaka;
+    private DevExpress.XtraBars.PopupMenu popupEkip;
     private DevExpress.XtraBars.PopupMenu popupDedektif;
     private DevExpress.XtraBars.BarManager barManager;
 }

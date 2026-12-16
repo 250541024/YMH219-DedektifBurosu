@@ -16,14 +16,27 @@ public static class DemoVeri
     {
         DateTime bugun = DateTime.Today;
 
-        // ---------- Dedektifler ----------
-        var ayse = new Dedektif("Ayşe", "Kaya", 41, Rutbe.KidemliDedektif);
-        var murat = new Dedektif("Murat", "Şahin", 33, Rutbe.Dedektif);
-        var zeynep = new Dedektif("Zeynep", "Arslan", 24, Rutbe.Stajyer);
-        db.Dedektifler.AddRange(ayse, murat, zeynep);
+        // ---------- Ekipler: 1 kıdemli, 2 dedektif, 1 stajyer ----------
+        var atlas = EkipKur("Atlas",
+            new Dedektif("Ayşe", "Kaya", 41, Rutbe.KidemliDedektif),
+            new Dedektif("Murat", "Şahin", 33, Rutbe.Dedektif),
+            new Dedektif("Ece", "Doğan", 30, Rutbe.Dedektif),
+            new Dedektif("Zeynep", "Arslan", 24, Rutbe.Stajyer));
+        var pusula = EkipKur("Pusula",
+            new Dedektif("Orhan", "Yalçın", 47, Rutbe.KidemliDedektif),
+            new Dedektif("Selin", "Aydın", 34, Rutbe.Dedektif),
+            new Dedektif("Cem", "Korkmaz", 36, Rutbe.Dedektif),
+            new Dedektif("Deniz", "Ateş", 23, Rutbe.Stajyer));
+        var mercek = EkipKur("Mercek",
+            new Dedektif("Leyla", "Tekin", 44, Rutbe.KidemliDedektif),
+            new Dedektif("Tolga", "Bulut", 31, Rutbe.Dedektif),
+            new Dedektif("Pınar", "Güneş", 35, Rutbe.Dedektif),
+            new Dedektif("Onur", "Çelik", 22, Rutbe.Stajyer));
+        db.Ekipler.AddRange(atlas, pusula, mercek);
 
         // ---------- 1) Kayıp Tablo Vakası (açık, sunumun ana vakası) ----------
-        var tablo = new Vaka("Kayıp Tablo Vakası", VakaTuru.Hirsizlik, bugun.AddDays(-4), ayse);
+        var tablo = new Vaka("Kayıp Tablo Vakası", VakaTuru.Hirsizlik, bugun.AddDays(-4));
+        tablo.EkipAta(atlas);
 
         var mudur = new Supheli("Kemal", "Aras", 56,
             "Müzenin borçları var; tablonun sigorta bedeli çok yüksek.", alibiVarMi: false);
@@ -52,7 +65,8 @@ public static class DemoVeri
         db.Vakalar.Add(tablo);
 
         // ---------- 2) Kayıp Muhasebeci (açık) ----------
-        var muhasebeci = new Vaka("Kayıp Muhasebeci", VakaTuru.KayipKisi, bugun.AddDays(-2), murat);
+        var muhasebeci = new Vaka("Kayıp Muhasebeci", VakaTuru.KayipKisi, bugun.AddDays(-2));
+        muhasebeci.EkipAta(pusula);
         var ortak = new Supheli("Serkan", "Öz", 44,
             "Şirket hesaplarındaki açığın ortaya çıkmasından korkuyor.", alibiVarMi: false);
         var esi = new Supheli("Derya", "Koç", 39,
@@ -70,7 +84,8 @@ public static class DemoVeri
         db.Vakalar.Add(muhasebeci);
 
         // ---------- 3) Sahte Fatura Dolandırıcılığı (kapanacak) ----------
-        var fatura = new Vaka("Sahte Fatura Dolandırıcılığı", VakaTuru.Dolandiricilik, bugun.AddDays(-20), ayse);
+        var fatura = new Vaka("Sahte Fatura Dolandırıcılığı", VakaTuru.Dolandiricilik, bugun.AddDays(-20));
+        fatura.EkipAta(atlas);
         var tedarikci = new Supheli("Volkan", "Er", 51,
             "Şirkete var olmayan hizmetler için fatura kesmiş.", alibiVarMi: false);
         var satinAlma = new Supheli("Gizem", "Uçar", 29,
@@ -88,5 +103,12 @@ public static class DemoVeri
 
         fatura.Kapat(tedarikci, "Faturaların sahte olduğu banka kayıtlarıyla doğrulandı.");
         db.SaveChanges();
+    }
+
+    private static Ekip EkipKur(string ad, params Dedektif[] kadro)
+    {
+        var ekip = new Ekip(ad);
+        ekip.KadroyuBelirle(kadro);
+        return ekip;
     }
 }

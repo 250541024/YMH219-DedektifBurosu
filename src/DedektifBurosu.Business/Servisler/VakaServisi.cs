@@ -40,16 +40,19 @@ public class VakaServisi : ServisTabani
 
     // ---------- Vaka ----------
 
-    public Vaka Ac(string baslik, VakaTuru tur, DateTime acilisTarihi, int dedektifId) => Calistir(db =>
+    /// <summary>Yeni bir büro vakası açar; vakadan ekibin kıdemli dedektifi sorumlu olur.</summary>
+    public Vaka Ac(string baslik, VakaTuru tur, DateTime acilisTarihi, int ekipId) => Calistir(db =>
     {
         var repo = new VakaRepository(db);
-        var vaka = new Vaka(baslik, tur, acilisTarihi, DedektifBul(db, dedektifId));
+        var vaka = new Vaka(baslik, tur, acilisTarihi);
+        vaka.EkipAta(EkipBul(db, ekipId));
         repo.Ekle(vaka);
         repo.Kaydet();
         return vaka;
     });
 
-    public void Guncelle(int id, string baslik, VakaTuru tur, DateTime acilisTarihi, int dedektifId) =>
+    /// <param name="atananId">Büro vakasında ekibin, eğitim vakasında dedektifin numarası.</param>
+    public void Guncelle(int id, string baslik, VakaTuru tur, DateTime acilisTarihi, int atananId) =>
         Degistir(id, (db, vaka) =>
         {
             if (!vaka.AcikMi)
@@ -58,8 +61,8 @@ public class VakaServisi : ServisTabani
             vaka.Baslik = baslik;
             vaka.Tur = tur;
             vaka.AcilisTarihi = acilisTarihi;
-            if (vaka.DedektifId != dedektifId)
-                vaka.DedektifAta(DedektifBul(db, dedektifId));
+            if (atananId != (vaka.BulmacaMi ? vaka.DedektifId : vaka.EkipId))
+                Ata(db, vaka, atananId);
         });
 
     /// <summary>Vakayı şüphelileri ve delilleriyle birlikte siler.</summary>
@@ -81,10 +84,11 @@ public class VakaServisi : ServisTabani
     /// Gerçek suçlu, şüpheliler numara aldıktan sonra atanabildiği için iki adımda
     /// kaydedilir; ikisi tek işlemdir, hata olursa hiçbir şey kaydedilmez.
     /// </summary>
-    public int VakaYukle(string json, int dedektifId) => Calistir(db =>
+    /// <param name="atananId">Dosyada çözüm varsa (eğitim vakası) dedektifin, yoksa ekibin numarası.</param>
+    public int VakaYukle(string json, int atananId) => Calistir(db =>
     {
         var dosya = VakaDosyasi.Oku(json);
-        var (vaka, gercekSuclu, bulmaca) = dosya.Olustur(DedektifBul(db, dedektifId));
+        var (vaka, gercekSuclu, bulmaca) = dosya.Olustur();
 
         using var islem = db.Database.BeginTransaction();
         var repo = new VakaRepository(db);
@@ -92,10 +96,9 @@ public class VakaServisi : ServisTabani
         repo.Kaydet();
         // Dosyada çözüm varsa eğitim vakası olur; gerçek suçlu, şüpheliler numara aldıktan sonra atanır.
         if (bulmaca is not null && gercekSuclu is not null)
-        {
             vaka.BulmacaYap(bulmaca, gercekSuclu);
-            repo.Kaydet();
-        }
+        Ata(db, vaka, atananId);
+        repo.Kaydet();
         islem.Commit();
         return vaka.Id;
     });
@@ -170,6 +173,18 @@ public class VakaServisi : ServisTabani
 
     private static Vaka Bul(VakaRepository repo, int id) =>
         repo.IdIleGetir(id) ?? throw new KayitBulunamadiException("Vaka", id);
+
+    /// <summary>Büro vakasını ekibe, eğitim vakasını dedektife verir.</summary>
+    private static void Ata(DedektifBurosuDbContext db, Vaka vaka, int atananId)
+    {
+        if (vaka.BulmacaMi)
+            vaka.DedektifAta(DedektifBul(db, atananId));
+        else
+            vaka.EkipAta(EkipBul(db, atananId));
+    }
+
+    private static Ekip EkipBul(DedektifBurosuDbContext db, int id) =>
+        new EkipRepository(db).IdIleGetir(id) ?? throw new KayitBulunamadiException("Ekip", id);
 
     private static Dedektif DedektifBul(DedektifBurosuDbContext db, int id) =>
         new DedektifRepository(db).IdIleGetir(id) ?? throw new KayitBulunamadiException("Dedektif", id);

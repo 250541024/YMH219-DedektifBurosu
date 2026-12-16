@@ -33,13 +33,13 @@ partial class VakaForm
         cmbTur = new DevExpress.XtraEditors.LookUpEdit();
         lblAcilis = new DevExpress.XtraEditors.LabelControl();
         dateAcilis = new DevExpress.XtraEditors.DateEdit();
-        lblDedektif = new DevExpress.XtraEditors.LabelControl();
-        cmbDedektif = new DevExpress.XtraEditors.LookUpEdit();
+        lblAtanan = new DevExpress.XtraEditors.LabelControl();
+        cmbAtanan = new DevExpress.XtraEditors.LookUpEdit();
         ((System.ComponentModel.ISupportInitialize)txtBaslik.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)cmbTur.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)dateAcilis.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)dateAcilis.Properties.CalendarTimeProperties).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)cmbDedektif.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)cmbAtanan.Properties).BeginInit();
         SuspendLayout();
         // 
         // lblBaslik
@@ -93,22 +93,22 @@ partial class VakaForm
         dateAcilis.Size = new Size(290, 34);
         dateAcilis.TabIndex = 2;
         // 
-        // lblDedektif
+        // lblAtanan
         // 
-        lblDedektif.Location = new Point(24, 182);
-        lblDedektif.Name = "lblDedektif";
-        lblDedektif.Size = new Size(90, 16);
-        lblDedektif.TabIndex = 53;
-        lblDedektif.Text = "Sorumlu dedektif";
+        lblAtanan.Location = new Point(24, 182);
+        lblAtanan.Name = "lblAtanan";
+        lblAtanan.Size = new Size(90, 16);
+        lblAtanan.TabIndex = 53;
+        lblAtanan.Text = "Ekip";
         // 
-        // cmbDedektif
+        // cmbAtanan
         // 
-        cmbDedektif.Location = new Point(150, 174);
-        cmbDedektif.Name = "cmbDedektif";
-        cmbDedektif.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
-        cmbDedektif.Properties.NullText = "Dedektif seçin";
-        cmbDedektif.Size = new Size(290, 34);
-        cmbDedektif.TabIndex = 3;
+        cmbAtanan.Location = new Point(150, 174);
+        cmbAtanan.Name = "cmbAtanan";
+        cmbAtanan.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+        cmbAtanan.Properties.NullText = "Ekip seçin";
+        cmbAtanan.Size = new Size(290, 34);
+        cmbAtanan.TabIndex = 3;
         // 
         // VakaForm
         // 
@@ -121,15 +121,15 @@ partial class VakaForm
         Controls.Add(cmbTur);
         Controls.Add(lblAcilis);
         Controls.Add(dateAcilis);
-        Controls.Add(lblDedektif);
-        Controls.Add(cmbDedektif);
+        Controls.Add(lblAtanan);
+        Controls.Add(cmbAtanan);
         Name = "VakaForm";
         Text = "Vaka";
         ((System.ComponentModel.ISupportInitialize)txtBaslik.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)cmbTur.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)dateAcilis.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)dateAcilis.Properties.CalendarTimeProperties).EndInit();
-        ((System.ComponentModel.ISupportInitialize)cmbDedektif.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)cmbAtanan.Properties).EndInit();
         ResumeLayout(false);
         PerformLayout();
     }
@@ -142,6 +142,6 @@ partial class VakaForm
     private DevExpress.XtraEditors.LookUpEdit cmbTur;
     private DevExpress.XtraEditors.LabelControl lblAcilis;
     private DevExpress.XtraEditors.DateEdit dateAcilis;
-    private DevExpress.XtraEditors.LabelControl lblDedektif;
-    private DevExpress.XtraEditors.LookUpEdit cmbDedektif;
+    private DevExpress.XtraEditors.LabelControl lblAtanan;
+    private DevExpress.XtraEditors.LookUpEdit cmbAtanan;
 }

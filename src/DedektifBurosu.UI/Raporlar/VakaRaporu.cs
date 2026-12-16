@@ -19,7 +19,9 @@ public class VakaRaporu : BuroRaporu
     {
         Bilgi("Tür", vaka.Tur.GorunenAd());
         Bilgi("Açılış", $"{vaka.AcilisTarihi:dd.MM.yyyy}");
-        Bilgi("Dedektif", vaka.Dedektif?.TamAd ?? "Atanmadı");
+        if (vaka.Ekip is not null)
+            Bilgi("Ekip", vaka.Ekip.Ad);
+        Bilgi(vaka.BulmacaMi ? "Dedektif" : "Sorumlu", vaka.Dedektif?.TamAd ?? "Atanmadı");
         Bilgi("Durum", vaka.Durum.GorunenAd());
         if (!vaka.AcikMi)
         {

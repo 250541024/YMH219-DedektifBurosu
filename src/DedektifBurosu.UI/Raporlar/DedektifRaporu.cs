@@ -17,12 +17,13 @@ public class DedektifRaporu : BuroRaporu
         var egitim = dedektif.Vakalar.Where(v => v.BulmacaMi).OrderByDescending(v => v.AcilisTarihi).ToList();
 
         Bilgi("Rütbe", dedektif.Rutbe.GorunenAd());
+        Bilgi("Ekip", dedektif.Ekip?.Ad ?? "Ekipsiz");
         Bilgi("Yaş", $"{dedektif.Yas}");
         Bilgi("Açık vaka", $"{buro.Count(v => v.AcikMi)}");
         Bilgi("Kapattığı vaka", $"{dedektif.KapattigiVakaSayisi}");
 
         Bosluk(16);
-        Yaz("BÜRO VAKALARI", 11, bold: true);
+        Yaz("SORUMLU OLDUĞU BÜRO VAKALARI", 11, bold: true);
         Tablo(new[] { "Vaka", "Tür", "Açılış", "Kapanış", "Durum" }, new float[] { 307, 130, 100, 100, 90 },
             buro.Select(v => new[]
             {

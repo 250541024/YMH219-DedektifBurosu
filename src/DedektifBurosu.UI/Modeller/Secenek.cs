@@ -1,3 +1,4 @@
+using DedektifBurosu.Business.Servisler;
 using DedektifBurosu.Entities.Enums;
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
@@ -22,6 +23,14 @@ public static class SecenekUzantilari
         ayar.DropDownRows = Math.Clamp(secenekler.Count, 1, 10);
         ayar.DataSource = secenekler;
     }
+
+    /// <summary>Seçim kutularında dedektifler rütbeleriyle görünür.</summary>
+    public static List<Secenek<int>> Secenekler(this DedektifServisi servis) =>
+        servis.HepsiniGetir().ConvertAll(d => new Secenek<int>(d.Id, $"{d.TamAd} ({d.Rutbe.GorunenAd()})"));
+
+    /// <summary>Seçim kutularında ekipler, vakadan sorumlu olacak kıdemlileriyle görünür.</summary>
+    public static List<Secenek<int>> Secenekler(this EkipServisi servis) =>
+        servis.HepsiniGetir().ConvertAll(e => new Secenek<int>(e.Id, $"{e.Ad} ({e.Kidemli?.TamAd ?? "kıdemli yok"})"));
 
     /// <summary>Açılır listeyi bir enum'un bütün değerleriyle, Türkçe adlarını göstererek doldurur.</summary>
     public static void EnumIleDoldur<TEnum>(this LookUpEdit kutu) where TEnum : struct, Enum =>

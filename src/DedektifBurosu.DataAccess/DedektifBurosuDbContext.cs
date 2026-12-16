@@ -12,6 +12,7 @@ namespace DedektifBurosu.DataAccess;
 public class DedektifBurosuDbContext : DbContext
 {
     public DbSet<Dedektif> Dedektifler => Set<Dedektif>();
+    public DbSet<Ekip> Ekipler => Set<Ekip>();
     public DbSet<Vaka> Vakalar => Set<Vaka>();
     public DbSet<Supheli> Supheliler => Set<Supheli>();
     public DbSet<Delil> Deliller => Set<Delil>();

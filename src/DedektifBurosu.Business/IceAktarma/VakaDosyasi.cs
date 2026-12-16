@@ -57,7 +57,7 @@ public record VakaDosyasi(
     /// Vakayı şüpheli ve delilleriyle oluşturur. Dosyada çözüm varsa gerçek suçlu ve çözüm de
     /// döndürülür (şüpheliler kaydedilince atanabildiği için ayrı); yoksa ikisi de boştur.
     /// </summary>
-    public (Vaka Vaka, Supheli? GercekSuclu, BulmacaBilgisi? Bulmaca) Olustur(Dedektif dedektif)
+    public (Vaka Vaka, Supheli? GercekSuclu, BulmacaBilgisi? Bulmaca) Olustur()
     {
         if (Supheliler is not { Count: > 0 })
             throw new VakaDosyasiException("Vaka dosyasında en az bir şüpheli olmalıdır.");
@@ -67,7 +67,7 @@ public record VakaDosyasi(
             throw new VakaDosyasiException("Vaka dosyasında en az bir delil olmalıdır.");
 
         var vaka = new Vaka(Zorunlu(Baslik, "baslik"), Sec<VakaTuru>(Tur, "tur"),
-                            Tarih(AcilisTarihi, "acilisTarihi"), dedektif);
+                            Tarih(AcilisTarihi, "acilisTarihi"));
         try
         {
             vaka.OlayAnlatimi = Zorunlu(OlayAnlatimi, "olayAnlatimi");

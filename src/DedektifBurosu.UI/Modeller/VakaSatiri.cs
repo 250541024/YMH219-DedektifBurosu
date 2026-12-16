@@ -10,6 +10,7 @@ public class VakaSatiri
     public string Baslik { get; }
     public string Tur { get; }
     public DateTime AcilisTarihi { get; }
+    public string Ekip { get; }
     public string Dedektif { get; }
     public int SupheliSayisi { get; }
     public int DelilSayisi { get; }
@@ -22,6 +23,7 @@ public class VakaSatiri
         Baslik = vaka.Baslik;
         Tur = vaka.Tur.GorunenAd();
         AcilisTarihi = vaka.AcilisTarihi;
+        Ekip = vaka.Ekip?.Ad ?? "Atanmadı";
         Dedektif = vaka.Dedektif?.TamAd ?? "Atanmadı";
         SupheliSayisi = vaka.Supheliler.Count;
         DelilSayisi = vaka.Deliller.Count;

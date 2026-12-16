@@ -58,6 +58,11 @@ public class Vaka : IVarlik, IRaporlanabilir
     /// <summary>Durum yalnızca Kapat() ile değişir; dışarıdan atanamaz.</summary>
     public VakaDurumu Durum { get; private set; } = VakaDurumu.Acik;
 
+    /// <summary>Büro vakasını soruşturan ekip; eğitim vakasında boştur.</summary>
+    public int? EkipId { get; private set; }
+    public Ekip? Ekip { get; private set; }
+
+    /// <summary>Vakadan sorumlu dedektif: büro vakasında ekibin kıdemlisi, eğitim vakasında vakayı çözen kişi.</summary>
     public int? DedektifId { get; private set; }
     public Dedektif? Dedektif { get; private set; }
 
@@ -102,22 +107,45 @@ public class Vaka : IVarlik, IRaporlanabilir
 
     protected Vaka() { }
 
-    public Vaka(string baslik, VakaTuru tur, DateTime acilisTarihi, Dedektif? dedektif = null)
+    public Vaka(string baslik, VakaTuru tur, DateTime acilisTarihi)
     {
         Baslik = baslik;
         Tur = tur;
         AcilisTarihi = acilisTarihi;
-        if (dedektif is not null)
-            DedektifAta(dedektif);
     }
 
-    // ---------- Dedektif ----------
+    // ---------- Ekip ve sorumlu dedektif ----------
 
+    /// <summary>Büro vakasını bir ekibe verir; sorumlu dedektif ekibin kıdemlisi olur.</summary>
+    public void EkipAta(Ekip ekip)
+    {
+        ArgumentNullException.ThrowIfNull(ekip);
+        AcikOlmali("ekip ataması");
+        if (BulmacaMi)
+            throw new GecersizIslemException("Eğitim vakası ekibe değil, onu çözecek dedektife verilir.");
+        if (ekip.Kidemli is null)
+            throw new GecersizIslemException($"{ekip.Ad} ekibinde kıdemli dedektif yok; vaka verilemez.");
+
+        Ekip?.VakaBirak(this);
+        Ekip = ekip;
+        EkipId = ekip.Id;
+        ekip.VakaAl(this);
+        SorumluyuBelirle(ekip.Kidemli);
+    }
+
+    /// <summary>Eğitim vakasını çözecek dedektifi belirler; rütbe şartı yoktur.</summary>
     public void DedektifAta(Dedektif dedektif)
     {
         ArgumentNullException.ThrowIfNull(dedektif);
         AcikOlmali("dedektif ataması");
+        if (!BulmacaMi)
+            throw new GecersizIslemException("Büro vakası tek bir dedektife değil, bir ekibe verilir.");
 
+        SorumluyuBelirle(dedektif);
+    }
+
+    private void SorumluyuBelirle(Dedektif dedektif)
+    {
         Dedektif?.VakaBirak(this);
         Dedektif = dedektif;
         DedektifId = dedektif.Id;
@@ -233,7 +261,7 @@ public class Vaka : IVarlik, IRaporlanabilir
         SupheliBuVakadanOlmali(suclu);
 
         if (Dedektif is null)
-            throw new GecersizIslemException("Dedektif atanmamış bir vaka kapatılamaz.");
+            throw new GecersizIslemException("Kimseye verilmemiş bir vaka kapatılamaz.");
 
         // Not, vaka değiştirilmeden önce doğrulanır; hata olursa vaka açık kalır.
         string? kapanisNotu = string.IsNullOrWhiteSpace(not) ? null : Dogrula.BosOlamaz(not, "Kapanış notu", 500);
@@ -259,6 +287,8 @@ public class Vaka : IVarlik, IRaporlanabilir
         sb.AppendLine(new string('=', RaporBasligi.Length));
         sb.AppendLine($"Tür          : {Tur.GorunenAd()}");
         sb.AppendLine($"Açılış       : {AcilisTarihi:dd.MM.yyyy}");
+        if (Ekip is not null)
+            sb.AppendLine($"Ekip         : {Ekip.Ad}");
         sb.AppendLine($"Dedektif     : {Dedektif?.TamAd ?? "Atanmadı"}");
         sb.AppendLine($"Durum        : {(AcikMi ? "AÇIK" : "ÇÖZÜLDÜ")}");
         if (!AcikMi)

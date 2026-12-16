@@ -6,11 +6,15 @@ using DedektifBurosu.UI.Modeller;
 
 namespace DedektifBurosu.UI.Forms;
 
-/// <summary>Vaka açma ve düzenleme formu.</summary>
+/// <summary>
+/// Vaka açma ve düzenleme formu. Büro vakası bir ekibe verilir ve ekibin kıdemlisi sorumlu olur;
+/// eğitim vakasında ise onu çözecek dedektif seçilir.
+/// </summary>
 public partial class VakaForm : KayitFormu
 {
     private readonly BuroYonetimi _buro;
     private readonly int? _id;
+    private readonly string _atananAdi;
 
     /// <summary>Kaydedilen vakanın numarası; listede o satıra gitmek için kullanılır.</summary>
     public int KayitId { get; private set; }
@@ -24,33 +28,35 @@ public partial class VakaForm : KayitFormu
 
         AlanEsle("Vaka başlığı", txtBaslik);
         AlanEsle("Açılış tarihi", dateAcilis);
-        AlanEsle("Dedektif", cmbDedektif);
+        bool egitim = vaka is { BulmacaMi: true };
+        lblAtanan.Text = _atananAdi = egitim ? "Dedektif" : "Ekip";
+        cmbAtanan.Properties.NullText = $"{_atananAdi} seçin";
+        AlanEsle(_atananAdi, cmbAtanan);
         cmbTur.EnumIleDoldur<VakaTuru>();
-        cmbDedektif.Doldur(buro.Dedektifler.HepsiniGetir()
-            .ConvertAll(d => new Secenek<int>(d.Id, $"{d.TamAd} ({d.Rutbe.GorunenAd()})")));
+        cmbAtanan.Doldur(egitim ? buro.Dedektifler.Secenekler() : buro.Ekipler.Secenekler());
 
         Text = vaka is null ? "Yeni Vaka" : $"Vaka Düzenle — {vaka.Baslik}";
         txtBaslik.Text = vaka?.Baslik;
         cmbTur.EditValue = vaka?.Tur ?? VakaTuru.Hirsizlik;
         dateAcilis.DateTime = vaka?.AcilisTarihi ?? DateTime.Today;
-        cmbDedektif.EditValue = vaka?.DedektifId;
+        cmbAtanan.EditValue = egitim ? vaka!.DedektifId : vaka?.EkipId;
     }
 
     protected override void Kaydet()
     {
-        if (cmbDedektif.EditValue is not int dedektifId)
-            throw new GecersizVeriException("Dedektif", "Sorumlu dedektif seçilmelidir.");
+        if (cmbAtanan.EditValue is not int atananId)
+            throw new GecersizVeriException(_atananAdi, $"{_atananAdi} seçilmelidir.");
 
         var tur = (VakaTuru)cmbTur.EditValue;
 
         if (_id is int id)
         {
-            _buro.Vakalar.Guncelle(id, txtBaslik.Text, tur, dateAcilis.DateTime, dedektifId);
+            _buro.Vakalar.Guncelle(id, txtBaslik.Text, tur, dateAcilis.DateTime, atananId);
             KayitId = id;
         }
         else
         {
-            KayitId = _buro.Vakalar.Ac(txtBaslik.Text, tur, dateAcilis.DateTime, dedektifId).Id;
+            KayitId = _buro.Vakalar.Ac(txtBaslik.Text, tur, dateAcilis.DateTime, atananId).Id;
         }
     }
 }

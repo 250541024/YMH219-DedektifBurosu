@@ -48,6 +48,10 @@ Kisi (abstract)                 Delil (abstract)
 Vaka : IRaporlanabilir          └── KameraKaydi    → görüntü kalitesi
  ├── List<Supheli>
  └── List<Delil>
+
+Ekip
+ ├── List<Dedektif>              → 1 kıdemli, 2 dedektif, 1 stajyer
+ └── List<Vaka>
 ```
 
 | Kavram | Nerede |
@@ -56,9 +60,14 @@ Vaka : IRaporlanabilir          └── KameraKaydi    → görüntü kalitesi
 | Kalıtım | `Supheli`/`Dedektif` → `Kisi`, dört delil türü → `Delil`, kayıt formları → `KayitFormu`, raporlar → `BuroRaporu` |
 | Çok biçimlilik | Her delil `GuvenilirlikHesapla()` metodunu kendi kuralıyla uygular; delil formunun alanları `DelilAlanlariTabani` alt sınıflarından gelir |
 | Arayüz | `IYapayZekaServisi` (asistan hangi modeli kullandığını bilmez), `IRaporlanabilir` (Vaka ve Dedektif), `IVarlik` (generic repository kısıtı) |
-| Kapsülleme | Şüphe yüzdesi 0–100 dışına çıkamaz, kapalı vakaya delil eklenemez, listeler salt okunur |
+| Kapsülleme | Şüphe yüzdesi 0–100 dışına çıkamaz, kapalı vakaya delil eklenemez, ekibin kadrosu yalnızca `Ekip` sınıfının kurallarıyla değişir, listeler salt okunur |
 | Koleksiyon ve generic | `List<T>`, `Dictionary<Supheli, double>` (şüphe tablosu), `Repository<T>` |
 | İstisna | `BuroException` → `KapaliVakaException`, `GecersizVeriException`, `GecersizIslemException`, `KayitBulunamadiException` |
+
+**Ekipler:** Büro vakalarını ekipler soruşturur. Bir ekipte en fazla 1 kıdemli dedektif,
+2 dedektif ve 1 stajyer bulunur. Vakadan ekibin kıdemlisi sorumludur; kıdemli değişirse açık
+vakalar yenisine devredilir, kapanmış vakalar çözen dedektifte kalır. Eğitim vakaları ekibe
+değil, rütbesi ne olursa olsun tek bir dedektife verilir.
 
 **Şüphe puanlaması:** Şüphelinin skoru, ona bağlı delillerin güvenilirlik toplamıdır.
 Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe yüzdesi,
@@ -68,7 +77,7 @@ Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe 
 
 - **`BuroYonetimi`:** Arayüzün iş katmanına tek giriş noktası; veritabanını hazırlar ve
   servisleri sunar.
-- **`VakaServisi`, `DedektifServisi`:** Kayıt işlemleri. Her işlem kendi veritabanı
+- **`VakaServisi`, `DedektifServisi`, `EkipServisi`:** Kayıt işlemleri. Her işlem kendi veritabanı
   bağlamıyla çalışır; yarıda hata oluşursa eksik kayıt yazılmaz.
 - **`SupheMotoru`:** Şüphe yüzdelerini hesaplar. Delil türlerini bilmez, her delilin kendi
   hesapladığı puanı kullanır.
@@ -77,12 +86,14 @@ Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe 
 
 ### Arayüz
 
-- **Ana ekran:** Soldaki menüden Büro Vakaları, Eğitim Vakaları ve Dedektifler sayfalarına
-  geçilir. Vakalar açık veya çözülen olarak süzülebilir. Vaka dosyası **Dosyayı Aç**, çift
+- **Ana ekran:** Soldaki menüden Büro Vakaları, Eğitim Vakaları, Ekipler ve
+  Dedektifler sayfalarına geçilir. Vakalar açık veya çözülen olarak süzülebilir. Vaka dosyası **Dosyayı Aç**, çift
   tıklama veya Enter ile açılır; düzenleme, rapor ve silme **İşlemler** menüsünde ve sağ
   tıktadır. Silmeden önce onay istenir.
-- **Arama:** Vaka listesinin üstündeki kutuya yazdıkça liste vaka adı, tür, dedektif ve
-  duruma göre süzülür.
+- **Arama:** Vaka listesinin üstündeki kutuya yazdıkça liste vaka adı, tür, ekip, dedektif
+  ve duruma göre süzülür.
+- **Ekipler:** Ekiplerin kadrosu, eksikleri, açık ve çözdüğü vakalar listelenir. Ekip formunda
+  her kadro yeri için ayrı bir kutu vardır; kutularda yalnızca o rütbedeki boşta dedektifler çıkar.
 - **Kısayollar:** Ctrl+N yeni kayıt, Ctrl+F arama; listelerde Enter açar, F2 düzenler, Delete
   siler. Vaka dosyasında Esc pencereyi kapatır.
 - **Excel'e Aktar:** Listede o an görünen vakaları (arama ve filtreler dahil) `.xlsx` dosyasına
@@ -173,14 +184,21 @@ hazır demo veri (ör. "Kayıp Tablo Vakası") yüklenir.
 
 ```mermaid
 erDiagram
-    Dedektifler ||--o{ Vakalar : "yürütür"
+    Ekipler |o--o{ Dedektifler : "üyesidir"
+    Ekipler |o--o{ Vakalar : "soruşturur"
+    Dedektifler |o--o{ Vakalar : "sorumludur"
     Vakalar ||--o{ Supheliler : "içerir"
     Vakalar ||--o{ Deliller : "içerir"
     Supheliler |o--o{ Deliller : "ilişkilendirilir"
     Supheliler |o--o| Vakalar : "suçlu olarak seçilir"
 
+    Ekipler {
+        int Id PK
+        string Ad
+    }
     Dedektifler {
         int Id PK
+        int EkipId FK
         string Ad
         string Soyad
         int Yas
@@ -193,6 +211,7 @@ erDiagram
         string Tur
         datetime AcilisTarihi
         string Durum
+        int EkipId FK
         int DedektifId FK
         int SucluSupheliId FK
         datetime KapanisTarihi
@@ -224,9 +243,10 @@ erDiagram
 - **Kisi** soyut sınıfının tablosu yoktur; `Supheliler` ve `Dedektifler` ortak
   sütunları (Ad, Soyad, Yas) kendi tablolarında taşır.
 - **Silme kuralları:** Vaka silinince şüphelileri ve delilleri de silinir; şüpheli
-  silinince delilleri vakada kalır; açık veya kapalı vakası olan dedektif silinemez.
+  silinince delilleri vakada kalır; açık veya kapalı vakası olan dedektif veya ekip
+  silinemez; silinen ekibin üyeleri ekipsiz kalır.
 - **Erişim:** Generic `Repository<T>` (ekle / listele / güncelle / sil) ve vakayı
-  ilişkileriyle birlikte yükleyen `VakaRepository`, `DedektifRepository`.
+  ilişkileriyle birlikte yükleyen `VakaRepository`, `DedektifRepository`, `EkipRepository`.
 
 ## Kurulum ve Çalıştırma
 

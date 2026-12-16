@@ -9,6 +9,7 @@ public class DedektifSatiri
     public int Id { get; }
     public string TamAd { get; }
     public string Rutbe { get; }
+    public string Ekip { get; }
     public int AcikVaka { get; }
     public int KapattigiVaka { get; }
 
@@ -22,6 +23,7 @@ public class DedektifSatiri
         Id = dedektif.Id;
         TamAd = dedektif.TamAd;
         Rutbe = dedektif.Rutbe.GorunenAd();
+        Ekip = dedektif.Ekip?.Ad ?? "Ekipsiz";
         AcikVaka = dedektif.Vakalar.Count(v => v.AcikMi && !v.BulmacaMi); // eğitim vakaları sayılmaz
         KapattigiVaka = dedektif.KapattigiVakaSayisi;
 

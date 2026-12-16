@@ -146,6 +146,8 @@ public class VakaAsistani : YapayZekaSohbeti
         sb.AppendLine($"Başlık: {vaka.Baslik}");
         sb.AppendLine($"Tür: {vaka.Tur.GorunenAd()}");
         sb.AppendLine($"Açılış tarihi: {vaka.AcilisTarihi:dd.MM.yyyy}");
+        if (vaka.Ekip is not null)
+            sb.AppendLine($"Soruşturan ekip: {vaka.Ekip.Ad}");
         sb.AppendLine($"Sorumlu dedektif: {vaka.Dedektif?.TamAd ?? "Atanmadı"}");
         sb.AppendLine($"Durum: {vaka.Durum.GorunenAd()}");
         if (!vaka.AcikMi)

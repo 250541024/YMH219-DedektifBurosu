@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 namespace DedektifBurosu.DataAccess.Repositories;
 
 /// <summary>
-/// Vakaya özel sorgular. Vaka; dedektifi, şüphelileri ve delilleriyle birlikte
+/// Vakaya özel sorgular. Vaka; ekibi, dedektifi, şüphelileri ve delilleriyle birlikte
 /// yüklenir ki şüphe yüzdesi ve rapor tek seferde hesaplanabilsin.
 /// </summary>
 public class VakaRepository : Repository<Vaka>
@@ -13,6 +13,7 @@ public class VakaRepository : Repository<Vaka>
     public VakaRepository(DedektifBurosuDbContext context) : base(context) { }
 
     private IQueryable<Vaka> Tumuyle() => Set
+        .Include(v => v.Ekip)
         .Include(v => v.Dedektif)
         .Include(v => v.SucluSupheli)
         .Include(v => v.Supheliler)

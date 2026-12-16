@@ -76,7 +76,8 @@ public partial class VakaDosyasiForm : XtraForm
             null => _vaka.BulmacaMi ? "   |   Eğitim vakası" : ""
         };
         lblBilgi.Text = $"{_vaka.Tur.GorunenAd()}   |   Açılış: {_vaka.AcilisTarihi:dd.MM.yyyy}   |   " +
-                        $"Dedektif: {_vaka.Dedektif?.TamAd ?? "Atanmadı"}   |   Durum: {_vaka.Durum.GorunenAd()}" +
+                        $"{(_vaka.Ekip is null ? "" : $"Ekip: {_vaka.Ekip.Ad}   |   ")}" +
+                        $"{(_vaka.BulmacaMi ? "Dedektif" : "Sorumlu")}: {_vaka.Dedektif?.TamAd ?? "Atanmadı"}   |   Durum: {_vaka.Durum.GorunenAd()}" +
                         (_vaka.SucluSupheli is null ? "" : $"   |   Suçlu: {_vaka.SucluSupheli.TamAd}") + sonuc;
 
         SutunGoster(colSupheliSupheYuzdesi, _yuzdeSirasi, !YuzdelerGizli);

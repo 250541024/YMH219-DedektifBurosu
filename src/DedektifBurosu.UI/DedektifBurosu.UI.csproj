@@ -17,6 +17,9 @@
     <Compile Update="Forms\KayitFormu.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\EkipForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\DedektifForm.cs">
       <SubType>Form</SubType>
     </Compile>
