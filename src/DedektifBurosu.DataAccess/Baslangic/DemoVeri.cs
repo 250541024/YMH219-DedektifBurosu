@@ -65,38 +65,189 @@ public static class DemoVeri
         db.Vakalar.Add(tablo);
 
         // ---------- 2) Kayıp Muhasebeci (açık) ----------
-        var muhasebeci = new Vaka("Kayıp Muhasebeci", VakaTuru.KayipKisi, bugun.AddDays(-2));
+        var muhasebeci = new Vaka("Kayıp Muhasebeci", VakaTuru.KayipKisi, bugun.AddDays(-6));
         muhasebeci.EkipAta(pusula);
+        muhasebeci.OlayAnlatimi =
+            "Yener İnşaat'ın 46 yaşındaki muhasebecisi Tuncay Yener, cuma akşamı şirketten çıktıktan sonra " +
+            "bir daha görülmedi. Telefonu aynı gece saat 23.40'ta Haydarpaşa civarında kapandı; arabası iki gün " +
+            "sonra Kadıköy'de bir sokakta, kapıları kilitlenmemiş halde bulundu.\n\n" +
+            "Kaybolmadan bir hafta önce Tuncay, şirketin hesaplarında 2,3 milyon liralık açık bulduğunu yakın " +
+            "çevresine söylemiş ve \"bunu ortağa soracağım\" demişti. Şirketin diğer ortağı Serkan Öz, o akşam " +
+            "Tuncay'la otoparkta konuştuğunu kabul ediyor ama konunun iş olmadığını söylüyor.\n\n" +
+            "Tuncay'ın eşi Derya Koç ile boşanma davası sürüyor. Derya, kocasının adına yapılmış bir hayat " +
+            "sigortasının lehdarı. Ayrıca Tuncay'ın kumar yüzünden Bora Sezer adlı bir tefeciye ciddi bir borcu " +
+            "olduğu ortaya çıktı; ikisinin kaybolduğu gece bir kafede tartıştığı görülmüş.\n\n" +
+            "Tuncay'dan hâlâ haber yok. Ekip, kimin onun ortadan kaybolmasından çıkarı olduğunu bulmalı.";
+
         var ortak = new Supheli("Serkan", "Öz", 44,
-            "Şirket hesaplarındaki açığın ortaya çıkmasından korkuyor.", alibiVarMi: false);
+            "Şirket hesaplarındaki açığın ortaya çıkmasından korkuyor.", alibiVarMi: false)
+        {
+            Ifade = "Tuncay'la otoparkta beş dakika konuştum, hafta sonu yapacağımız bir maç için. Hesaplarda açık " +
+                    "falan yok, olsa benim haberim olurdu. Ondan sonra eve gittim, yalnız yaşıyorum."
+        };
         var esi = new Supheli("Derya", "Koç", 39,
-            "Boşanma davası sürüyor.", alibiVarMi: true);
+            "Boşanma davası sürüyor; kocasının hayat sigortasının lehdarı.", alibiVarMi: true)
+        {
+            Ifade = "O akşam kız kardeşimdeydim, sabaha kadar oradaydım. Evet tartışıyorduk ama onun kaybolmasını " +
+                    "hiç istemezdim. Sigortayı yıllar önce o yaptırdı, ben unutmuştum bile."
+        };
+        var tefeci = new Supheli("Bora", "Sezer", 41,
+            "Tuncay'dan 400 bin lira kumar borcu alacağı var ve süresi dolmuştu.", alibiVarMi: false)
+        {
+            Ifade = "Parasını istedim, o kadar. Kafede sesimizi yükselttik, sonra o çıktı gitti. Beni ilgilendiren " +
+                    "alacağım; kaybolan biri borç ödemez, ona bir şey olmasını ben niye isteyeyim?"
+        };
         muhasebeci.SupheliEkle(ortak);
         muhasebeci.SupheliEkle(esi);
+        muhasebeci.SupheliEkle(tefeci);
+
         muhasebeci.DelilEkle(new KameraKaydi(
-            "Otopark kaydı; muhasebeci son kez ortağıyla konuşurken görülüyor.", bugun.AddDays(-2),
+            "Otopark kaydı; muhasebeci son kez ortağıyla konuşurken görülüyor.", bugun.AddDays(-6),
             GoruntuKalitesi.Yuksek, "Şirket otoparkı"), ortak);
+        muhasebeci.DelilEkle(new Belge(
+            "Tuncay'ın çekmecesinde bulunan, hesaplardaki 2,3 milyon liralık açığı gösteren imzalı not.", bugun.AddDays(-5),
+            orijinalMi: true, imzaliMi: true), ortak);
         muhasebeci.DelilEkle(new TanikIfadesi(
-            "Komşunun ifadesi.", bugun.AddDays(-1),
+            "Komşunun ifadesi.", bugun.AddDays(-5),
             tanikAdi: "Nermin Ak",
-            ifade: "O akşam evden bağırış sesleri geldi, sonra bir araba hızla uzaklaştı.",
+            ifade: "O akşam Tuncay Bey'lerin evinden bağırış sesleri geldi, sonra bir araba hızla uzaklaştı. " +
+                   "Arabayı balkondan gördüm ama plakasını seçemedim.",
             iliski: TanikIliskisi.Tanimiyor, gorusMesafesiMetre: 20), esi);
+        muhasebeci.DelilEkle(new Belge(
+            "Tuncay adına yapılmış hayat sigortası poliçesinin fotokopisi; lehdar Derya Koç.", bugun.AddDays(-4),
+            orijinalMi: false, imzaliMi: false), esi);
+        muhasebeci.DelilEkle(new Parmakizi(
+            "Tuncay'ın arabasının sürücü kapısında bulunan, kısmen silinmiş iz.", bugun.AddDays(-4), netlikYuzdesi: 55), tefeci);
+        muhasebeci.DelilEkle(new TanikIfadesi(
+            "Kafe garsonunun ifadesi.", bugun.AddDays(-3),
+            tanikAdi: "Emre Taş",
+            ifade: "Saat on bir civarı iki adam köşedeki masada kavga etti. İri olan, \"Pazartesiye kadar " +
+                   "getirmezsen görürsün\" dedi. Zayıf olan, yani kaybolan bey, hesabı ödemeden çıktı gitti.",
+            iliski: TanikIliskisi.Tanimiyor, gorusMesafesiMetre: 8), tefeci);
         db.Vakalar.Add(muhasebeci);
 
         // ---------- 3) Sahte Fatura Dolandırıcılığı (kapanacak) ----------
         var fatura = new Vaka("Sahte Fatura Dolandırıcılığı", VakaTuru.Dolandiricilik, bugun.AddDays(-20));
-        fatura.EkipAta(atlas);
+        fatura.EkipAta(pusula);
+        fatura.OlayAnlatimi =
+            "Marmara Lojistik'in yıllık denetiminde, son sekiz ayda Er Danışmanlık adlı bir tedarikçiye toplam " +
+            "1,8 milyon liralık ödeme yapıldığı görüldü. Faturalarda depo bakımı ve yazılım desteği yazıyor, ancak " +
+            "şirkette bu işlerin yapıldığına dair hiçbir kayıt yok.\n\n" +
+            "Er Danışmanlık'ın sahibi Volkan Er, şirketin eski çalışanı. Faturaların hepsini satın alma uzmanı " +
+            "Gizem Uçar onaylamış; Gizem, onayları müdürünün talimatıyla verdiğini söylüyor. Finans müdürü " +
+            "Halil Duman ise ödemelerin kendi bilgisi dışında yapıldığını iddia ediyor. Denetimden bir gün önce " +
+            "arşiv odasındaki bazı klasörlerin yerinin değiştiği de fark edildi.\n\n" +
+            "Ekip; faturaları kimin hazırladığını, ödemelerin nereye gittiğini ve onay zincirinde kimin " +
+            "göz yumduğunu ortaya çıkarmalı.";
+
         var tedarikci = new Supheli("Volkan", "Er", 51,
-            "Şirkete var olmayan hizmetler için fatura kesmiş.", alibiVarMi: false);
+            "Şirkete var olmayan hizmetler için fatura kesmiş.", alibiVarMi: false)
+        {
+            Ifade = "Ben hizmeti verdim, faturasını kestim. Şirketin kayıtları eksikse bu benim suçum değil. " +
+                    "Gizem Hanım her işi onayladı, sorun olsa o fark ederdi."
+        };
         var satinAlma = new Supheli("Gizem", "Uçar", 29,
-            "Faturaları onaylayan kişi.", alibiVarMi: false);
+            "Faturaları onaylayan kişi.", alibiVarMi: false)
+        {
+            Ifade = "Onayları sistemde ben verdim, ama Volkan Bey her seferinde müdürün haberi olduğunu söyledi. " +
+                    "Yeni başlamıştım, sorgulayamadım. Tek kuruş almadım."
+        };
+        var finans = new Supheli("Halil", "Duman", 53,
+            "Ödemeleri onaylayan son kişi; denetimden önce arşive girdiği konuşuluyor.", alibiVarMi: false)
+        {
+            Ifade = "Ödemeler benim önüme gelmeden yapılmış. Arşive o gün başka bir dosya için girdim, " +
+                    "klasörlere dokunmadım."
+        };
         fatura.SupheliEkle(tedarikci);
         fatura.SupheliEkle(satinAlma);
+        fatura.SupheliEkle(finans);
         fatura.DelilEkle(new Belge(
             "Tedarikçi imzalı orijinal faturalar.", bugun.AddDays(-18), orijinalMi: true, imzaliMi: true), tedarikci);
         fatura.DelilEkle(new Belge(
+            "Banka kayıtları; Er Danışmanlık'a giden paranın aynı gün Volkan Er'in kişisel hesabına aktarıldığı görülüyor.",
+            bugun.AddDays(-16), orijinalMi: true, imzaliMi: false), tedarikci);
+        fatura.DelilEkle(new Belge(
             "Onay e-postalarının çıktısı.", bugun.AddDays(-15), orijinalMi: false, imzaliMi: false), satinAlma);
+        fatura.DelilEkle(new TanikIfadesi(
+            "Muhasebe çalışanının ifadesi.", bugun.AddDays(-14),
+            tanikAdi: "Aslı Yurt",
+            ifade: "Gizem'le Volkan Bey öğle yemeklerine sık sık birlikte çıkarlardı. Bir keresinde Gizem'in " +
+                   "masasında onun getirdiği hazır onay listesini gördüm.",
+            iliski: TanikIliskisi.Arkadas, gorusMesafesiMetre: 5), satinAlma);
+        fatura.DelilEkle(new KameraKaydi(
+            "Arşiv odası kaydı; denetimden önceki akşam finans müdürü odaya giriyor.", bugun.AddDays(-13),
+            GoruntuKalitesi.Dusuk, "Arşiv odası"), finans);
         db.Vakalar.Add(fatura);
+
+        // ---------- 4) Bebek Yalısında Cinayet (açık) ----------
+        var cinayet = new Vaka("Bebek Yalısında Cinayet", VakaTuru.Cinayet, bugun.AddDays(-3));
+        cinayet.EkipAta(mercek);
+        cinayet.OlayAnlatimi =
+            "Emekli koleksiyoncu Nevzat Erdem (68), salı sabahı Bebek'teki yalısının çalışma odasında ölü " +
+            "bulundu. Otopsiye göre ölüm, gece 23.00 ile 00.30 arasında başa alınan sert bir darbeyle " +
+            "gerçekleşti. Cinayet aleti, odadaki bronz at heykeli; heykel halının üzerinde, silinmeye " +
+            "çalışılmış halde bulundu. Kasa açık değildi, odadan bir şey alınmamıştı.\n\n" +
+            "Nevzat Bey'in tek varisi yeğeni Kaan Erdem; Kaan'ın ağır borçları var ve o akşam yalıya geldiği " +
+            "biliniyor. Kişisel asistan Melis Karaca, cinayetten iki hafta önce hazırlanan ve servetin yarısını " +
+            "ona bırakan yeni bir vasiyet taslağından haberdar olabilir; taslak henüz imzalanmamıştı.\n\n" +
+            "İş ortağı Rıza Tunalı ile Nevzat Bey arasında ortak oldukları müzayede şirketi yüzünden dava " +
+            "açılmak üzereydi; Rıza o gece bir restoranda olduğunu söylüyor. Kâhya Sibel Öztürk ise işten " +
+            "çıkarılacağını öğrenmişti ve cinayet akşamı patronuyla tartıştığı duyulmuş.\n\n" +
+            "Bahçe kapısındaki kameranın saati daha önce de yanlış göstermişti; kayıtlar dikkatle incelenmeli.";
+
+        var yegen = new Supheli("Kaan", "Erdem", 34,
+            "Tek varis; kumar ve kredi kartı borçları yüzünden icralık.", alibiVarMi: false)
+        {
+            Ifade = "Amcamı o akşam ziyaret ettim, borç istemek için, saklamıyorum. Ama saat on gibi çıktım, " +
+                    "o sağdı. Heykelde izim varsa normal, o odaya yüz kere girdim."
+        };
+        var asistan = new Supheli("Melis", "Karaca", 29,
+            "Yeni vasiyet taslağı imzalanırsa servetin yarısı ona kalacaktı.", alibiVarMi: false)
+        {
+            Ifade = "Vasiyetten haberim yoktu, Nevzat Bey'in bana bunu söylemesi için bir sebep yoktu. O gece " +
+                    "evdeydim, yalnızdım. İskeleye hiç gitmedim."
+        };
+        var ortagi = new Supheli("Rıza", "Tunalı", 58,
+            "Müzayede şirketi yüzünden Nevzat Bey'le dava aşamasına gelmişlerdi.", alibiVarMi: true)
+        {
+            Ifade = "Davamız vardı, evet, ama ben işimi mahkemede hallederim. O gece Etiler'de bir restoranda " +
+                    "on kişiyle yemekteydim, hesap fişi de bende."
+        };
+        var kahya = new Supheli("Sibel", "Öztürk", 47,
+            "On iki yıllık işinden çıkarılacağını öğrenmişti.", alibiVarMi: false)
+        {
+            Ifade = "Tartıştık çünkü on iki yılın sonunda kapı önüne konuyordum. Ama ben saat dokuzda odama " +
+                    "çekildim, sabah onu ben buldum. Ellerim titriyordu, polisi ben aradım."
+        };
+        cinayet.SupheliEkle(yegen);
+        cinayet.SupheliEkle(asistan);
+        cinayet.SupheliEkle(ortagi);
+        cinayet.SupheliEkle(kahya);
+
+        cinayet.DelilEkle(new Parmakizi(
+            "Bronz heykelin kaidesinde bulunan, silinmeye çalışılmış iz.", bugun.AddDays(-3), netlikYuzdesi: 60), yegen);
+        cinayet.DelilEkle(new KameraKaydi(
+            "Bahçe kapısı kaydı; yeğen saat 23.10'da yalıya giriyor görünüyor. Kameranın saatinin bir saat " +
+            "ileri olduğu biliniyor.", bugun.AddDays(-3), GoruntuKalitesi.Orta, "Yalının bahçe kapısı"), yegen);
+        cinayet.DelilEkle(new TanikIfadesi(
+            "Balıkçının ifadesi.", bugun.AddDays(-2),
+            tanikAdi: "Recep Usta",
+            ifade: "Gece yarısına doğru yalının iskelesinden bir kadın aceleyle sahile yürüdü. Uzun boylu, " +
+                   "saçları topluydu, elinde bir dosya vardı. Uzaktı, yüzünü göremedim.",
+            iliski: TanikIliskisi.Tanimiyor, gorusMesafesiMetre: 50), asistan);
+        cinayet.DelilEkle(new Belge(
+            "Çalışma odasındaki yeni vasiyet taslağı; servetin yarısı Melis Karaca'ya bırakılıyor, imzasız.",
+            bugun.AddDays(-3), orijinalMi: true, imzaliMi: false), asistan);
+        cinayet.DelilEkle(new Belge(
+            "Nevzat Bey'in avukatından Rıza Tunalı'ya gönderilen ortaklık feshi ihtarnamesi.", bugun.AddDays(-2),
+            orijinalMi: true, imzaliMi: true), ortagi);
+        cinayet.DelilEkle(new TanikIfadesi(
+            "Bahçıvanın ifadesi.", bugun.AddDays(-2),
+            tanikAdi: "Hüseyin Kara",
+            ifade: "Akşam sekiz gibi Sibel Hanım'la Nevzat Bey'in mutfakta bağırıştığını duydum. Sibel Hanım " +
+                   "\"Bunu size ödeteceğim\" dedi, sonra kapıyı çarpıp çıktı.",
+            iliski: TanikIliskisi.Arkadas, gorusMesafesiMetre: 10), kahya);
+        db.Vakalar.Add(cinayet);
 
         // Şüpheliler veritabanına yazılmadan suçlu seçilemez (Vaka ↔ Şüpheli döngüsü).
         db.SaveChanges();
