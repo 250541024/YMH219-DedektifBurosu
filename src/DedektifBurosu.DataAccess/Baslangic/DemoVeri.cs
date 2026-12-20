@@ -32,7 +32,17 @@ public static class DemoVeri
             new Dedektif("Tolga", "Bulut", 31, Rutbe.Dedektif),
             new Dedektif("Pınar", "Güneş", 35, Rutbe.Dedektif),
             new Dedektif("Onur", "Çelik", 22, Rutbe.Stajyer));
-        db.Ekipler.AddRange(atlas, pusula, mercek);
+        var kartal = EkipKur("Kartal",
+            new Dedektif("Serdar", "Kocaman", 49, Rutbe.KidemliDedektif),
+            new Dedektif("Burcu", "Erdoğan", 32, Rutbe.Dedektif),
+            new Dedektif("Emre", "Yavuz", 29, Rutbe.Dedektif),
+            new Dedektif("İlayda", "Sarı", 23, Rutbe.Stajyer));
+        var anahtar = EkipKur("Anahtar",
+            new Dedektif("Nesrin", "Altun", 45, Rutbe.KidemliDedektif),
+            new Dedektif("Barış", "Polat", 37, Rutbe.Dedektif),
+            new Dedektif("Gamze", "Kurt", 33, Rutbe.Dedektif),
+            new Dedektif("Arda", "Özkan", 22, Rutbe.Stajyer));
+        db.Ekipler.AddRange(atlas, pusula, mercek, kartal, anahtar);
 
         // ---------- 1) Kayıp Tablo Vakası (açık, sunumun ana vakası) ----------
         var tablo = new Vaka("Kayıp Tablo Vakası", VakaTuru.Hirsizlik, bugun.AddDays(-4));
@@ -128,7 +138,7 @@ public static class DemoVeri
 
         // ---------- 3) Sahte Fatura Dolandırıcılığı (kapanacak) ----------
         var fatura = new Vaka("Sahte Fatura Dolandırıcılığı", VakaTuru.Dolandiricilik, bugun.AddDays(-20));
-        fatura.EkipAta(pusula);
+        fatura.EkipAta(anahtar);
         fatura.OlayAnlatimi =
             "Marmara Lojistik'in yıllık denetiminde, son sekiz ayda Er Danışmanlık adlı bir tedarikçiye toplam " +
             "1,8 milyon liralık ödeme yapıldığı görüldü. Faturalarda depo bakımı ve yazılım desteği yazıyor, ancak " +
@@ -249,10 +259,65 @@ public static class DemoVeri
             iliski: TanikIliskisi.Arkadas, gorusMesafesiMetre: 10), kahya);
         db.Vakalar.Add(cinayet);
 
+        // ---------- 5) Nişantaşı Kuyumcu Soygunu (kapanacak) ----------
+        var soygun = new Vaka("Nişantaşı Kuyumcu Soygunu", VakaTuru.Hirsizlik, bugun.AddDays(-30));
+        soygun.EkipAta(kartal);
+        soygun.OlayAnlatimi =
+            "Nişantaşı'ndaki Sezgin Kuyumculuk'un kasası pazar gecesi açılarak yaklaşık 3 kilo altın ve 40 pırlanta " +
+            "yüzük çalındı. Kapı ve vitrin zorlanmamıştı; kasa kendi şifresiyle açılmıştı. Dükkânın güvenlik " +
+            "kameraları gece 01.12'de kapanmış, alarm ise hiç çalmamıştı.\n\n" +
+            "Kasanın şifresini dükkân sahibi Tarık Sezgin, eşi Nalan Sezgin ve tezgâhtar Ozan Kılıç biliyor. " +
+            "Kamera ve alarm sistemini iki ay önce kuran güvenlik teknisyeni Gökhan Ural ise sisteme uzaktan " +
+            "erişebiliyor. Ozan'ın yüklü bir borcu olduğu, Nalan Hanım'ın ise soygundan kısa süre önce mücevher " +
+            "sigortasını artırdığı öğrenildi.\n\n" +
+            "Ekip; şifreyi kimin kullandığını, kameraların nasıl kapandığını ve altınların nereye gittiğini bulmalı.";
+
+        var tezgahtar = new Supheli("Ozan", "Kılıç", 24,
+            "Kumar yüzünden 250 bin lira borcu var; kasanın şifresini biliyor.", alibiVarMi: true)
+        {
+            Ifade = "Borcum var, doğru, ama o gece arkadaşımın düğünündeydim, yüz kişi gördü. Akşam dükkânın " +
+                    "önünden geçtim, telefonumu almak için uğradım, hepsi bu."
+        };
+        var teknisyen = new Supheli("Gökhan", "Ural", 38,
+            "Kamera ve alarm sistemini kuran kişi; sisteme uzaktan erişebiliyor.", alibiVarMi: false)
+        {
+            Ifade = "Sistemi ben kurdum, o yüzden kasada izim olması normal. Kameralar sık sık bağlantı " +
+                    "kaybeder, o gece de öyle olmuş olmalı. Ben evde uyuyordum."
+        };
+        var sahibininEsi = new Supheli("Nalan", "Sezgin", 52,
+            "Soygundan bir ay önce mücevher sigortasının bedelini iki katına çıkardı.", alibiVarMi: true)
+        {
+            Ifade = "Sigortayı fiyatlar arttığı için yükselttik, bunu eşim de biliyordu. O gece evdeydik, " +
+                    "telefonla haber verdiklerinde ikimiz de uyuyorduk."
+        };
+        soygun.SupheliEkle(tezgahtar);
+        soygun.SupheliEkle(teknisyen);
+        soygun.SupheliEkle(sahibininEsi);
+        soygun.DelilEkle(new KameraKaydi(
+            "Karşıdaki eczanenin kamerası; teknisyenin aracı 01.05'te dükkânın önünde duruyor.", bugun.AddDays(-29),
+            GoruntuKalitesi.Yuksek, "Karşıdaki eczane"), teknisyen);
+        soygun.DelilEkle(new Parmakizi(
+            "Kasanın tuş takımında bulunan taze iz.", bugun.AddDays(-29), netlikYuzdesi: 80), teknisyen);
+        soygun.DelilEkle(new Belge(
+            "Güvenlik sisteminin erişim kaydı; kameralar teknisyenin kullanıcı hesabıyla kapatılmış.", bugun.AddDays(-28),
+            orijinalMi: true, imzaliMi: false), teknisyen);
+        soygun.DelilEkle(new TanikIfadesi(
+            "Mahalle bekçisinin ifadesi.", bugun.AddDays(-28),
+            tanikAdi: "Kadir Öz",
+            ifade: "Saat ona doğru tezgâhtar çocuk dükkânın önündeydi, kepengi yokladı, sonra gitti.",
+            iliski: TanikIliskisi.Tanimiyor, gorusMesafesiMetre: 30), tezgahtar);
+        soygun.DelilEkle(new Belge(
+            "Ozan Kılıç'ın imzaladığı borç senedi.", bugun.AddDays(-27), orijinalMi: true, imzaliMi: true), tezgahtar);
+        soygun.DelilEkle(new Belge(
+            "Sigorta bedelinin artırıldığını gösteren poliçe fotokopisi.", bugun.AddDays(-27),
+            orijinalMi: false, imzaliMi: false), sahibininEsi);
+        db.Vakalar.Add(soygun);
+
         // Şüpheliler veritabanına yazılmadan suçlu seçilemez (Vaka ↔ Şüpheli döngüsü).
         db.SaveChanges();
 
         fatura.Kapat(tedarikci, "Faturaların sahte olduğu banka kayıtlarıyla doğrulandı.");
+        soygun.Kapat(teknisyen, "Çalınan altınların bir kısmı teknisyenin kiraladığı depoda bulundu.");
         db.SaveChanges();
     }
 
