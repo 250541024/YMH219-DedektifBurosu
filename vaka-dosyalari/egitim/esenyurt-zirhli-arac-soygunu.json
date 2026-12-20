@@ -48,7 +48,7 @@
     },
     {
       "tur": "Belge",
-      "aciklama": "Operasyon sistemi kaydı: Güzergâh 07.30'da Ebru Şen'in kullanıcısıyla değiştirilmiş; 07.35'te yalnızca araç ekibine (Adem Çınar, Recep Turan) ve vardiya müdürüne bildirilmiş. Belediyenin yol çalışması bildirimi ekte.",
+      "aciklama": "Operasyon sistemi kaydı: Güzergâh 07.30'da Ebru Şen'in kullanıcısıyla değiştirilmiş; 07.35'te yalnızca araç ekibine (Adem Çınar, Recep Turan) ve vardiya müdürüne bildirilmiş. Vardiya müdürü 07.40–11.00 arasında genel müdürlükte toplantıdaymış; toplantı tutanağına göre telefonu kapının önündeki dolapta kalmış.",
       "bulunmaTarihi": "02.11.2026",
       "ilgiliSupheli": "Ebru Şen",
       "orijinalMi": true,
@@ -158,10 +158,10 @@
   ],
   "cozum": {
     "gercekSuclu": "Recep Turan",
-    "aciklama": "Bilgiyi soygunculara muhafız Recep Turan sızdırmıştır. Kamera, soyguncuların ATM önünde 08.52'den beri beklediğini gösterir; yani 07.30'da değişen yeni güzergâhı biliyorlardı. Bu bilgi yalnızca Ebru Şen'de, vardiya müdüründe ve 07.35'te bilgilendirilen araç ekibinde vardı.\n\nYiğit Kara bir aydır şirkette değildir ve yeni güzergâhı öğrenemezdi. Kaçış aracındaki parmak izi, aracın eskiden onun olmasından kalmıştır; araç satılmış ve galeriden çalınmıştır. Otopark önünde dolaşması ve tehditleri öfkesini gösterir, ama güzergâh bilgisine erişimini değil. Ebru Şen bütün sabah masasındadır, telefonuna dokunmamıştır. Adem Çınar borçludur ve teknisyene kapı kilidini sormuştur; bu, prosedürü bilen bir şoförün olağan merakıdır. Asıl önemlisi, telefonu prosedüre uygun olarak bölmede durmuş, hiç kullanılmamıştır.\n\nRecep Turan ise prosedürü çiğneyip telefonunu yanında tutmuş ve 07.41'de kayıtsız bir hatla görüşmüştür. Hastane raporu yaranın 30 santimetreden yakın bir atışla açıldığını söyler; oysa büfeci soyguncunun on metre uzaktan ateş ettiğini anlatır. Yani Recep'in yarası soygun sırasında değil, şüpheyi uzaklaştırmak için önceden ya da yakından ayarlanarak açılmıştır. Peşin alınan motosiklet de bu işten önceden pay aldığını düşündürür.",
+    "aciklama": "Bilgiyi soygunculara muhafız Recep Turan sızdırmıştır. Kamera, soyguncuların ATM önünde 08.52'den beri beklediğini gösterir; yani 07.30'da değişen yeni güzergâhı biliyorlardı. Bu bilgi yalnızca Ebru Şen'de, vardiya müdüründe ve 07.35'te bilgilendirilen araç ekibinde vardı. Vardiya müdürü 07.40'tan itibaren telefonu dışarıda bırakılmış bir toplantıdadır.\n\nYiğit Kara bir aydır şirkette değildir ve yeni güzergâhı öğrenemezdi. Kaçış aracındaki parmak izi, aracın eskiden onun olmasından kalmıştır; araç satılmış ve galeriden çalınmıştır. Otopark önünde dolaşması ve tehditleri öfkesini gösterir, ama güzergâh bilgisine erişimini değil. Ebru Şen bütün sabah masasındadır, telefonuna dokunmamıştır. Adem Çınar borçludur ve teknisyene kapı kilidini sormuştur; bu, prosedürü bilen bir şoförün olağan merakıdır. Asıl önemlisi, telefonu prosedüre uygun olarak bölmede durmuş, hiç kullanılmamıştır.\n\nRecep Turan ise prosedürü çiğneyip telefonunu yanında tutmuş ve 07.41'de kayıtsız bir hatla görüşmüştür. Hastane raporu yaranın 30 santimetreden yakın bir atışla açıldığını söyler; oysa büfeci soyguncunun on metre uzaktan ateş ettiğini anlatır. Yani Recep'in yarası soygun sırasında değil, şüpheyi uzaklaştırmak için önceden ya da yakından ayarlanarak açılmıştır. Peşin alınan motosiklet de bu işten önceden pay aldığını düşündürür.",
     "cozumYolu": [
       "ATM kamerasından soyguncuların yeni güzergâhı bildiğini çıkar: 08.52'den beri bekliyorlar.",
-      "Yeni güzergâhı kimlerin bildiğini sistem kaydından bul: Ebru Şen, vardiya müdürü ve 07.35'te bilgilendirilen Adem ile Recep.",
+      "Yeni güzergâhı kimlerin bildiğini sistem kaydından bul: Ebru Şen, vardiya müdürü (toplantıda, telefonu dışarıda) ve 07.35'te bilgilendirilen Adem ile Recep.",
       "Yiğit Kara'yı ele: güzergâhı bilemezdi; kaçış aracı satılmış ve çalınmış, parmak izi eski.",
       "Ebru'yu (kamera, telefon çekmecede) ve Adem'i (telefon 07.00–10.00 kullanılmamış) ele.",
       "Recep'in 07.41 görüşmesini ve yaranın yakın mesafeden açıldığını büfecinin ifadesiyle karşılaştır: yara sahnelenmiş. Suçlu Recep Turan."

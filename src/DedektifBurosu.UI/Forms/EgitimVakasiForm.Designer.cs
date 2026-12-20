@@ -41,6 +41,8 @@ partial class EgitimVakasiForm
         pnlOrta = new DevExpress.XtraEditors.PanelControl();
         btnOlay = new DevExpress.XtraEditors.SimpleButton();
         btnAc = new DevExpress.XtraEditors.SimpleButton();
+        btnDuzenle = new DevExpress.XtraEditors.SimpleButton();
+        btnSil = new DevExpress.XtraEditors.SimpleButton();
         btnKapat = new DevExpress.XtraEditors.SimpleButton();
         pnlAlt = new DevExpress.XtraEditors.PanelControl();
         ((System.ComponentModel.ISupportInitialize)pnlUst).BeginInit();
@@ -186,6 +188,24 @@ partial class EgitimVakasiForm
         btnOlay.Text = "Olay Anlatımı";
         btnOlay.Click += btnOlay_Click;
         // 
+        // btnDuzenle
+        // 
+        btnDuzenle.Location = new Point(182, 13);
+        btnDuzenle.Name = "btnDuzenle";
+        btnDuzenle.Size = new Size(100, 36);
+        btnDuzenle.TabIndex = 4;
+        btnDuzenle.Text = "Düzenle";
+        btnDuzenle.Click += btnDuzenle_Click;
+        // 
+        // btnSil
+        // 
+        btnSil.Location = new Point(292, 13);
+        btnSil.Name = "btnSil";
+        btnSil.Size = new Size(100, 36);
+        btnSil.TabIndex = 5;
+        btnSil.Text = "Sil";
+        btnSil.Click += btnSil_Click;
+        // 
         // btnAc
         // 
         btnAc.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -210,6 +230,8 @@ partial class EgitimVakasiForm
         // 
         pnlAlt.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
         pnlAlt.Controls.Add(btnOlay);
+        pnlAlt.Controls.Add(btnDuzenle);
+        pnlAlt.Controls.Add(btnSil);
         pnlAlt.Controls.Add(btnAc);
         pnlAlt.Controls.Add(btnKapat);
         pnlAlt.Dock = DockStyle.Bottom;
@@ -258,6 +280,8 @@ partial class EgitimVakasiForm
     private DevExpress.XtraEditors.PanelControl pnlOrta;
     private DevExpress.XtraEditors.SimpleButton btnOlay;
     private DevExpress.XtraEditors.SimpleButton btnAc;
+    private DevExpress.XtraEditors.SimpleButton btnDuzenle;
+    private DevExpress.XtraEditors.SimpleButton btnSil;
     private DevExpress.XtraEditors.SimpleButton btnKapat;
     private DevExpress.XtraEditors.PanelControl pnlAlt;
 }

@@ -1,5 +1,6 @@
 using DedektifBurosu.Business;
 using DedektifBurosu.Entities.Enums;
+using DedektifBurosu.Entities.Exceptions;
 using DedektifBurosu.Entities.Vakalar;
 using DedektifBurosu.UI.Modeller;
 using DedektifBurosu.UI.Yardimcilar;
@@ -70,6 +71,29 @@ public partial class EgitimVakasiForm : XtraForm
 
     private void btnAc_Click(object sender, EventArgs e) => Mesaj.Calistir(DenemeyiAc);
 
+    /// <summary>Henüz çözülmemiş denemeyi başka bir dedektife verir.</summary>
+    private void btnDuzenle_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
+    {
+        var satir = viewDeneme.SeciliSatir<DenemeSatiri>("dedektif");
+        var deneme = _buro.Vakalar.Getir(satir.Id);
+        if (!deneme.AcikMi)
+            throw new KapaliVakaException(deneme.Baslik, "düzenleme");
+
+        using var form = new VakaForm(_buro, deneme);
+        if (form.ShowDialog(this) == DialogResult.OK)
+            Yenile();
+    });
+
+    /// <summary>Yalnızca seçili dedektifin denemesini siler; diğer dedektiflerin kayıtları kalır.</summary>
+    private void btnSil_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
+    {
+        var satir = viewDeneme.SeciliSatir<DenemeSatiri>("dedektif");
+        if (!Mesaj.OnayAl($"{satir.Dedektif} adlı dedektifin bu vakadaki denemesi kalıcı olarak silinecek.\n\nDevam edilsin mi?"))
+            return;
+        _buro.Vakalar.Sil(satir.Id);
+        Yenile();
+    });
+
     private void btnOlay_Click(object sender, EventArgs e) =>
         Mesaj.Calistir(() => BulmacaGosterici.OlayAnlatiminiGoster(this, _denemeler[0]));
 
@@ -81,8 +105,14 @@ public partial class EgitimVakasiForm : XtraForm
 
     private void viewDeneme_KeyDown(object sender, KeyEventArgs e)
     {
-        if (e.KeyCode == Keys.Enter && viewDeneme.DataRowCount > 0)
-            Mesaj.Calistir(DenemeyiAc);
+        if (viewDeneme.DataRowCount == 0)
+            return;
+        switch (e.KeyCode)
+        {
+            case Keys.Enter: Mesaj.Calistir(DenemeyiAc); break;
+            case Keys.F2: btnDuzenle.PerformClick(); break;
+            case Keys.Delete: btnSil.PerformClick(); break;
+        }
     }
 
     private void viewDeneme_RowCellStyle(object sender, RowCellStyleEventArgs e)

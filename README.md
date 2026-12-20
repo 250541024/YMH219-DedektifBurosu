@@ -179,6 +179,8 @@ açıklaması) da varsa vaka, dedektiflerin pratik yapması için bir eğitim va
   her yükleme o dedektife ait ayrı bir kopyadır.
   Eğitim Vakaları listesinde her vaka tek satırdır (kaç dedektifin çözdüğü ve kaçının başarılı
   olduğu yazar); vaka açılınca çözen dedektifler, çözdükleri tarih ve sonuçları listelenir.
+  Bu pencereden bir dedektifin dosyası açılır, henüz çözülmemiş deneme başka bir dedektife
+  verilir ya da tek bir deneme silinir. Listeden silinen eğitim vakası bütün denemeleriyle gider.
 
 ## Veritabanı
 
