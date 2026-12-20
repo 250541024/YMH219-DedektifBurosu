@@ -254,7 +254,8 @@ public class Vaka : IVarlik, IRaporlanabilir
     /// Dedektif suçluyu seçerek vakayı kapatır. Vaka kapandıktan sonra değiştirilemez
     /// ve atanmış dedektifin kapattığı vaka sayısı bir artar.
     /// </summary>
-    public void Kapat(Supheli suclu, string? not = null)
+    /// <param name="kapanisTarihi">Boş bırakılırsa şu an; geçmişte kapanmış bir vaka kaydedilirken verilir.</param>
+    public void Kapat(Supheli suclu, string? not = null, DateTime? kapanisTarihi = null)
     {
         ArgumentNullException.ThrowIfNull(suclu);
         AcikOlmali("kapatma");
@@ -265,11 +266,16 @@ public class Vaka : IVarlik, IRaporlanabilir
 
         // Not, vaka değiştirilmeden önce doğrulanır; hata olursa vaka açık kalır.
         string? kapanisNotu = string.IsNullOrWhiteSpace(not) ? null : Dogrula.BosOlamaz(not, "Kapanış notu", 500);
+        DateTime tarih = kapanisTarihi ?? DateTime.Now;
+        if (tarih > DateTime.Now)
+            throw new GecersizVeriException("Kapanış tarihi", "Kapanış tarihi ileri bir tarih olamaz.");
+        if (tarih.Date < AcilisTarihi.Date)
+            throw new GecersizVeriException("Kapanış tarihi", "Vaka açılmadan kapatılamaz.");
 
         SucluSupheli = suclu;
         SucluSupheliId = suclu.Id;
         KapanisNotu = kapanisNotu;
-        KapanisTarihi = DateTime.Now;
+        KapanisTarihi = tarih;
         Durum = VakaDurumu.Kapali;
         // Eğitim vakası pratik amaçlıdır; dedektifin kapattığı gerçek vakalara sayılmaz.
         if (!BulmacaMi)

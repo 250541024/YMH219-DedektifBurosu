@@ -74,8 +74,8 @@ public class VakaServisi : ServisTabani
     });
 
     /// <summary>Suçluyu seçerek vakayı kapatır; dedektifin kapattığı vaka sayısı artar.</summary>
-    public void Kapat(int vakaId, int sucluSupheliId, string? not = null) =>
-        Degistir(vakaId, (_, vaka) => vaka.Kapat(SupheliBul(vaka, sucluSupheliId), not));
+    public void Kapat(int vakaId, int sucluSupheliId, string? not = null, DateTime? kapanisTarihi = null) =>
+        Degistir(vakaId, (_, vaka) => vaka.Kapat(SupheliBul(vaka, sucluSupheliId), not, kapanisTarihi));
 
     // ---------- Dosyadan vaka yükleme ----------
 

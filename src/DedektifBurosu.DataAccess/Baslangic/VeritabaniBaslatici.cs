@@ -8,7 +8,8 @@ namespace DedektifBurosu.DataAccess.Baslangic;
 /// </summary>
 public static class VeritabaniBaslatici
 {
-    public static void Baslat(DedektifBurosuDbContext db, bool demoVeriYukle = true)
+    /// <returns>Demo veri bu açılışta yüklendiyse true.</returns>
+    public static bool Baslat(DedektifBurosuDbContext db, bool demoVeriYukle = true)
     {
         string? klasor = Path.GetDirectoryName(db.Database.GetDbConnection().DataSource);
         if (!string.IsNullOrEmpty(klasor))
@@ -16,7 +17,10 @@ public static class VeritabaniBaslatici
 
         db.Database.Migrate();
 
-        if (demoVeriYukle && !db.Dedektifler.Any())
-            DemoVeri.Yukle(db);
+        if (!demoVeriYukle || db.Dedektifler.Any())
+            return false;
+
+        DemoVeri.Yukle(db);
+        return true;
     }
 }

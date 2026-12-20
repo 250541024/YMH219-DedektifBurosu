@@ -202,14 +202,15 @@ public partial class AnaForm : XtraForm
 
         string json = File.ReadAllText(dialog.FileName);
 
-        // Aynı vaka yanlışlıkla iki kez yüklenmesin; isteyen yine de yeni bir kopya yükleyebilir.
+        // Aynı büro vakası yanlışlıkla iki kez yüklenmesin; isteyen yine de yeni bir kopya yükleyebilir.
+        // Eğitim vakasını ise her dedektif ayrı ayrı çözer, o yüzden tekrar yüklenmesi olağandır.
         var dosya = VakaDosyasi.Oku(json);
+        bool egitim = dosya.Cozum is not null;
         string? baslik = dosya.Baslik?.Trim();
-        if (_buro.Vakalar.HepsiniGetir().Any(v => v.Baslik == baslik) &&
+        if (!egitim && _buro.Vakalar.HepsiniGetir().Any(v => v.Baslik == baslik) &&
             !Mesaj.OnayAl($"\"{baslik}\" vakası listede zaten var.\n\nYine de yeni bir kopyası yüklensin mi?"))
             return;
 
-        bool egitim = dosya.Cozum is not null;
         if ((egitim ? DedektifSor() : EkipSor()) is not int atananId)
             return;
 

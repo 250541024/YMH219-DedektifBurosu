@@ -313,11 +313,129 @@ public static class DemoVeri
             orijinalMi: false, imzaliMi: false), sahibininEsi);
         db.Vakalar.Add(soygun);
 
+        // ---------- 6) Beykoz'da Kaçırılan İş İnsanı (açık) ----------
+        var kacirma = new Vaka("Beykoz'da Kaçırılan İş İnsanı", VakaTuru.KayipKisi, bugun.AddDays(-5));
+        kacirma.EkipAta(kartal);
+        kacirma.OlayAnlatimi =
+            "Lojistik şirketi sahibi Haldun Akyol (58), pazartesi sabahı 07.18'de Beykoz'daki evinin önünde " +
+            "aracına binerken beyaz bir minibüse zorla bindirildi. Minibüsün plakasının sahte olduğu anlaşıldı. " +
+            "Aynı akşam aileye gönderilen mesajda 10 milyon lira fidye istendi ve Haldun Bey'in kalp ilacını " +
+            "düzenli almazsa \"fazla dayanamayacağı\" yazıldı. Bu ilacı aile ve evdeki çalışanlar dışında kimse bilmiyor.\n\n" +
+            "Haldun Bey'i her sabah şoförü Taner Bilgin götürürdü; ancak Taner o sabah yıllardır ilk kez izin " +
+            "almıştı. Oğlu Alp Akyol'un şirket hisselerini satmak istediği ve babasıyla bu yüzden kavgalı olduğu " +
+            "biliniyor. Eski ortağı Fehmi Durmaz ise Haldun Bey'e açtığı tazminat davasını geçen ay kaybetti.\n\n" +
+            "Haldun Bey'den hâlâ haber yok. Ekip, kaçıranların içeriden bilgi alıp almadığını bulmalı.";
+        var sofor = new Supheli("Taner", "Bilgin", 41,
+            "O sabah ilk kez izin aldı; kuzeninin galerisi var.", alibiVarMi: false)
+        {
+            Ifade = "Annem hastaydı, o yüzden izin aldım. Telefonumun şarjı bitmişti, sabah hastanedeydim. " +
+                    "Haldun Bey'e on yıldır hizmet ediyorum, ona kötülük edecek son kişi benim."
+        };
+        var ogul = new Supheli("Alp", "Akyol", 30,
+            "Kumar borçları var; babası hisselerini satmasına izin vermiyor.", alibiVarMi: true)
+        {
+            Ifade = "Babamla kavgalıydık ama o benim babam. O sabah Ankara'daydım, toplantıdaydım. " +
+                    "Fidyeyi ödemek için elimden geleni yapıyorum."
+        };
+        var eskiOrtak = new Supheli("Fehmi", "Durmaz", 60,
+            "Haldun Bey'e açtığı tazminat davasını kaybetti; mahkeme çıkışında onu tehdit etti.", alibiVarMi: false)
+        {
+            Ifade = "Kızgındım, mahkemede bağırdım, doğru. Ama ben adam kaçıracak biri değilim. O sabah " +
+                    "evdeydim, yalnız yaşıyorum."
+        };
+        kacirma.SupheliEkle(sofor);
+        kacirma.SupheliEkle(ogul);
+        kacirma.SupheliEkle(eskiOrtak);
+        kacirma.DelilEkle(new KameraKaydi(
+            "Komşu villanın kamerası; sahte plakalı minibüs 07.18'de evin önünde duruyor, iki kişi Haldun Bey'i araca itiyor.",
+            bugun.AddDays(-5), GoruntuKalitesi.Yuksek, "Komşu villa girişi"), null);
+        kacirma.DelilEkle(new Belge(
+            "Kiralama sözleşmesi; minibüs olaydan iki gün önce Taner Bilgin'in kuzeninin galerisinden kiralanmış.",
+            bugun.AddDays(-4), orijinalMi: true, imzaliMi: true), sofor);
+        kacirma.DelilEkle(new Belge(
+            "Operatör kaydı; şoförün telefonu 06.30 ile 09.00 arasında kapalı.", bugun.AddDays(-4),
+            orijinalMi: true, imzaliMi: false), sofor);
+        kacirma.DelilEkle(new Belge(
+            "Fidye mesajının çıktısı; Haldun Bey'in kalp ilacından söz ediliyor.", bugun.AddDays(-5),
+            orijinalMi: false, imzaliMi: false), ogul);
+        kacirma.DelilEkle(new Belge(
+            "Alp Akyol hakkında başlatılmış icra takibi.", bugun.AddDays(-3), orijinalMi: true, imzaliMi: true), ogul);
+        kacirma.DelilEkle(new TanikIfadesi(
+            "Adliye görevlisinin ifadesi.", bugun.AddDays(-3),
+            tanikAdi: "Sevim Oral",
+            ifade: "Duruşmadan çıkarken Fehmi Bey, Haldun Bey'in yakasına yapıştı ve \"Bunun hesabını " +
+                   "sana başka türlü sorarım\" dedi. Araya girip ayırdık.",
+            iliski: TanikIliskisi.Tanimiyor, gorusMesafesiMetre: 3), eskiOrtak);
+        db.Vakalar.Add(kacirma);
+
+        // ---------- 7) Ataşehir Şubesinde Zimmet (açık) ----------
+        var zimmet = new Vaka("Ataşehir Şubesinde Zimmet", VakaTuru.Dolandiricilik, bugun.AddDays(-8));
+        zimmet.EkipAta(anahtar);
+        zimmet.OlayAnlatimi =
+            "Kuzey Bankası Ataşehir Şubesi'nde, emekli müşterilerin hesaplarından on dört ay boyunca küçük " +
+            "tutarlarla toplam 4,2 milyon lira çekildiği ortaya çıktı. Para, şubede açılmış üç sahte hesaba " +
+            "aktarılıp oradan nakit olarak alınmış. Durumu, hesabında açık gören 81 yaşındaki bir müşterinin " +
+            "kızı fark etti.\n\n" +
+            "İşlemlerin çoğu gişe yetkilisi Merve Duru'nun kullanıcı adıyla yapılmış. Merve, şifresini işler " +
+            "yoğunken operasyon yetkilisi Serhat Oral'la paylaştığını söylüyor. Şube müdürü Hakan Sevinç " +
+            "işlemleri onaylayan son kişi; bilgi işlem sorumlusu Cansu Bilen ise sistem kayıtlarına erişebiliyor.\n\n" +
+            "Ekip, parayı kimin çektiğini ve izleri kimin örttüğünü bulmalı.";
+        var gise = new Supheli("Merve", "Duru", 27,
+            "İşlemlerin çoğu onun kullanıcı adıyla yapılmış.", alibiVarMi: false)
+        {
+            Ifade = "Şifremi Serhat'la paylaştım, büyük hataydı. Ama ben tek kuruş almadım. İşlemlerin bir " +
+                    "kısmı ben izindeyken yapılmış, bunu kayıtlarda görebilirsiniz."
+        };
+        var operasyon = new Supheli("Serhat", "Oral", 35,
+            "Merve'nin şifresini biliyor; son bir yılda pahalı bir araba aldı.", alibiVarMi: false)
+        {
+            Ifade = "Merve'nin şifresini bir iki kez kullandım, o kadar. Arabayı babamın mirasıyla aldım. " +
+                    "Hesapları açan ben değilim."
+        };
+        var subeMuduru = new Supheli("Hakan", "Sevinç", 48,
+            "İşlemleri onaylayan son kişi; şube hedeflerini tutturmak için baskı altında.", alibiVarMi: false)
+        {
+            Ifade = "Günde yüzlerce işlem onaylıyorum, küçük tutarlara tek tek bakmak mümkün değil. " +
+                    "Benim imzam her işlemde var ama bu benim yaptığım anlamına gelmez."
+        };
+        var bilgiIslem = new Supheli("Cansu", "Bilen", 31,
+            "Sistem kayıtlarına erişebiliyor; bazı kayıtların silindiği görüldü.", alibiVarMi: false)
+        {
+            Ifade = "Kayıtlar otomatik temizlikte silinmiş olabilir, bunu raporladım. Benim müşteri " +
+                    "hesaplarına erişimim yok."
+        };
+        zimmet.SupheliEkle(gise);
+        zimmet.SupheliEkle(operasyon);
+        zimmet.SupheliEkle(subeMuduru);
+        zimmet.SupheliEkle(bilgiIslem);
+        zimmet.DelilEkle(new Belge(
+            "İşlem kayıtları; çekimlerin 212'si Merve Duru'nun kullanıcı adıyla yapılmış.", bugun.AddDays(-7),
+            orijinalMi: true, imzaliMi: false), gise);
+        zimmet.DelilEkle(new Belge(
+            "İzin çizelgesi; çekimlerin 38'i Merve Duru izindeyken yapılmış.", bugun.AddDays(-6),
+            orijinalMi: true, imzaliMi: true), gise);
+        zimmet.DelilEkle(new Belge(
+            "Araç satış sözleşmesi; Serhat Oral 2,1 milyon liralık aracı peşin ödemiş.", bugun.AddDays(-6),
+            orijinalMi: false, imzaliMi: true), operasyon);
+        zimmet.DelilEkle(new KameraKaydi(
+            "Gişe kamerası; Serhat Oral, Merve'nin izinli olduğu bir günde onun bilgisayarında çalışıyor.",
+            bugun.AddDays(-5), GoruntuKalitesi.Orta, "Şube gişe alanı"), operasyon);
+        zimmet.DelilEkle(new Belge(
+            "Sistem raporu; üç sahte hesabın açılış kayıtları bilgi işlemin yönetici hesabıyla silinmiş.",
+            bugun.AddDays(-4), orijinalMi: true, imzaliMi: true), bilgiIslem);
+        zimmet.DelilEkle(new TanikIfadesi(
+            "Emekli müşterinin kızının ifadesi.", bugun.AddDays(-7),
+            tanikAdi: "Figen Aral",
+            ifade: "Annemin hesabındaki eksikliği sorduğumda müdür bey \"Sistem hatası, düzeltiriz\" dedi ve " +
+                   "kimseye söylememizi istedi. İki hafta bekletti.",
+            iliski: TanikIliskisi.Tanimiyor, gorusMesafesiMetre: 1), subeMuduru);
+        db.Vakalar.Add(zimmet);
+
         // Şüpheliler veritabanına yazılmadan suçlu seçilemez (Vaka ↔ Şüpheli döngüsü).
         db.SaveChanges();
 
-        fatura.Kapat(tedarikci, "Faturaların sahte olduğu banka kayıtlarıyla doğrulandı.");
-        soygun.Kapat(teknisyen, "Çalınan altınların bir kısmı teknisyenin kiraladığı depoda bulundu.");
+        fatura.Kapat(tedarikci, "Faturaların sahte olduğu banka kayıtlarıyla doğrulandı.", bugun.AddDays(-12).AddHours(16));
+        soygun.Kapat(teknisyen, "Çalınan altınların bir kısmı teknisyenin kiraladığı depoda bulundu.", bugun.AddDays(-22).AddHours(11));
         db.SaveChanges();
     }
 

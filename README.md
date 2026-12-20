@@ -162,7 +162,8 @@ yüzdelerini hesaplar; Vaka Asistanı dosyayı inceleyip her şüpheliye kendi t
 ve gerekçesini verir; sorgu odasında şüpheliler sorgulanabilir. Bunlar tahmindir; suçluyu
 seçip vakayı kapatmak dedektife aittir.
 
-**Eğitim vakası** (`egitim/` klasöründeki üç örnek: müze hırsızlığı, sahte fatura dolandırıcılığı ve tiyatro sabotajı): Dosyada `cozum` bölümü (gerçek suçlu ve
+**Eğitim vakası** (`egitim/` klasöründeki dokuz örnek: zehirlenme ve otel cinayeti, kundaklama,
+zırhlı araç soygunu, şantaj, kaybolan gazeteci, müze hırsızlığı, sahte fatura ve tiyatro sabotajı): Dosyada `cozum` bölümü (gerçek suçlu ve
 açıklaması) da varsa vaka, dedektiflerin pratik yapması için bir eğitim vakası olur.
 
 - Vaka açıkken şüphe yüzdeleri ve delil puanları gizlenir; şüpheli ve delil listesi
@@ -174,13 +175,17 @@ açıklaması) da varsa vaka, dedektiflerin pratik yapması için bir eğitim va
 - Vaka Asistanı gizli çözümü bilmez. **Tahmin Et** butonuyla dosyayı kendisi inceler, her
   şüpheliye bir suçluluk yüzdesi verir ve nedenini açıklar.
 - Dedektif **Suçluyu Seç** ile kararını verince sonuç (doğru/yanlış) ve adım adım çözüm açıklanır.
+- Aynı eğitim vakasını birden çok dedektif, farklı zamanlarda ve her biri tek başına çözebilir;
+  her yükleme o dedektife ait ayrı bir kopyadır.
 
 ## Veritabanı
 
 SQLite veritabanı Entity Framework Core ile kod üzerinden (code-first) oluşturulur.
 Dosya repoda değil, `%LOCALAPPDATA%\YMH219-DedektifBurosu\dedektif-burosu.db` konumunda
 tutulur. Uygulama ilk açıldığında tablolar migration ile kurulur ve veritabanı boşsa
-hazır demo veri (ör. "Kayıp Tablo Vakası") yüklenir.
+hazır demo veri yüklenir: beş ekip, her ekibin üzerinde çalıştığı açık bir büro vakası, iki
+çözülmüş büro vakası ve eğitim geçmişi (her stajyer birkaç eğitim vakası çözmüş, diğer
+dedektiflerin çoğu da birer tane; kimi doğru, kimi yanlış).
 
 ```mermaid
 erDiagram

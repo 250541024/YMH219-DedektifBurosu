@@ -1,0 +1,170 @@
+{
+  "baslik": "Esenyurt Zırhlı Araç Soygunu",
+  "tur": "Hırsızlık",
+  "acilisTarihi": "02.11.2026",
+  "olayAnlatimi": "1 Kasım sabahı 09.05'te Kalkan Güvenlik'e ait zırhlı para nakil aracı, Esenyurt'ta bir alışveriş merkezinin önündeki ATM'lere para yüklerken iki maskeli kişinin silahlı saldırısına uğradı. Soyguncular 6 milyon lira değerindeki para kasetlerini alıp bekleyen bir otomobille kaçtı. Aracın muhafızı Recep Turan bacağından vurularak yaralandı, şoför Adem Çınar araçtan inmedi.\n\nAracın güzergâhı her sabah son anda belirleniyor. O sabah 07.30'da operasyon planlamacısı Ebru Şen, yol çalışması nedeniyle güzergâhı değiştirdi ve Esenyurt durağını sıranın başına aldı. Yeni güzergâh 07.35'te ekibe bildirildi. Prosedüre göre ekip, görev boyunca kişisel telefonlarını aracın kilitli bölmesinde tutmak zorunda.\n\nSoyguncuların ATM önünde araçtan önce beklemeye başladığı görüldü; yani yeni güzergâhı biliyorlardı. Kaçış aracı iki saat sonra Hadımköy'de yanmış halde bulundu. Bir ay önce prosedür ihlali yüzünden işten çıkarılan eski muhafız Yiğit Kara da şirketin çalışma düzenini çok iyi biliyor.\n\nBilgiyi soygunculara kimin sızdırdığını bulun.",
+  "supheliler": [
+    {
+      "ad": "Adem",
+      "soyad": "Çınar",
+      "yas": 46,
+      "motivasyon": "Ağır borçları var, maaşına haciz konmuş.",
+      "alibiVar": false,
+      "ifade": "Prosedür neyse onu yaptım, saldırı olunca aracı kilitleyip içeride kaldım. Telefonum sabahtan beri bölmedeydi. Borcum var ama yirmi yıldır bu işi yapıyorum, bir kuruşa el sürmedim."
+    },
+    {
+      "ad": "Recep",
+      "soyad": "Turan",
+      "yas": 38,
+      "motivasyon": "Son aylarda pahalı bir motosiklet aldığı görülmüş.",
+      "alibiVar": false,
+      "ifade": "Kasetleri taşırken iki kişi koşarak geldi, biri uzaktan ateş etti ve bacağımdan vuruldum. Yere düştüm, kasetleri aldılar. Telefonum bölmedeydi, kimseyle konuşmadım."
+    },
+    {
+      "ad": "Ebru",
+      "soyad": "Şen",
+      "yas": 33,
+      "motivasyon": "Güzergâhı o sabah değiştiren kişi; şirketin yeni prim sisteminden şikâyetçiydi.",
+      "alibiVar": true,
+      "ifade": "Güzergâhı yol çalışması yüzünden değiştirdim, belediyenin bildirimi dosyada var. 07.30'dan öğlene kadar operasyon masamdaydım, odada üç kişi daha vardı."
+    },
+    {
+      "ad": "Yiğit",
+      "soyad": "Kara",
+      "yas": 29,
+      "motivasyon": "Bir ay önce işten çıkarıldı; şirkete kin besliyor ve prosedürleri biliyor.",
+      "alibiVar": false,
+      "ifade": "İşten çıkarıldım diye beni suçluyorsunuz. Yeni güzergâhı nereden bileyim, şirketle bir ilişkim kalmadı. O sabah evdeydim, yalnızdım."
+    }
+  ],
+  "deliller": [
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "ATM kamerası: Maskeli iki kişi 08.52'den beri ATM önündeki otomobilin içinde bekliyor. Zırhlı araç 09.04'te geliyor; soyguncular bir dakika sonra araçtan inip saldırıyor.",
+      "bulunmaTarihi": "02.11.2026",
+      "ilgiliSupheli": null,
+      "kameraKonumu": "AVM ATM alanı",
+      "kalite": "Yüksek"
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Operasyon sistemi kaydı: Güzergâh 07.30'da Ebru Şen'in kullanıcısıyla değiştirilmiş; 07.35'te yalnızca araç ekibine (Adem Çınar, Recep Turan) ve vardiya müdürüne bildirilmiş. Belediyenin yol çalışması bildirimi ekte.",
+      "bulunmaTarihi": "02.11.2026",
+      "ilgiliSupheli": "Ebru Şen",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "Operasyon odası kamerası: Ebru Şen 07.25–12.00 arasında masasında; kişisel telefonu masanın çekmecesinde ve hiç çıkarılmıyor.",
+      "bulunmaTarihi": "03.11.2026",
+      "ilgiliSupheli": "Ebru Şen",
+      "kameraKonumu": "Operasyon odası",
+      "kalite": "Yüksek"
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Adem Çınar hakkında icra dairesinin maaş haczi yazısı.",
+      "bulunmaTarihi": "03.11.2026",
+      "ilgiliSupheli": "Adem Çınar",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Adem Çınar'ın telefon kaydı: Telefon 07.00–10.00 arasında hiç kullanılmamış; baz bilgisi telefonun sabahtan beri araçta olduğunu gösteriyor.",
+      "bulunmaTarihi": "03.11.2026",
+      "ilgiliSupheli": "Adem Çınar",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Recep Turan'ın telefon kaydı: Telefon 07.41'de, kimin adına kayıtlı olmayan bir hatla 40 saniye görüşmüş. Görüşme sırasında telefon şirket otoparkında, araç yükleme alanında.",
+      "bulunmaTarihi": "03.11.2026",
+      "ilgiliSupheli": "Recep Turan",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Hastane raporu: Recep Turan'ın bacağındaki yarada barut yanığı ve is izi var; atış 30 santimetreden daha yakın mesafeden yapılmış. Kemik ve ana damar zarar görmemiş.",
+      "bulunmaTarihi": "02.11.2026",
+      "ilgiliSupheli": "Recep Turan",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "ATM yanındaki büfenin sahibi Cemal Yurt'un ifadesi.",
+      "bulunmaTarihi": "02.11.2026",
+      "ilgiliSupheli": null,
+      "tanikAdi": "Cemal Yurt",
+      "iliski": "Tanımıyor",
+      "gorusMesafesiMetre": 8,
+      "ifade": "Soygunculardan biri muhafıza on metre kadar uzaktan ateş etti, hiç yaklaşmadı. Muhafız kasetleri yere bırakıp yere çömeldi, öbürü gelip kasetleri aldı. Silah sesi bir kere duyuldu."
+    },
+    {
+      "tur": "Parmak İzi",
+      "aciklama": "Hadımköy'de yanmış halde bulunan kaçış aracının yan aynasında Yiğit Kara'nın kısmi parmak izi.",
+      "bulunmaTarihi": "03.11.2026",
+      "ilgiliSupheli": "Yiğit Kara",
+      "netlikYuzdesi": 76
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Noter satış sözleşmesi: Kaçış aracı Yiğit Kara'nın eski otomobili; 9 Ekim'de bir galeriye satılmış, 28 Ekim'de galeriden çalındığı bildirilmiş.",
+      "bulunmaTarihi": "04.11.2026",
+      "ilgiliSupheli": "Yiğit Kara",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Yiğit Kara'nın eski iş arkadaşı Tuncay Ekin'in ifadesi.",
+      "bulunmaTarihi": "04.11.2026",
+      "ilgiliSupheli": "Yiğit Kara",
+      "tanikAdi": "Tuncay Ekin",
+      "iliski": "Arkadaş",
+      "gorusMesafesiMetre": 3,
+      "ifade": "Yiğit işten atıldığı gün 'Bu şirkete ödetirim' diye bağırdı. Aracın sabah nasıl yüklendiğini en iyi bilenlerden biridir."
+    },
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "Şirket otoparkı giriş kamerası: Yiğit Kara soygundan iki gün önce, 30 Ekim sabahı otoparkın önünde yaklaşık yirmi dakika dolaşıyor, sonra yürüyerek uzaklaşıyor.",
+      "bulunmaTarihi": "04.11.2026",
+      "ilgiliSupheli": "Yiğit Kara",
+      "kameraKonumu": "Şirket otoparkı girişi",
+      "kalite": "Orta"
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Aracın bakım teknisyeni Oğuz Sarp'ın ifadesi.",
+      "bulunmaTarihi": "04.11.2026",
+      "ilgiliSupheli": "Adem Çınar",
+      "tanikAdi": "Oğuz Sarp",
+      "iliski": "Arkadaş",
+      "gorusMesafesiMetre": 2,
+      "ifade": "Soygundan bir gün önce Adem Usta bana aracın arka kapı kilidinin dışarıdan zorla açılıp açılamayacağını sordu. O zaman tuhafıma gitmişti."
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Galeri kaydı: Recep Turan iki hafta önce 900 bin liralık bir motosikleti peşin ödeyerek satın almış.",
+      "bulunmaTarihi": "04.11.2026",
+      "ilgiliSupheli": "Recep Turan",
+      "orijinalMi": true,
+      "imzaliMi": true
+    }
+  ],
+  "cozum": {
+    "gercekSuclu": "Recep Turan",
+    "aciklama": "Bilgiyi soygunculara muhafız Recep Turan sızdırmıştır. Kamera, soyguncuların ATM önünde 08.52'den beri beklediğini gösterir; yani 07.30'da değişen yeni güzergâhı biliyorlardı. Bu bilgi yalnızca Ebru Şen'de, vardiya müdüründe ve 07.35'te bilgilendirilen araç ekibinde vardı.\n\nYiğit Kara bir aydır şirkette değildir ve yeni güzergâhı öğrenemezdi. Kaçış aracındaki parmak izi, aracın eskiden onun olmasından kalmıştır; araç satılmış ve galeriden çalınmıştır. Otopark önünde dolaşması ve tehditleri öfkesini gösterir, ama güzergâh bilgisine erişimini değil. Ebru Şen bütün sabah masasındadır, telefonuna dokunmamıştır. Adem Çınar borçludur ve teknisyene kapı kilidini sormuştur; bu, prosedürü bilen bir şoförün olağan merakıdır. Asıl önemlisi, telefonu prosedüre uygun olarak bölmede durmuş, hiç kullanılmamıştır.\n\nRecep Turan ise prosedürü çiğneyip telefonunu yanında tutmuş ve 07.41'de kayıtsız bir hatla görüşmüştür. Hastane raporu yaranın 30 santimetreden yakın bir atışla açıldığını söyler; oysa büfeci soyguncunun on metre uzaktan ateş ettiğini anlatır. Yani Recep'in yarası soygun sırasında değil, şüpheyi uzaklaştırmak için önceden ya da yakından ayarlanarak açılmıştır. Peşin alınan motosiklet de bu işten önceden pay aldığını düşündürür.",
+    "cozumYolu": [
+      "ATM kamerasından soyguncuların yeni güzergâhı bildiğini çıkar: 08.52'den beri bekliyorlar.",
+      "Yeni güzergâhı kimlerin bildiğini sistem kaydından bul: Ebru Şen, vardiya müdürü ve 07.35'te bilgilendirilen Adem ile Recep.",
+      "Yiğit Kara'yı ele: güzergâhı bilemezdi; kaçış aracı satılmış ve çalınmış, parmak izi eski.",
+      "Ebru'yu (kamera, telefon çekmecede) ve Adem'i (telefon 07.00–10.00 kullanılmamış) ele.",
+      "Recep'in 07.41 görüşmesini ve yaranın yakın mesafeden açıldığını büfecinin ifadesiyle karşılaştır: yara sahnelenmiş. Suçlu Recep Turan."
+    ]
+  }
+}

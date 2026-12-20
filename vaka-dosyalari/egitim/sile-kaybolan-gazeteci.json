@@ -1,0 +1,152 @@
+{
+  "baslik": "Şile'de Kaybolan Gazeteci",
+  "tur": "Kayıp Kişi",
+  "acilisTarihi": "27.10.2026",
+  "olayAnlatimi": "Araştırmacı gazeteci Selma Uysal (36), 24 Ekim akşamı Şile'de kayboldu. Selma aylardır Şile'deki taş ocaklarına verilen kaçak ruhsatları araştırıyordu ve haberini 28 Ekim'de yayımlamaya hazırlanıyordu. Aracı ertesi sabah Şile yolundaki bir dinlenme tesisinin otoparkında, kapıları kilitli halde bulundu.\n\nDört gün süren aramanın ardından Selma, 28 Ekim sabahı Akın Taş Ocağı'nın kullanılmayan alet deposunda, elleri bağlı ama sağ olarak bulundu. Depoya götürülürken gözleri bağlı olduğu için kendisini kaçıranın yüzünü görmedi; yalnızca adamın arabasında sürekli telsiz cızırtısı olduğunu hatırlıyor. Haberin bütün notları ve dizüstü bilgisayarı kayıp.\n\nSelma'nın kaybolmadan önceki son telefon görüşmesi 18.40'ta yapıldı. Bu görüşmede, kendisine belge vereceğini söyleyen gizli bir kaynakla 19.30'da dinlenme tesisinde buluşmak üzere sözleşti. Haberde taş ocağı sahibi Rüştü Akın'ın yanı sıra ruhsatlara onay veren belediye imar müdürü Sinan Kara'nın da adı geçiyordu. Selma'nın eski sevgilisi fotoğrafçı Can Ertem ise ayrılıktan sonra ona tehdit mesajları göndermişti.\n\nSelma'yı kimin kaçırıp depoya kapattığını bulun.",
+  "supheliler": [
+    {
+      "ad": "Rüştü",
+      "soyad": "Akın",
+      "yas": 61,
+      "motivasyon": "Haber yayımlanırsa taş ocağının ruhsatı iptal edilecekti.",
+      "alibiVar": true,
+      "ifade": "24 Ekim'de Ankara'daydım, bakanlıkta toplantım vardı, iki gün orada kaldım. Ocağın eski deposunu yıllardır kullanmıyoruz. Gazeteciyle mahkemede hesaplaşırdım, adam kaçırmakla değil."
+    },
+    {
+      "ad": "Hamit",
+      "soyad": "Yel",
+      "yas": 44,
+      "motivasyon": "Taş ocağının ustabaşı; eski deponun anahtarı onda.",
+      "alibiVar": false,
+      "ifade": "Deponun anahtarı bende, doğru, ama yaz başından beri o depoya girmedim. 24 Ekim akşamı ocakta tek başıma nöbetteydim. Kilidi açmaya çalıştığımda anahtarım uymadı, kilidi biri değiştirmiş."
+    },
+    {
+      "ad": "Can",
+      "soyad": "Ertem",
+      "yas": 38,
+      "motivasyon": "Selma'nın eski sevgilisi; ayrılıktan sonra ona tehdit mesajları gönderdi.",
+      "alibiVar": false,
+      "ifade": "Mesajları kızgınlıkla yazdım, çok pişmanım. O akşam Kadıköy'de bir düğünde fotoğraf çekiyordum, 18.00'den gece 02.00'ye kadar oradaydım. Yüzlerce kişi gördü."
+    },
+    {
+      "ad": "Sinan",
+      "soyad": "Kara",
+      "yas": 49,
+      "motivasyon": "Kaçak ruhsatları onaylayan belediye imar müdürü; haberde adı geçiyordu.",
+      "alibiVar": false,
+      "ifade": "Ruhsatlar mevzuata uygun verildi. 24 Ekim akşamı evdeydim, ailemle yemek yedik. Selma Hanım'la hiç görüşmedim, kaynağı da ben değilim."
+    }
+  ],
+  "deliller": [
+    {
+      "tur": "Belge",
+      "aciklama": "Selma'nın telefon kaydı: 18.40'ta kayıtsız bir hatla 3 dakika görüşmüş. Bu hat önceki üç hafta boyunca mesai saatlerinde hep Şile Belediyesi binasının baz istasyonuna bağlanmış.",
+      "bulunmaTarihi": "28.10.2026",
+      "ilgiliSupheli": null,
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "Dinlenme tesisi kamerası: Selma 19.32'de beyaz bir pikaba biniyor. Plaka okunmuyor; pikabın kapısında yarısı görünen bir kurum logosu ve tavanında telsiz anteni var.",
+      "bulunmaTarihi": "28.10.2026",
+      "ilgiliSupheli": null,
+      "kameraKonumu": "Dinlenme tesisi otoparkı",
+      "kalite": "Düşük"
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Hırdavatçı satış defteri: 23 Ekim'de bir asma kilit ile zincir satılmış; ödeme Şile Belediyesi İmar Müdürlüğü'nün kurumsal kartıyla yapılmış, fişi alan kişi imzalamış.",
+      "bulunmaTarihi": "29.10.2026",
+      "ilgiliSupheli": "Sinan Kara",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Belediye araç takip kaydı: İmar müdürlüğüne zimmetli, telsizli beyaz pikap 24 Ekim'de 19.20–21.10 arasında Şile yolu ve Akın Taş Ocağı çevresinde. Aracın akşam teslim tutanağında Sinan Kara'nın imzası var.",
+      "bulunmaTarihi": "30.10.2026",
+      "ilgiliSupheli": "Sinan Kara",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Parmak İzi",
+      "aciklama": "Deponun kesilmiş eski kilidinde Hamit Yel'in parmak izleri.",
+      "bulunmaTarihi": "28.10.2026",
+      "ilgiliSupheli": "Hamit Yel",
+      "netlikYuzdesi": 93
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Taş ocağının gece bekçisi Rıfat Sönmez'in ifadesi.",
+      "bulunmaTarihi": "29.10.2026",
+      "ilgiliSupheli": "Hamit Yel",
+      "tanikAdi": "Rıfat Sönmez",
+      "iliski": "Arkadaş",
+      "gorusMesafesiMetre": 30,
+      "ifade": "25 Ekim gecesi 21.00 civarı Hamit Usta'yı eski deponun oraya el feneriyle giderken gördüm. Bir süre kapının önünde uğraştı, sonra söylenerek geri döndü."
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Deponun yeni kilidinin incelemesi: Kilit 23 Ekim'de satılan modelle aynı seri numarasında; Hamit Yel'in anahtarı bu kilide uymuyor.",
+      "bulunmaTarihi": "29.10.2026",
+      "ilgiliSupheli": "Hamit Yel",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Can Ertem'in Selma'ya Eylül'de gönderdiği mesajlar: 'Beni bırakmanın bedelini ödeyeceksin.'",
+      "bulunmaTarihi": "28.10.2026",
+      "ilgiliSupheli": "Can Ertem",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "Selma'nın evinin karşısındaki apartman kamerası: Can Ertem'in arabası 24 Ekim 15.10'da sokağa giriyor, 15.25'te çıkıyor.",
+      "bulunmaTarihi": "28.10.2026",
+      "ilgiliSupheli": "Can Ertem",
+      "kameraKonumu": "Selma'nın sokağı",
+      "kalite": "Orta"
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Düğün fotoğraflarının dosya bilgileri ve salon kaydı: Can Ertem'in fotoğraf makinesiyle 24 Ekim 18.05–01.50 arasında 1.200'den fazla kare çekilmiş; salon Kadıköy'de.",
+      "bulunmaTarihi": "29.10.2026",
+      "ilgiliSupheli": "Can Ertem",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Ankara'daki otelin konaklama kaydı ve bakanlık toplantı tutanağı: Rüştü Akın 24–26 Ekim arası Ankara'da; 24 Ekim akşamı 20.00'deki yemekli toplantıda imzası var.",
+      "bulunmaTarihi": "29.10.2026",
+      "ilgiliSupheli": "Rüştü Akın",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Taş ocağı işçisi Nihat Er'in ifadesi.",
+      "bulunmaTarihi": "30.10.2026",
+      "ilgiliSupheli": "Rüştü Akın",
+      "tanikAdi": "Nihat Er",
+      "iliski": "Arkadaş",
+      "gorusMesafesiMetre": 4,
+      "ifade": "Rüştü Bey o gazeteciden çok korkuyordu. Geçen ay 'Bu kadın susmazsa her şey biter' dediğini duydum."
+    }
+  ],
+  "cozum": {
+    "gercekSuclu": "Sinan Kara",
+    "aciklama": "Selma Uysal'ı belediye imar müdürü Sinan Kara kaçırmıştır. Selma 18.40'ta gizli kaynağıyla görüşmüştür; bu hat önceki haftalarda mesai saatlerinde hep belediye binasından sinyal vermiştir. Yani 'kaynak' belediyede çalışan biridir. Selma 19.32'de tavanında telsiz anteni olan, kapısında kurum logosu bulunan beyaz bir pikaba binmiştir; Selma'nın hatırladığı telsiz cızırtısı da bununla uyuşur. Belediyenin araç takip kaydı, imar müdürlüğünün telsizli pikabının o akşam Şile yolunda ve taş ocağı çevresinde olduğunu, aracın teslim tutanağını Sinan Kara'nın imzaladığını gösterir.\n\nDepodaki kilit bir gün önce değiştirilmiştir. Yeni kilit 23 Ekim'de imar müdürlüğünün kurumsal kartıyla alınmıştır. Hamit Yel'in eski kilitteki parmak izleri olağandır ve anahtarı yeni kilide uymaz. Rüştü Akın'ın güçlü bir sebebi vardır ama o akşam Ankara'dadır. Can Ertem'in tehditleri ve öğleden sonra Selma'nın sokağına gelmesi yanıltıcıdır; 18.05'ten itibaren Kadıköy'deki düğünde fotoğraf çekmektedir.",
+    "cozumYolu": [
+      "Son görüşmedeki hattın belediye binasından sinyal verdiğini fark et: 'gizli kaynak' belediyeden biri.",
+      "Tesisteki kamerada telsiz antenli, kurum logolu pikabı Selma'nın hatırladığı telsiz sesiyle eşleştir; araç takip kaydı pikabı Sinan Kara'ya bağlıyor.",
+      "Depo kilidinin değiştirildiğini ve yeni kilidin imar müdürlüğünün kurumsal kartıyla alındığını gör. Hamit Yel'in izleri eski kilitte, anahtarı yenisine uymuyor.",
+      "Rüştü Akın'ı Ankara kayıtlarıyla, Can Ertem'i düğün fotoğraflarının saatleriyle ele.",
+      "Bulguları birleştir: kaynak, araç ve kilit aynı kişiyi gösteriyor. Suçlu Sinan Kara."
+    ]
+  }
+}

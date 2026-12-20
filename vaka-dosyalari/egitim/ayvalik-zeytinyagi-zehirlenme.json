@@ -1,0 +1,169 @@
+{
+  "baslik": "Ayvalık Zeytinyağı Fabrikasında Zehirlenme",
+  "tur": "Cinayet",
+  "acilisTarihi": "14.10.2026",
+  "olayAnlatimi": "Ayvalık'taki Gürsoy Zeytinyağı Fabrikası'nın sahibi Necati Gürsoy (63), 13 Ekim Pazartesi sabahı 09.10'da haftalık yönetim toplantısında fenalaşarak yere yığıldı ve hastaneye kaldırılırken hayatını kaybetti. Ön otopsi, ölümün organik fosfatlı bir zirai zehirden kaynaklandığını gösterdi. Zehir, Necati Bey'in her sabah kendi çelik termosundan içtiği çayda bulundu.\n\nSekreter Nurcan Aksoy termosu her akşam yıkayıp fabrika mutfağındaki rafa bırakıyor, sabah 08.15'te de mutfaktaki semaverden doldurup Necati Bey'in masasına koyuyor. Aynı semaverden o sabah on iki çalışan çay içti ve kimse rahatsızlanmadı. Necati Bey 08.55'te odasına gelip termosu alarak toplantı salonuna geçti; toplantıda çayı kendisinden başka kimse içmedi.\n\nFabrikada iki tür zirai ilaç bulunuyor: bahçe ekibinin depoda tuttuğu seyreltilmiş tarla ilacı ve kalite laboratuvarında analiz için saklanan saf, yoğun numune. Laboratuvarın kapısı kartlı kilitle açılıyor; kartı laboratuvar şefi Dr. Aslı Kaner ile şirket ortağı Volkan Tezcan taşıyor.\n\nNecati Bey'in mirası eşi Hülya Gürsoy'a kalıyor. Damadı ve ortağı Volkan Tezcan fabrikayı büyük bir zincire satmak istiyor, Necati Bey ise buna karşı çıkıyordu. Bahçe ustabaşı İsmail Baran geçen hafta işten çıkarılacağını öğrenmişti. Dr. Aslı Kaner ise kalite raporları yüzünden Necati Bey'le sık sık tartışıyordu.\n\nZehrin termosa ne zaman ve kim tarafından konduğunu bulun.",
+  "supheliler": [
+    {
+      "ad": "Hülya",
+      "soyad": "Gürsoy",
+      "yas": 58,
+      "motivasyon": "Kocasının mirasının tek varisi; evlilikleri son yıllarda soğumuştu.",
+      "alibiVar": false,
+      "ifade": "Pazartesi sabahı 08.20'de imzalatmam gereken banka evraklarını getirdim. Odaya girmedim bile, kapıda Nurcan'a bırakıp çıktım. Pazar günü bütün gün kız kardeşimle İzmir'deydim, gece yarısı döndüm. Kocamla aramız iyi değildi ama otuz beş yıllık eşimdi."
+    },
+    {
+      "ad": "Volkan",
+      "soyad": "Tezcan",
+      "yas": 39,
+      "motivasyon": "Fabrikayı satmak istiyordu, Necati Bey izin vermiyordu. Yüklü kredi borcu var.",
+      "alibiVar": false,
+      "ifade": "Pazartesi 08.30'dan itibaren bankadaydım, kredi görüşmesi yapıyordum. Pazar akşamı laboratuvara uğradım, doğru; satış dosyası için numunelerin fotoğrafını çektim ve çıktım. Kayınpederimi neden öldüreyim?"
+    },
+    {
+      "ad": "İsmail",
+      "soyad": "Baran",
+      "yas": 52,
+      "motivasyon": "Gelecek ay işten çıkarılacağını öğrenmişti; Necati Bey'e öfkeliydi.",
+      "alibiVar": false,
+      "ifade": "Sabah 07.00'den beri zeytinlikteydim, ağaçları ilaçlıyorduk. İlaç şişesinde benim izimin olması çok normal, her gün onu ben kullanıyorum. Necati Bey'e kızgındım ama ben adam öldürmem."
+    },
+    {
+      "ad": "Aslı",
+      "soyad": "Kaner",
+      "yas": 44,
+      "motivasyon": "Kalite raporları yüzünden Necati Bey'le sürekli tartışıyordu; işten atılmakla tehdit edilmişti.",
+      "alibiVar": true,
+      "ifade": "Pazartesi sabahı 08.00'den 09.30'a kadar denetçilerle depo sayımındaydım, herkes gördü. Laboratuvardaki numune şişesini en son cuma günü mühürledim. Pazar akşamı kısa bir süre işe uğradım, yarım kalan analizleri kaydettim, o kadar."
+    }
+  ],
+  "deliller": [
+    {
+      "tur": "Belge",
+      "aciklama": "Toksikoloji raporu: Termostaki çayda saf organik fosfat bulundu. Yoğunluk depodaki seyreltilmiş tarla ilacının yaklaşık yüz katı; zehir laboratuvardaki saf numuneden alınmış. Termosun iç çeperinde, çay seviyesinin üstünde de kurumuş zehir kalıntısı var.",
+      "bulunmaTarihi": "14.10.2026",
+      "ilgiliSupheli": null,
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Parmak İzi",
+      "aciklama": "Depodaki seyreltilmiş tarla ilacı şişesinin gövdesinde İsmail Baran'a ait belirgin parmak izleri.",
+      "bulunmaTarihi": "14.10.2026",
+      "ilgiliSupheli": "İsmail Baran",
+      "netlikYuzdesi": 94
+    },
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "Zeytinlik kamerası: İsmail Baran 07.05 ile 09.20 arasında ilaçlama makinesinin başında aralıksız görülüyor; bu sürede fabrika binasına girmiyor.",
+      "bulunmaTarihi": "15.10.2026",
+      "ilgiliSupheli": "İsmail Baran",
+      "kameraKonumu": "Kuzey zeytinliği",
+      "kalite": "Yüksek"
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Yönetim katı kartlı giriş kaydı (Pazartesi): Hülya Gürsoy 08.20, Volkan Tezcan 08.41, Necati Gürsoy 08.55. Bu saatler arasında başka giriş yok.",
+      "bulunmaTarihi": "14.10.2026",
+      "ilgiliSupheli": "Volkan Tezcan",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Banka görüşme makbuzu: Volkan Tezcan'ın kredi görüşmesi sonrası imzaladığı makbuzun saati 09.47.",
+      "bulunmaTarihi": "15.10.2026",
+      "ilgiliSupheli": "Volkan Tezcan",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Necati Bey'in masasında bulunan satış sözleşmesi taslağı; üzerinde Volkan Tezcan'ın el yazısıyla 'Babacım, bugün imzalayalım. 08.45' notu var.",
+      "bulunmaTarihi": "14.10.2026",
+      "ilgiliSupheli": "Volkan Tezcan",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Sekreter Nurcan Aksoy'un ifadesi.",
+      "bulunmaTarihi": "14.10.2026",
+      "ilgiliSupheli": "Hülya Gürsoy",
+      "tanikAdi": "Nurcan Aksoy",
+      "iliski": "Arkadaş",
+      "gorusMesafesiMetre": 1,
+      "ifade": "Termosu pazar akşamı 18.00'de yıkayıp mutfaktaki rafa bıraktım, sabah 08.15'te içine hiç bakmadan semaverden doldurdum. Hülya Hanım 08.20'de evrakları kapıda bana verdi, içeri adım atmadı. Volkan Bey'i 08.45 civarı Necati Bey'in odasından çıkarken gördüm, elinde dosya vardı."
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Laboratuvar teknisyeni Berk Yılmaz'ın ifadesi.",
+      "bulunmaTarihi": "15.10.2026",
+      "ilgiliSupheli": "Volkan Tezcan",
+      "tanikAdi": "Berk Yılmaz",
+      "iliski": "Arkadaş",
+      "gorusMesafesiMetre": 4,
+      "ifade": "Pazar akşamı 19.00'da Volkan Bey laboratuvara geldi, satış dosyası için numunelerin fotoğrafını çekti. Ben de yanındaydım, dolabı açtı, şişeleri tek tek çekti ve 19.10'da birlikte çıktık. Bir şey almadı."
+    },
+    {
+      "tur": "Parmak İzi",
+      "aciklama": "Laboratuvar numune dolabının kolunda Volkan Tezcan ile eşleşen kısmi parmak izi.",
+      "bulunmaTarihi": "15.10.2026",
+      "ilgiliSupheli": "Volkan Tezcan",
+      "netlikYuzdesi": 71
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Satış dosyasındaki fotoğraflar: 12 Ekim 19.02–19.09 arası çekilmiş. Saf numune şişesinin mührü fotoğraflarda sağlam ve şişe dolu.",
+      "bulunmaTarihi": "16.10.2026",
+      "ilgiliSupheli": "Volkan Tezcan",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Laboratuvar kapı kilidi kaydı (Pazar): 19.00 Volkan Tezcan kartı, 20.35 Aslı Kaner kartı. Numune defterine o akşam kayıt düşülmemiş; şişenin mührü kesik, 30 ml eksik.",
+      "bulunmaTarihi": "16.10.2026",
+      "ilgiliSupheli": "Aslı Kaner",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Mutfak kartlı giriş kaydı (Pazar): 20.50'de Aslı Kaner girişi. Akşam mesaisi biteli iki saat olmuş; o saatte başka giriş yok.",
+      "bulunmaTarihi": "16.10.2026",
+      "ilgiliSupheli": "Aslı Kaner",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Necati Bey'in bilgisayarında bulunan, bakanlığa gönderilmek üzere hazırlanmış imzasız şikâyet dilekçesi: Aslı Kaner'in ihracat partilerinin analiz sonuçlarını değiştirdiği yazıyor.",
+      "bulunmaTarihi": "17.10.2026",
+      "ilgiliSupheli": "Aslı Kaner",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Necati Bey'in avukatı Sinan Er'in ifadesi.",
+      "bulunmaTarihi": "15.10.2026",
+      "ilgiliSupheli": "Hülya Gürsoy",
+      "tanikAdi": "Sinan Er",
+      "iliski": "Tanımıyor",
+      "gorusMesafesiMetre": 2,
+      "ifade": "Necati Bey geçen hafta beni arayıp vasiyetini değiştirmek istediğini, eşinin payını azaltacağını söyledi. Randevumuz bu cumaydı."
+    }
+  ],
+  "cozum": {
+    "gercekSuclu": "Aslı Kaner",
+    "aciklama": "Necati Gürsoy'u Dr. Aslı Kaner zehirlemiştir. İlk bakışta en şüpheli kişiler, pazartesi sabahı termosun bulunduğu odaya giren Volkan Tezcan ile parmak izi zehir şişesinde çıkan İsmail Baran'dır. Ancak toksikoloji raporu zehrin depodaki tarla ilacından değil, laboratuvardaki saf numuneden alındığını gösterir; ayrıca zehir termosun çay seviyesinin üstündeki çeperinde de kurumuştur. Yani zehir, termos sabah doldurulmadan önce, boşken içine sürülmüştür. Bu nedenle 08.15–08.55 arasındaki ziyaretler (Hülya ve Volkan) ve Aslı Kaner'in sabahki depo sayımı alibisi önemsizdir.\n\nTermos pazar 18.00'den sabaha kadar mutfak rafındaydı. Volkan Tezcan'ın pazar akşamki fotoğrafları 19.09'da numune şişesinin mührünün sağlam olduğunu gösterir. Mühür ondan sonra kesilmiştir: laboratuvar kilidi 20.35'te Aslı Kaner'in kartıyla açılmış, 20.50'de de mutfağa yine Aslı Kaner girmiştir. Necati Bey'in hazırladığı şikâyet dilekçesi de Aslı Kaner'e güçlü bir sebep verir. Volkan'ın bankayla ilgili yalanı, sabah satış sözleşmesini bırakmak için odaya girdiğini gizlemek içindir.",
+    "cozumYolu": [
+      "Toksikoloji raporuna bak: Zehir saf numuneden alınmış. Depodaki seyreltilmiş ilaç ve İsmail Baran'ın parmak izleri önemsiz; kamera İsmail'in sabah boyunca zeytinlikte olduğunu da gösteriyor.",
+      "Termosun çay seviyesinin üstündeki kurumuş kalıntıyı fark et: Zehir termos doldurulmadan önce sürülmüş. Pazartesi sabahki giriş kayıtları ve sabah alibileri bu yüzden belirleyici değil.",
+      "Termosun pazar 18.00'den beri mutfak rafında beklediğini Nurcan Aksoy'un ifadesinden öğren. Hülya Gürsoy o akşam İzmir'deydi.",
+      "Volkan'ın 19.02–19.09 fotoğraflarında mührün sağlam olduğunu gör; Berk Yılmaz da onun bir şey almadan çıktığını doğruluyor.",
+      "Mühür kesildikten sonraki kayıtları birleştir: laboratuvar 20.35'te ve mutfak 20.50'de Aslı Kaner'in kartıyla açılmış. Şikâyet dilekçesi sebebi gösteriyor; suçlu Aslı Kaner."
+    ]
+  }
+}

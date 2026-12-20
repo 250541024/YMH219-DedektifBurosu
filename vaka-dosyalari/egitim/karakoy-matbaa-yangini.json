@@ -1,0 +1,170 @@
+{
+  "baslik": "Karaköy Matbaası Yangını",
+  "tur": "Diğer",
+  "acilisTarihi": "22.10.2026",
+  "olayAnlatimi": "21 Ekim gecesi saat 02.10'da Karaköy'deki 70 yıllık Ertuğrul Matbaası'nın kâğıt deposunda yangın çıktı. Yangın üç katlı binanın tamamını sardı. Gece bekçisi Kâzım Aydın (65) dumandan zehirlenerek hayatını kaybetti. İtfaiye raporu yangının kasıtlı çıkarıldığını kesinleştirdi.\n\nMatbaa son iki yıldır zarar ediyordu. Sahibi Ferit Ertuğrul iki ay önce binaya yüksek bedelli bir yangın sigortası yaptırmıştı; yangın gecesi ailesiyle Bodrum'da tatildeydi. Oğlu Batuhan Ertuğrul matbaanın müdürlüğünü yapıyor. Yan binadaki butik otelin sahibi Levent Saran, matbaa binasını otele katmak için defalarca teklif vermiş, her seferinde reddedilmişti. Eylül'de işten çıkarılan makineci Erdal Koç ise üç aylık maaşını alamadığı için matbaa önünde birkaç kez olay çıkarmıştı.\n\nBinanın kapısı alarm sistemine bağlı. Alarm şifresi Ferit ve Batuhan Ertuğrul ile bekçide var; Erdal Koç'un eski şifresi işten çıkarılınca iptal edilmişti.\n\nYangını kimin çıkardığını bulun.",
+  "supheliler": [
+    {
+      "ad": "Ferit",
+      "soyad": "Ertuğrul",
+      "yas": 55,
+      "motivasyon": "Matbaa batıyordu; iki ay önce binaya yüksek bedelli yangın sigortası yaptırdı.",
+      "alibiVar": true,
+      "ifade": "Bir haftadır Bodrum'dayım, otel kayıtlarına bakabilirsiniz. Sigortayı bankanın kredi şartı olduğu için yaptırdım. Kâzım Usta yirmi yıllık emektarımızdı, çok üzgünüm."
+    },
+    {
+      "ad": "Batuhan",
+      "soyad": "Ertuğrul",
+      "yas": 27,
+      "motivasyon": "Kumar borçları var; babası borçlarını ödemeyi reddetmişti.",
+      "alibiVar": false,
+      "ifade": "O gece 21.00'den 01.00'e kadar Galata'daki meyhanede arkadaşlarımlaydım, sonra eve gittim. Matbaaya o gün akşam 18.00'de kapattıktan sonra hiç uğramadım."
+    },
+    {
+      "ad": "Levent",
+      "soyad": "Saran",
+      "yas": 48,
+      "motivasyon": "Matbaa binasını otele katmak istiyordu; reddedilince Ferit Ertuğrul'u tehdit etmişti.",
+      "alibiVar": false,
+      "ifade": "Binayı istediğim doğru, ama yangın benim otelime de sıçrayabilirdi; misafirlerimi gece yarısı tahliye ettik. O gece sabaha kadar oteldeydim."
+    },
+    {
+      "ad": "Erdal",
+      "soyad": "Koç",
+      "yas": 34,
+      "motivasyon": "Üç aylık maaşını alamadığı için matbaa önünde olay çıkarmıştı.",
+      "alibiVar": false,
+      "ifade": "O gece matbaanın önüne gittim, duvara 'Hakkımı verin' yazdım, kabul ediyorum. Ama içeri girmedim, giremezdim de; şifrem iptal edilmişti. Yarım saat sonra eve döndüm."
+    }
+  ],
+  "deliller": [
+    {
+      "tur": "Belge",
+      "aciklama": "İtfaiye ve yangın uzmanı raporu: Yangın kâğıt deposunda, ispirtolu bir bezin üzerine konmuş uzun bir mumla kurulan gecikmeli düzenekle başlatılmış. Mum yaklaşık 3,5–4 saat yanacak boydaymış; düzenek 22.00–22.45 arasında kurulmuş olmalı.",
+      "bulunmaTarihi": "22.10.2026",
+      "ilgiliSupheli": null,
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "Sokak kamerası: Erdal Koç 23.32'de matbaanın önüne geliyor, ön duvara sprey boyayla yazı yazıyor ve 23.47'de yürüyerek uzaklaşıyor. Kapıya dokunmuyor.",
+      "bulunmaTarihi": "22.10.2026",
+      "ilgiliSupheli": "Erdal Koç",
+      "kameraKonumu": "Matbaa ön cephesi",
+      "kalite": "Orta"
+    },
+    {
+      "tur": "Parmak İzi",
+      "aciklama": "Matbaa kapısının önündeki kaldırımda bulunan çakmakta Erdal Koç'un parmak izleri.",
+      "bulunmaTarihi": "22.10.2026",
+      "ilgiliSupheli": "Erdal Koç",
+      "netlikYuzdesi": 90
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Alarm şirketi kaydı: Erdal Koç'a ait şifre 18 Eylül'de iptal edilmiş. Yangın gecesi alarm 22.14'te Batuhan Ertuğrul'a tanımlı şifreyle devre dışı bırakılmış, 22.38'de aynı şifreyle yeniden kurulmuş.",
+      "bulunmaTarihi": "23.10.2026",
+      "ilgiliSupheli": "Batuhan Ertuğrul",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Sigorta poliçesi: Ferit Ertuğrul'un iki ay önce binaya yaptırdığı, bedeli piyasa değerinin üç katı olan yangın sigortası.",
+      "bulunmaTarihi": "23.10.2026",
+      "ilgiliSupheli": "Ferit Ertuğrul",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Bodrum'daki otelin konaklama ve harcama kayıtları: Ferit Ertuğrul 15–22 Ekim arası otelde; yangın gecesi 23.40'ta otel restoranında hesap imzalamış.",
+      "bulunmaTarihi": "23.10.2026",
+      "ilgiliSupheli": "Ferit Ertuğrul",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Levent Saran'ın Ferit Ertuğrul'a gönderdiği imzalı mektup: 'Teklifimi bir kez daha reddederseniz o binada çok uzun kalamayacaksınız.'",
+      "bulunmaTarihi": "24.10.2026",
+      "ilgiliSupheli": "Levent Saran",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "Otel lobi kamerası: Levent Saran 21.30'dan 02.15'teki tahliyeye kadar lobide ve resepsiyon arkasındaki ofiste görülüyor; dışarı çıkmıyor.",
+      "bulunmaTarihi": "24.10.2026",
+      "ilgiliSupheli": "Levent Saran",
+      "kameraKonumu": "Otel lobisi",
+      "kalite": "Yüksek"
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Batuhan'ın arkadaşı Kaan Öztürk'ün ifadesi.",
+      "bulunmaTarihi": "23.10.2026",
+      "ilgiliSupheli": "Batuhan Ertuğrul",
+      "tanikAdi": "Kaan Öztürk",
+      "iliski": "Arkadaş",
+      "gorusMesafesiMetre": 1,
+      "ifade": "Batuhan bütün gece bizimleydi, 21.00'den 01.00'e kadar masadan hiç kalkmadı. Hesabı da en son o ödedi."
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Meyhane adisyonu: Batuhan Ertuğrul'un masasının hesabı 21.52'de onun kartıyla kapatılmış. Aynı gece masaya yeni adisyon açılmamış.",
+      "bulunmaTarihi": "24.10.2026",
+      "ilgiliSupheli": null,
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Erdal Koç'un Ekim başında matbaaya gönderdiği imzalı ihtarname: 'Paramı ödemezseniz o matbaayı başınıza yıkarım.'",
+      "bulunmaTarihi": "23.10.2026",
+      "ilgiliSupheli": "Erdal Koç",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Matbaa çalışanı Zafer Uçar'ın ifadesi.",
+      "bulunmaTarihi": "23.10.2026",
+      "ilgiliSupheli": "Erdal Koç",
+      "tanikAdi": "Zafer Uçar",
+      "iliski": "Arkadaş",
+      "gorusMesafesiMetre": 2,
+      "ifade": "Erdal geçen hafta kapının önüne gelip bağırdı: 'Bir gece gelip burayı yakacağım, görürsünüz.' Çok sarhoştu, onu zor gönderdik."
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Bekçinin eşi Hatice Aydın'ın ifadesi.",
+      "bulunmaTarihi": "23.10.2026",
+      "ilgiliSupheli": "Batuhan Ertuğrul",
+      "tanikAdi": "Hatice Aydın",
+      "iliski": "Tanımıyor",
+      "gorusMesafesiMetre": 1000,
+      "ifade": "Kâzım beni her gece 22.30'da arardı. O gece 'Batuhan Bey geldi, bir şey unutmuş, depoya girdi' dedi. Başka bir şey söylemedi."
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Batuhan Ertuğrul adına düzenlenmiş, vadesi 25 Ekim olan 2 milyon liralık senet ve tefecinin ödeme için gönderdiği tehdit mesajları.",
+      "bulunmaTarihi": "25.10.2026",
+      "ilgiliSupheli": "Batuhan Ertuğrul",
+      "orijinalMi": true,
+      "imzaliMi": true
+    }
+  ],
+  "cozum": {
+    "gercekSuclu": "Batuhan Ertuğrul",
+    "aciklama": "Yangını Batuhan Ertuğrul çıkarmıştır. İlk bakışta Erdal Koç (olay gecesi matbaanın önünde, çakmağı kapının önünde) ve Ferit Ertuğrul (yüksek bedelli sigorta) en şüpheli görünür. Ancak yangın uzmanının raporuna göre gecikmeli düzenek 22.00–22.45 arasında, deponun içinde kurulmuştur. Erdal Koç'un ihtarnamesi ve tehditleri onu en şüpheli kişi yapar; ama 23.32'de gelmiş, sadece duvara yazı yazmış, kapıya dokunmamıştır; şifresi de Eylül'de iptal edilmiştir. Ferit Ertuğrul o gece Bodrum'dadır, Levent Saran ise lobi kamerasına göre otelinden hiç çıkmamıştır.\n\nAlarm 22.14'te Batuhan'ın şifresiyle kapatılıp 22.38'de yeniden kurulmuştur; bu tam düzeneğin kurulduğu aralıktır. Bekçi de eşine Batuhan'ın gelip depoya girdiğini söylemiştir. Batuhan'ın alibisi çöker: meyhane hesabı 21.52'de onun kartıyla kapanmıştır, arkadaşının '01.00'e kadar kalkmadı' sözü doğru değildir. Vadesi yaklaşan senet de sebebi gösterir; sigorta parası ailenin eline geçecekti.",
+    "cozumYolu": [
+      "Yangın uzmanının raporundan düzeneğin kurulduğu saati çıkar: 22.00–22.45 arası, deponun içinde.",
+      "Erdal Koç'u ele: 23.32'de gelmiş, sadece duvara yazmış, kapıya dokunmamış; şifresi Eylül'de iptal edilmiş. Çakmak dışarıda düşmüş.",
+      "Ferit Ertuğrul (Bodrum otel kaydı, 23.40 hesap imzası) ve Levent Saran (lobi kamerası) o saatte matbaada olamaz.",
+      "Alarm kaydına bak: 22.14–22.38 arasında Batuhan'ın şifresi kullanılmış. Bekçinin 22.30'daki telefonu da bunu doğruluyor.",
+      "Batuhan'ın alibisini adisyonla karşılaştır: hesap 21.52'de kapanmış, arkadaşının ifadesi yalan. Senet sebebi gösteriyor; suçlu Batuhan Ertuğrul."
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+using DedektifBurosu.Business.Baslangic;
 using DedektifBurosu.Business.Hesaplama;
 using DedektifBurosu.Business.Servisler;
 using DedektifBurosu.Business.YapayZeka;
@@ -31,11 +32,16 @@ public class BuroYonetimi
         Ekipler = new EkipServisi(BaglamOlustur);
     }
 
-    /// <summary>Tabloları kurar; veritabanı boşsa demo veriyi yükler. Açılışta bir kez çağrılır.</summary>
+    /// <summary>Tabloları kurar; veritabanı boşsa demo veriyi ve eğitim geçmişini yükler. Açılışta bir kez çağrılır.</summary>
     public void Baslat()
     {
-        using var db = BaglamOlustur();
-        VeritabaniBaslatici.Baslat(db);
+        bool demoYuklendi;
+        using (var db = BaglamOlustur())
+            demoYuklendi = VeritabaniBaslatici.Baslat(db);
+
+        // Demo büroda dedektiflerin geçmişte çözdüğü eğitim vakaları da bulunur.
+        if (demoYuklendi)
+            EgitimGecmisi.Yukle(this, Path.Combine(AppContext.BaseDirectory, "VakaDosyalari", "egitim"));
     }
 
     /// <summary>Durum çubuğunda gösterilen sayılar.</summary>

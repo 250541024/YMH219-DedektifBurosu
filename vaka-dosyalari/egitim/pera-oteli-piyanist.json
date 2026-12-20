@@ -1,0 +1,162 @@
+{
+  "baslik": "Pera Otelinde Ölen Piyanist",
+  "tur": "Cinayet",
+  "acilisTarihi": "08.12.2026",
+  "olayAnlatimi": "Ünlü piyanist Kerim Aksel (47), 7 Aralık sabahı 07.00'de Beyoğlu'ndaki Pera Saray Oteli'nin 612 numaralı süitinde ölü bulundu. Kerim Bey'i oda servisi görevlisi buldu. Adli tıp, ölümün başa alınan sert bir darbeden kaynaklandığını, ölüm saatinin de 23.00 ile 00.30 arasında olduğunu belirledi. Darbe, süitteki bronz metronomla vurulmuştu; metronom silinmiş halde piyanonun altında bulundu.\n\nKerim Bey, ertesi akşamki konseri için eşi Nazlı Aksel'le birlikte otelde kalıyordu. Süitin iki anahtar kartı vardı; biri Kerim Bey'de, diğeri Nazlı Hanım'daydı. Nazlı Hanım o gece arkadaşlarıyla otelin barındaydı ve süite 01.10'da döndüğünü söylüyor. Çiftin boşanma aşamasında olduğu, Kerim Bey'in mal varlığını paylaşmamak için yeni bir sözleşme hazırlattığı biliniyor.\n\nKerim Bey'in menajeri Burak Taşçı akşam 22.45'te süite çıktı. Kerim Bey'in menajerlik sözleşmesini feshedeceği konuşuluyordu. Genç besteci Damla Ören, Kerim Bey'in yeni albümündeki bir eserin kendi bestesi olduğunu iddia ediyor; o akşam otele gelip Kerim Bey'le görüşmek istedi. Konser organizatörü Tayfun Er ise Kerim Bey'in geçen ay iptal ettiği turne yüzünden büyük zarara uğradı.\n\nOtelin altıncı kat koridor kamerası, planlı bakım nedeniyle 23.00 ile 00.30 arasında kayıt yapmadı. Kerim Bey'i kimin öldürdüğünü bulun.",
+  "supheliler": [
+    {
+      "ad": "Burak",
+      "soyad": "Taşçı",
+      "yas": 40,
+      "motivasyon": "Kerim Bey menajerlik sözleşmesini feshetmek üzereydi.",
+      "alibiVar": false,
+      "ifade": "22.45'te süite çıktım, konserin programını konuştuk. Biraz tartıştık, doğru, metronomu da masadan alıp kenara koydum. Ama 22.58'de çıktığımda Kerim hayattaydı ve sinirliydi. Doğruca eve gittim."
+    },
+    {
+      "ad": "Nazlı",
+      "soyad": "Aksel",
+      "yas": 43,
+      "motivasyon": "Boşanma aşamasındaydı; Kerim Bey mal paylaşımını engelleyecek bir sözleşme hazırlatıyordu.",
+      "alibiVar": true,
+      "ifade": "Bütün gece 22.30'dan 01.00'e kadar arkadaşlarımla bardaydım, hiç ayrılmadım. Süite 01.10'da döndüm, Kerim'in uyuduğunu sandım, salona girmeden yattım. Sabah görevlinin çığlığıyla uyandım."
+    },
+    {
+      "ad": "Damla",
+      "soyad": "Ören",
+      "yas": 26,
+      "motivasyon": "Kerim Bey'in kendi bestesini çaldığını iddia ediyor; intihal davası açmaya hazırlanıyordu.",
+      "alibiVar": false,
+      "ifade": "Kerim Aksel benim eserimi çaldı ve bunu herkes bilecek. O akşam otele gidip konuşmak istedim, resepsiyon beni yukarı çıkarmadı. Biraz bekledim, sonra taksiyle Kadıköy'e döndüm."
+    },
+    {
+      "ad": "Tayfun",
+      "soyad": "Er",
+      "yas": 52,
+      "motivasyon": "Kerim Bey'in iptal ettiği turne yüzünden milyonlarca lira zarar etti.",
+      "alibiVar": false,
+      "ifade": "Kerim'e dava açtım, kızgınım ama mahkemede kazanırım, onu öldürmem bana ne kazandırır? O gece Harbiye'deki konser salonunda kapanış toplantısındaydım."
+    }
+  ],
+  "deliller": [
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "Altıncı kat koridor kamerası: Burak Taşçı 22.45'te 612 numaralı süite giriyor, 22.58'de hızlı adımlarla çıkıp asansöre biniyor. Kamera 23.00'de bakım için kapanıyor.",
+      "bulunmaTarihi": "08.12.2026",
+      "ilgiliSupheli": "Burak Taşçı",
+      "kameraKonumu": "6. kat koridoru",
+      "kalite": "Yüksek"
+    },
+    {
+      "tur": "Parmak İzi",
+      "aciklama": "Bronz metronomun alt kısmında, silinmekten kurtulan Burak Taşçı'ya ait kısmi parmak izi.",
+      "bulunmaTarihi": "08.12.2026",
+      "ilgiliSupheli": "Burak Taşçı",
+      "netlikYuzdesi": 82
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Oda servisi sipariş kaydı: 612 numaralı süitten 23.20'de telefonla bir demlik ıhlamur istenmiş; sipariş 23.35'te teslim edilmek üzere yola çıkmış.",
+      "bulunmaTarihi": "08.12.2026",
+      "ilgiliSupheli": null,
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Oda servisi görevlisi Tarık Can'ın ifadesi.",
+      "bulunmaTarihi": "08.12.2026",
+      "ilgiliSupheli": "Nazlı Aksel",
+      "tanikAdi": "Tarık Can",
+      "iliski": "Tanımıyor",
+      "gorusMesafesiMetre": 1,
+      "ifade": "Siparişi 23.35'te kapıya götürdüm, iki kez çaldım. İçeriden bir kadın sesi 'Kapının önüne bırakın' dedi, ses biraz telaşlıydı. Ben de tepsiyi bırakıp gittim. Sabah 07.00'de kahvaltıyı götürdüğümde tepsi hâlâ oradaydı."
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Asansör kart kaydı: 612 numaralı süitin ikinci anahtar kartı (Nazlı Aksel'e verilen) 23.18'de 6. kata, 23.52'de lobi katına asansör çağırmak için kullanılmış.",
+      "bulunmaTarihi": "09.12.2026",
+      "ilgiliSupheli": "Nazlı Aksel",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Bar adisyonları: Nazlı Aksel'in ilk hesabı 23.14'te kapatılmış; adına yeni hesap 23.58'de açılmış.",
+      "bulunmaTarihi": "09.12.2026",
+      "ilgiliSupheli": "Nazlı Aksel",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Nazlı Aksel'in arkadaşı Esra Bilgiç'in ifadesi.",
+      "bulunmaTarihi": "08.12.2026",
+      "ilgiliSupheli": "Nazlı Aksel",
+      "tanikAdi": "Esra Bilgiç",
+      "iliski": "Arkadaş",
+      "gorusMesafesiMetre": 1,
+      "ifade": "Nazlı bütün gece bizimleydi. Bir ara lavaboya gitti, beş dakika bile sürmedi. Çok neşeliydi, kocasıyla ilgili hiçbir şey konuşmadı."
+    },
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "Lobi kamerası: Damla Ören 22.02'de otele giriyor, resepsiyonla konuşuyor, 22.20'de döner kapıdan çıkıyor. 22.20 ile sabah arasında otele tekrar girmiyor.",
+      "bulunmaTarihi": "08.12.2026",
+      "ilgiliSupheli": "Damla Ören",
+      "kameraKonumu": "Otel lobisi",
+      "kalite": "Yüksek"
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Damla Ören'in Kerim Aksel'e gönderdiği e-posta: 'Eserimi çaldığın için bunu ödeyeceksin.'",
+      "bulunmaTarihi": "08.12.2026",
+      "ilgiliSupheli": "Damla Ören",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Taksi uygulaması fişi: Damla Ören 22.24'te otelin önünden Kadıköy'e yolculuk başlatmış, 22.58'de inmiş.",
+      "bulunmaTarihi": "09.12.2026",
+      "ilgiliSupheli": "Damla Ören",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Tayfun Er'in Kerim Aksel aleyhine açtığı 12 milyon liralık tazminat davasının dilekçesi.",
+      "bulunmaTarihi": "09.12.2026",
+      "ilgiliSupheli": "Tayfun Er",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Konser salonu müdürü Gül Arıkan'ın ifadesi.",
+      "bulunmaTarihi": "09.12.2026",
+      "ilgiliSupheli": "Tayfun Er",
+      "tanikAdi": "Gül Arıkan",
+      "iliski": "Tanımıyor",
+      "gorusMesafesiMetre": 4,
+      "ifade": "Tayfun Bey kapanış toplantısında 22.00'den 00.40'a kadar karşımda oturdu. Toplantı tutanağını da imzaladı, hiç dışarı çıkmadı."
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Kerim Bey'in avukatının yazısı: Kerim Bey, 8 Aralık'ta imzalanacak yeni bir sözleşmeyle eşinin miras ve mal paylaşımı haklarını büyük ölçüde sınırlayacaktı.",
+      "bulunmaTarihi": "10.12.2026",
+      "ilgiliSupheli": "Nazlı Aksel",
+      "orijinalMi": true,
+      "imzaliMi": true
+    }
+  ],
+  "cozum": {
+    "gercekSuclu": "Nazlı Aksel",
+    "aciklama": "Kerim Aksel'i eşi Nazlı Aksel öldürmüştür. İlk bakışta menajer Burak Taşçı en şüpheli kişidir: kamera onu 22.45–22.58 arasında süitte gösterir ve metronomda onun parmak izi vardır. Ancak Kerim Bey 23.20'de oda servisinden ıhlamur istemiştir; yani Burak çıktıktan sonra hayattadır. Burak'ın metronomdaki izi, kendi anlattığı gibi onu masadan kenara koymasından kalmıştır.\n\n23.35'te kapıyı çalan görevliye içeriden telaşlı bir kadın sesi cevap vermiştir. Damla Ören bir kadındır ama lobi kamerasına göre 22.20'de otelden çıkmış ve bir daha girmemiştir; taksiyle Kadıköy'e gitmiştir. Tayfun Er o saatlerde Harbiye'deki toplantıdadır.\n\nNazlı Aksel'in alibisi çöker: bar hesabı 23.14'te kapanmış, yeni hesap ancak 23.58'de açılmıştır. Arkadaşının söylediği 'beş dakika', aslında kırk dakikadır. Bu aralıkta Nazlı'nın anahtar kartı 23.18'de altıncı kata çıkmış, 23.52'de lobiye inmiştir. Koridor kamerasının 23.00–00.30 arası kapalı olacağını bilmesi ve ertesi gün imzalanacak, haklarını kısıtlayan sözleşme sebebini ve fırsatını tamamlar.",
+    "cozumYolu": [
+      "Oda servisi kaydına bak: Kerim Bey 23.20'de hayatta. Burak Taşçı 22.58'de çıktığı için elenir; metronomdaki izi masadan kaldırmasından.",
+      "Görevlinin 23.35'te duyduğu kadın sesini not et: o saatte süitte bir kadın var.",
+      "Damla Ören'i lobi kamerası (22.20'de çıkış) ve taksi fişiyle, Tayfun Er'i toplantı tanığıyla ele.",
+      "Nazlı Aksel'in bar adisyonlarındaki 23.14–23.58 boşluğunu arkadaşının 'beş dakika' sözüyle karşılaştır.",
+      "Boşluğu asansör kart kaydıyla birleştir (23.18 yukarı, 23.52 aşağı). Yeni sözleşme sebebi gösteriyor; suçlu Nazlı Aksel."
+    ]
+  }
+}

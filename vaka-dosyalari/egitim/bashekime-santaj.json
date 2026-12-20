@@ -1,0 +1,161 @@
+{
+  "baslik": "Başhekime Şantaj",
+  "tur": "Dolandırıcılık",
+  "acilisTarihi": "10.11.2026",
+  "olayAnlatimi": "Şişli'deki özel Yaşam Hastanesi'nin başhekimi Prof. Dr. Gönül Erkan, 20 Ekim'den bu yana isimsiz mektuplarla şantaj ediliyor. Mektuplarda, dört yıl önce ölümle sonuçlanan bir ameliyatın kayıtlarının fotokopileri var. Kayıtlar, ameliyat sırasında yapılan bir ilaç hatasının raporlardan çıkarıldığını gösteriyor. Şantajcı, para ödenmezse kayıtları basına ve Sağlık Bakanlığı'na göndereceğini yazdı.\n\nGönül Hanım, 3 Kasım akşamı 20.00'de 2 milyon lirayı Beylikdüzü'ndeki bir parkın çöp kutusuna bıraktı. Ancak 8 Kasım'da yeni bir mektup gelip bu kez 5 milyon lira istenince büroya başvurdu. Gönül Hanım'ın yakında Sağlık Bakanlığı'nda üst düzey bir göreve atanması bekleniyor; atanırsa başhekimlik koltuğu boşalacak.\n\nAmeliyatın kâğıt dosyası hastanenin bodrum katındaki fiziksel arşivde, taranmış nüshası da hastanenin e-arşiv sisteminde duruyor. E-arşive yalnızca başhekim, başhekim yardımcısı ve hukuk müşaviri erişebiliyor.\n\nŞantajcıyı bulun.",
+  "supheliler": [
+    {
+      "ad": "Sevda",
+      "soyad": "Kılınç",
+      "yas": 42,
+      "motivasyon": "Ameliyatta görevli hemşireydi; olaydan sonra suçu üstlenmesi istendi ve işten çıkarıldı.",
+      "alibiVar": false,
+      "ifade": "O ameliyatta ne olduğunu biliyorum ve evet, Gönül Hanım'a çok kızgınım. Ama dört yıldır o hastaneye adım atmadım, hiçbir kayda erişimim yok. 3 Kasım akşamı Bursa'daki annemin yanındaydım."
+    },
+    {
+      "ad": "Kerem",
+      "soyad": "Ünal",
+      "yas": 50,
+      "motivasyon": "Hastanenin hukuk müşaviri; kumar yüzünden ağır borçları var.",
+      "alibiVar": false,
+      "ifade": "E-arşive erişimim var, ameliyat dosyasını Eylül'de hastanenin açtığı davaya hazırlanırken açtım; bunun resmi yazısı var. Borçlarım benim özel meselem, şantajla ne ilgisi var?"
+    },
+    {
+      "ad": "Mert",
+      "soyad": "Kaya",
+      "yas": 31,
+      "motivasyon": "Ameliyatta ölen hastanın oğlu; açtığı tazminat davasını kaybetti.",
+      "alibiVar": false,
+      "ifade": "Babamın ölümünün hesabını mahkemede sordum, kaybettim. Hastaneye karşı öfkeliyim ama ben şantajcı değilim. 3 Kasım akşamı Beylikdüzü'ndeki evimdeydim, evet, parka yakın oturuyorum."
+    },
+    {
+      "ad": "Tülay",
+      "soyad": "Demirci",
+      "yas": 37,
+      "motivasyon": "Fiziksel arşivin sorumlusu; ameliyat dosyasının kâğıt nüshası onun zimmetinde.",
+      "alibiVar": false,
+      "ifade": "Arşivin anahtarı bende ama kâğıt dosyayı son dört yılda kimse istemedi, çıkış kaydı yok. Dosya hâlâ mühürlü kutusunda."
+    },
+    {
+      "ad": "Okan",
+      "soyad": "Sever",
+      "yas": 45,
+      "motivasyon": "Başhekim yardımcısı; Gönül Hanım ayrılırsa başhekimliğe en yakın aday.",
+      "alibiVar": true,
+      "ifade": "3 Kasım'da Ankara'daki tıp kongresindeydim, akşam yemeğine kadar oradaydım. Gönül Hanım'la iyi çalışırız, böyle bir şeyi yapmam için hiçbir sebebim yok."
+    }
+  ],
+  "deliller": [
+    {
+      "tur": "Belge",
+      "aciklama": "Şantaj mektuplarındaki fotokopilerin incelemesi: Sayfaların köşesinde e-arşiv sisteminin 'TARANMIŞ NÜSHA' filigranı var. Fotokopiler kâğıt dosyadan değil, e-arşivden alınan çıktılardan çekilmiş.",
+      "bulunmaTarihi": "10.11.2026",
+      "ilgiliSupheli": null,
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Fiziksel arşiv zimmet kaydı: Ameliyat dosyasının kutusu dört yıldır mühürlü; çıkış kaydı yok, mühür sağlam.",
+      "bulunmaTarihi": "11.11.2026",
+      "ilgiliSupheli": "Tülay Demirci",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "E-arşiv erişim kaydı: Ameliyat dosyası son bir yılda iki kez açılmış. 2 Eylül 14.20'de Kerem Ünal (dava hazırlığı için resmi talep yazısıyla) ve 18 Ekim 23.12'de Okan Sever'in kullanıcısıyla.",
+      "bulunmaTarihi": "11.11.2026",
+      "ilgiliSupheli": "Okan Sever",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Kerem Ünal hakkında üç ayrı icra takibi ve bir bankanın ihtarnamesi.",
+      "bulunmaTarihi": "11.11.2026",
+      "ilgiliSupheli": "Kerem Ünal",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Hukuk müşavirliğinin 2 Eylül tarihli resmi yazısı: Kerem Ünal'ın dava hazırlığı için ameliyat dosyasına erişim talebi ve başhekimin onayı.",
+      "bulunmaTarihi": "12.11.2026",
+      "ilgiliSupheli": "Kerem Ünal",
+      "orijinalMi": true,
+      "imzaliMi": true
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Yönetim katındaki renkli yazıcının sayaç raporu: 19 Ekim 07.48'de üç sayfa çıktı alınmış; yazdırma kuyruğu silinmiş. Yazıcının bıraktığı gizli nokta kodu mektuplardakiyle aynı.",
+      "bulunmaTarihi": "12.11.2026",
+      "ilgiliSupheli": null,
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Yönetim katı kartlı giriş kaydı (19 Ekim): 07.30–08.00 arasında yalnızca Okan Sever (07.41) ve temizlik görevlisi Saadet Gül (07.15) girmiş.",
+      "bulunmaTarihi": "12.11.2026",
+      "ilgiliSupheli": "Okan Sever",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Temizlik görevlisi Saadet Gül'ün ifadesi.",
+      "bulunmaTarihi": "12.11.2026",
+      "ilgiliSupheli": "Okan Sever",
+      "tanikAdi": "Saadet Gül",
+      "iliski": "Tanımıyor",
+      "gorusMesafesiMetre": 6,
+      "ifade": "O pazar sabahı yönetim katını temizliyordum. Okan Bey çok erken geldi, beni görünce şaşırdı. Yazıcının başında bir süre bekledi, kâğıtları alıp çantasına koydu ve gitti."
+    },
+    {
+      "tur": "Kamera Kaydı",
+      "aciklama": "Park kamerası: 3 Kasım 20.06'da gri kapüşonlu, yüzü görünmeyen bir adam çöp kutusundan çantayı alıyor. Güvenlik notunda 'boy ve yapı olarak Mert Kaya'ya benziyor' yazıyor.",
+      "bulunmaTarihi": "11.11.2026",
+      "ilgiliSupheli": "Mert Kaya",
+      "kameraKonumu": "Beylikdüzü parkı",
+      "kalite": "Düşük"
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Sevda Kılınç'ın iki yıl önce Gönül Erkan'a gönderdiği imzasız mesaj: 'Bir gün herkes o gün ne yaptığını öğrenecek.'",
+      "bulunmaTarihi": "11.11.2026",
+      "ilgiliSupheli": "Sevda Kılınç",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Belge",
+      "aciklama": "Kongre giriş kayıtları ve uçuş bilgisi: Okan Sever'in yaka kartı 3 Kasım 15.58'de kongre alanından çıkış vermiş; 17.30 Ankara–İstanbul uçağıyla 18.40'ta İstanbul'a inmiş.",
+      "bulunmaTarihi": "13.11.2026",
+      "ilgiliSupheli": "Okan Sever",
+      "orijinalMi": true,
+      "imzaliMi": false
+    },
+    {
+      "tur": "Tanık İfadesi",
+      "aciklama": "Sevda Kılınç'ın annesi Nermin Kılınç'ın ifadesi.",
+      "bulunmaTarihi": "13.11.2026",
+      "ilgiliSupheli": "Sevda Kılınç",
+      "tanikAdi": "Nermin Kılınç",
+      "iliski": "Akraba",
+      "gorusMesafesiMetre": 2,
+      "ifade": "Sevda 1 Kasım'dan beri yanımda, Bursa'da. Ben hastayım, bana o bakıyor. 3 Kasım akşamı birlikte televizyon izledik."
+    }
+  ],
+  "cozum": {
+    "gercekSuclu": "Okan Sever",
+    "aciklama": "Şantajcı başhekim yardımcısı Dr. Okan Sever'dir. Mektuplardaki fotokopilerde e-arşivin 'TARANMIŞ NÜSHA' filigranı vardır; yani belgeler kâğıt dosyadan değil, e-arşivden alınmıştır. Kâğıt dosyanın mührü dört yıldır sağlamdır, bu da Tülay Demirci'yi dışarıda bırakır. E-arşive erişimi olmayan Sevda Kılınç ve Mert Kaya bu belgeleri alamazdı; parktaki düşük kaliteli kamera kaydı ve Sevda'nın eski mesajı yanıltıcıdır.\n\nE-arşive erişebilen kişiler arasında Kerem Ünal dosyayı Eylül'de resmi yazıyla, dava için açmıştır. Okan Sever ise dosyayı 18 Ekim gecesi 23.12'de açmıştır. Mektupların basıldığı yönetim katı yazıcısı 19 Ekim 07.48'de üç sayfa çıktı vermiş, o saatte kata yalnızca Okan Sever girmiştir; temizlik görevlisi de onu yazıcının başında görmüştür. Okan'ın Ankara alibisi de çöker: 15.58'de kongreden çıkıp 18.40'ta İstanbul'a inmiştir, 20.06'daki teslimata yetişebilir. Sebebi, Gönül Hanım'ı istifaya zorlayıp başhekimlik koltuğuna oturmaktır.",
+    "cozumYolu": [
+      "Fotokopilerdeki 'TARANMIŞ NÜSHA' filigranını fark et: belgeler e-arşivden alınmış. Kâğıt dosyanın mührü sağlam, Tülay Demirci elenir.",
+      "E-arşive erişimi olmayan Sevda Kılınç ve Mert Kaya'yı ele; parktaki düşük kaliteli kayıt ve eski mesaj yanıltıcı. Sevda o gün Bursa'da.",
+      "E-arşiv erişim kaydında Kerem Ünal'ın girişinin resmi yazıya dayandığını, Okan Sever'in ise dosyayı gece 23.12'de açtığını gör.",
+      "Yazıcı sayacını (19 Ekim 07.48) kartlı girişle (Okan 07.41) ve temizlik görevlisinin ifadesiyle birleştir.",
+      "Okan'ın Ankara alibisini uçuş saatiyle çürüt: 18.40'ta İstanbul'da. Sebep başhekimlik koltuğu; suçlu Okan Sever."
+    ]
+  }
+}
