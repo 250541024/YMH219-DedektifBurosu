@@ -1,0 +1,95 @@
+using DedektifBurosu.Business;
+using DedektifBurosu.Entities.Enums;
+using DedektifBurosu.Entities.Vakalar;
+using DedektifBurosu.UI.Modeller;
+using DedektifBurosu.UI.Yardimcilar;
+using DevExpress.XtraEditors;
+using DevExpress.XtraGrid.Views.Grid;
+
+namespace DedektifBurosu.UI.Forms;
+
+/// <summary>
+/// Eğitim vakasının özeti: vakayı hangi dedektiflerin, ne zaman çözdüğü ve başarılı olup
+/// olmadığı. Her dedektif vakayı kendi kopyası üzerinde tek başına çözer; bir satır açılınca
+/// o dedektifin vaka dosyası gösterilir.
+/// </summary>
+public partial class EgitimVakasiForm : XtraForm
+{
+    private static readonly Color YanlisRengi = Color.FromArgb(176, 42, 42);
+
+    private readonly BuroYonetimi _buro;
+    private readonly string _baslik;
+    private List<Vaka> _denemeler = [];
+
+    public EgitimVakasiForm(BuroYonetimi buro, string baslik)
+    {
+        InitializeComponent();
+        this.ProgramIkonu();
+        lblBaslik.BasligiSigdir();
+        viewDeneme.SadeGorunum();
+        btnAc.AnaButon();
+        _buro = buro;
+        _baslik = baslik;
+        Text = $"Eğitim Vakası — {baslik}";
+        lblBaslik.Text = baslik;
+        Yenile();
+    }
+
+    private void Yenile()
+    {
+        _denemeler = _buro.Vakalar.EgitimDenemeleri(_baslik);
+        if (_denemeler.Count == 0)
+        {
+            Close();
+            return;
+        }
+
+        var vaka = _denemeler[0];
+        lblBilgi.Text = $"{vaka.Tur.GorunenAd()}  ·  Açılış {vaka.AcilisTarihi:dd.MM.yyyy}  ·  " +
+                        $"{vaka.Supheliler.Count} şüpheli  ·  {vaka.Deliller.Count} delil";
+
+        int dogru = _denemeler.Count(v => v.BulmacaDogruCozulduMu == true);
+        int yanlis = _denemeler.Count(v => v.BulmacaDogruCozulduMu == false);
+        int suruyor = _denemeler.Count(v => v.AcikMi);
+        lblOzet.Text = (dogru + yanlis == 0 ? "Henüz çözen yok." :
+                           $"{dogru + yanlis} dedektif çözdü: {dogru} doğru, {yanlis} yanlış.") +
+                       (suruyor > 0 ? $" {suruyor} dedektif hâlâ çözüyor." : "");
+
+        // Önce çözenler bitirdikleri sırayla, en sonda hâlâ çözenler.
+        viewDeneme.Doldur(_denemeler.OrderBy(v => v.KapanisTarihi ?? DateTime.MaxValue)
+                                    .Select(v => new DenemeSatiri(v)).ToList());
+    }
+
+    private void DenemeyiAc()
+    {
+        var satir = viewDeneme.SeciliSatir<DenemeSatiri>("dedektif");
+        using (var form = new VakaDosyasiForm(_buro.Vakalar, _buro.AsistanOlustur, satir.Id))
+            form.ShowDialog(this);
+        Yenile();
+    }
+
+    private void btnAc_Click(object sender, EventArgs e) => Mesaj.Calistir(DenemeyiAc);
+
+    private void btnOlay_Click(object sender, EventArgs e) =>
+        Mesaj.Calistir(() => BulmacaGosterici.OlayAnlatiminiGoster(this, _denemeler[0]));
+
+    private void viewDeneme_DoubleClick(object sender, EventArgs e)
+    {
+        if (viewDeneme.SatiraTiklandi(e))
+            Mesaj.Calistir(DenemeyiAc);
+    }
+
+    private void viewDeneme_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.Enter && viewDeneme.DataRowCount > 0)
+            Mesaj.Calistir(DenemeyiAc);
+    }
+
+    private void viewDeneme_RowCellStyle(object sender, RowCellStyleEventArgs e)
+    {
+        if (e.Column != colSonuc || viewDeneme.GetRow(e.RowHandle) is not DenemeSatiri satir)
+            return;
+        e.Appearance.ForeColor = satir.DogruMu switch { true => Tema.CozulenVaka, false => YanlisRengi, null => Tema.AcikVaka };
+        e.Appearance.FontStyleDelta = FontStyle.Bold;
+    }
+}

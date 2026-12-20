@@ -177,6 +177,8 @@ açıklaması) da varsa vaka, dedektiflerin pratik yapması için bir eğitim va
 - Dedektif **Suçluyu Seç** ile kararını verince sonuç (doğru/yanlış) ve adım adım çözüm açıklanır.
 - Aynı eğitim vakasını birden çok dedektif, farklı zamanlarda ve her biri tek başına çözebilir;
   her yükleme o dedektife ait ayrı bir kopyadır.
+  Eğitim Vakaları listesinde her vaka tek satırdır (kaç dedektifin çözdüğü ve kaçının başarılı
+  olduğu yazar); vaka açılınca çözen dedektifler, çözdükleri tarih ve sonuçları listelenir.
 
 ## Veritabanı
 

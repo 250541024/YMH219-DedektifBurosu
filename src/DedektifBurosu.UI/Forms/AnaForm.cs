@@ -9,6 +9,7 @@ using DedektifBurosu.UI.Yardimcilar;
 using DevExpress.XtraBars;
 using DevExpress.XtraBars.Navigation;
 using DevExpress.XtraEditors;
+using DevExpress.XtraGrid.Columns;
 using DevExpress.XtraGrid.Views.Grid;
 
 namespace DedektifBurosu.UI.Forms;
@@ -97,16 +98,22 @@ public partial class AnaForm : XtraForm
         pnlVakalar.Visible = vakaSayfasi;
         pnlEkipler.Visible = EkipSayfasi;
         pnlDedektifler.Visible = DedektifSayfasi;
-        btnVakaYeni.Visible = vakaSayfasi && !EgitimSayfasi;
+        btnVakaYeni.Visible = chkTumu.Visible = chkAcik.Visible = chkCozulen.Visible = vakaSayfasi && !EgitimSayfasi;
         btnBulmacaYukle.Visible = btnExcel.Visible = vakaSayfasi;
         btnBulmacaYukle.AnaButon(EgitimSayfasi); // eğitim vakaları yalnızca dosyadan gelir
         btnEkipYeni.Visible = EkipSayfasi;
         btnDedektifYeni.Visible = DedektifSayfasi;
 
-        // Eğitim vakasını ekip değil tek bir dedektif çözer.
-        colVakaEkip.VisibleIndex = EgitimSayfasi ? -1 : colVakaAcilisTarihi.VisibleIndex + 1;
-        colVakaDedektif.Caption = EgitimSayfasi ? "Dedektif" : "Sorumlu";
-        araVaka.Properties.NullValuePrompt = $"Vaka, tür, {(EgitimSayfasi ? "dedektif" : "ekip")} veya durum ara";
+        // Eğitim vakası tek satırda görünür; ekip ve sorumlu yerine kaç dedektifin çözdüğü yazar.
+        GridColumn[] sutunlar = EgitimSayfasi
+            ? [colVakaBaslik, colVakaTur, colVakaAcilisTarihi, colVakaSupheliSayisi, colVakaDelilSayisi, colVakaCozen, colVakaBasarili, colVakaDurum]
+            : [colVakaBaslik, colVakaTur, colVakaAcilisTarihi, colVakaEkip, colVakaDedektif, colVakaSupheliSayisi, colVakaDelilSayisi, colVakaDurum];
+        foreach (GridColumn sutun in viewVaka.Columns)
+            sutun.VisibleIndex = -1;
+        for (int i = 0; i < sutunlar.Length; i++)
+            sutunlar[i].VisibleIndex = i;
+        colVakaDedektif.Caption = "Sorumlu";
+        araVaka.Properties.NullValuePrompt = EgitimSayfasi ? "Vaka, tür veya durum ara" : "Vaka, tür, ekip veya durum ara";
     }
 
     // ---------- Listeleme ----------
@@ -122,6 +129,16 @@ public partial class AnaForm : XtraForm
 
     private void VakalariYenile()
     {
+        if (EgitimSayfasi)
+        {
+            // Aynı eğitim vakasını çözen her dedektifin kopyası tek satırda toplanır.
+            var denemeler = _buro.Vakalar.HepsiniGetir().Where(v => v.BulmacaMi).ToList();
+            var satirlar = denemeler.GroupBy(v => v.Baslik).Select(g => new VakaSatiri(g.ToList())).ToList();
+            lblOzet.Text = $"{satirlar.Count} vaka, {denemeler.Count} çözüm denemesi";
+            viewVaka.Doldur(satirlar);
+            return;
+        }
+
         var vakalar = chkAcik.Checked ? _buro.Vakalar.DurumaGoreGetir(VakaDurumu.Acik)
                     : chkCozulen.Checked ? _buro.Vakalar.DurumaGoreGetir(VakaDurumu.Kapali)
                     : _buro.Vakalar.HepsiniGetir();
@@ -131,7 +148,7 @@ public partial class AnaForm : XtraForm
     }
 
     private string BosVakaYazisi() =>
-        viewVaka.RowCount == 0 && (viewVaka.FindFilterText != "" || !chkTumu.Checked) ? "Arama veya süzgece uyan vaka yok."
+        viewVaka.RowCount == 0 && (viewVaka.FindFilterText != "" || (!EgitimSayfasi && !chkTumu.Checked)) ? "Arama veya süzgece uyan vaka yok."
         : EgitimSayfasi ? "Henüz eğitim vakası yok. \"Vaka Yükle\" ile bir vaka dosyası seçin."
         : "Henüz vaka yok. \"Yeni Vaka\" ile ilk dosyayı açın.";
 
@@ -174,8 +191,23 @@ public partial class AnaForm : XtraForm
 
     private void btnVakaDosya_Click(object sender, EventArgs e) => Mesaj.Calistir(DosyayiAc);
 
-    /// <summary>Vakanın şüpheli ve delillerini gösteren dosyayı açar; kapalı vakada salt okunurdur.</summary>
-    private void DosyayiAc() => DosyayiAc(viewVaka.SeciliSatir<VakaSatiri>("vaka").Id);
+    /// <summary>
+    /// Vakanın şüpheli ve delillerini gösteren dosyayı açar; kapalı vakada salt okunurdur.
+    /// Eğitim vakasında önce vakayı kimlerin çözdüğü gösterilir.
+    /// </summary>
+    private void DosyayiAc()
+    {
+        var satir = viewVaka.SeciliSatir<VakaSatiri>("vaka");
+        if (!EgitimSayfasi)
+        {
+            DosyayiAc(satir.Id);
+            return;
+        }
+
+        using var form = new EgitimVakasiForm(_buro, satir.Baslik);
+        form.ShowDialog(this);
+        Yenile();
+    }
 
     private void DosyayiAc(int vakaId, bool olayAnlatiminiGoster = false)
     {
@@ -289,6 +321,11 @@ public partial class AnaForm : XtraForm
 
     private void VakaDuzenle()
     {
+        if (EgitimSayfasi) // eğitim vakası sabit bir senaryodur, düzenlenmez
+        {
+            DosyayiAc();
+            return;
+        }
         var satir = viewVaka.SeciliSatir<VakaSatiri>("vaka");
         var vaka = _buro.Vakalar.Getir(satir.Id);
         if (!vaka.AcikMi)
@@ -302,6 +339,18 @@ public partial class AnaForm : XtraForm
     private void btnVakaSil_ItemClick(object sender, ItemClickEventArgs e) => Mesaj.Calistir(() =>
     {
         var satir = viewVaka.SeciliSatir<VakaSatiri>("vaka");
+        if (EgitimSayfasi)
+        {
+            var denemeler = _buro.Vakalar.EgitimDenemeleri(satir.Baslik);
+            if (!Mesaj.OnayAl($"\"{satir.Baslik}\" eğitim vakası {denemeler.Count} çözüm denemesiyle birlikte " +
+                              "kalıcı olarak silinecek.\n\nDevam edilsin mi?"))
+                return;
+            foreach (var deneme in denemeler)
+                _buro.Vakalar.Sil(deneme.Id);
+            Yenile();
+            return;
+        }
+
         if (!Mesaj.OnayAl($"\"{satir.Baslik}\" vakası {satir.SupheliSayisi} şüphelisi ve " +
                           $"{satir.DelilSayisi} deliliyle birlikte kalıcı olarak silinecek.\n\nDevam edilsin mi?"))
             return;
@@ -368,8 +417,9 @@ public partial class AnaForm : XtraForm
     private void popupVaka_BeforePopup(object sender, System.ComponentModel.CancelEventArgs e)
     {
         var satir = viewVaka.GetFocusedRow() as VakaSatiri;
-        btnVakaDuzenle.Visibility = btnVakaKapat.Visibility = satir is { AcikMi: true } ? BarItemVisibility.Always : BarItemVisibility.Never;
-        btnVakaKapat.Caption = EgitimSayfasi ? "Suçluyu Seç" : "Vakayı Kapat";
+        // Eğitim satırı birden çok denemeyi toplar; çözme ve yazdırma denemenin kendi dosyasından yapılır.
+        btnVakaDuzenle.Visibility = btnVakaKapat.Visibility = satir is { AcikMi: true } && !EgitimSayfasi ? BarItemVisibility.Always : BarItemVisibility.Never;
+        btnVakaRapor.Visibility = EgitimSayfasi ? BarItemVisibility.Never : BarItemVisibility.Always;
         btnVakaRapor.Enabled = btnVakaSil.Enabled = satir is not null;
     }
 

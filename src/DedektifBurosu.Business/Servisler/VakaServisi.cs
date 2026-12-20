@@ -27,6 +27,10 @@ public class VakaServisi : ServisTabani
 
     public List<Vaka> HepsiniGetir() => Calistir(db => Hesaplanmis(new VakaRepository(db).HepsiniGetir()));
 
+    /// <summary>Aynı eğitim vakasının dedektiflere verilmiş bütün kopyaları (çözüm denemeleri).</summary>
+    public List<Vaka> EgitimDenemeleri(string baslik) =>
+        HepsiniGetir().Where(v => v.BulmacaMi && v.Baslik == baslik).ToList();
+
     public List<Vaka> DurumaGoreGetir(VakaDurumu durum) =>
         Calistir(db => Hesaplanmis(new VakaRepository(db).DurumaGoreGetir(durum)));
 

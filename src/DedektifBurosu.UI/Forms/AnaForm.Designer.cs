@@ -62,6 +62,8 @@ partial class AnaForm
         colVakaSupheliSayisi = new DevExpress.XtraGrid.Columns.GridColumn();
         colVakaDelilSayisi = new DevExpress.XtraGrid.Columns.GridColumn();
         colVakaDurum = new DevExpress.XtraGrid.Columns.GridColumn();
+        colVakaCozen = new DevExpress.XtraGrid.Columns.GridColumn();
+        colVakaBasarili = new DevExpress.XtraGrid.Columns.GridColumn();
         pnlVakalar = new DevExpress.XtraEditors.PanelControl();
         araDedektif = new DevExpress.XtraEditors.SearchControl();
         btnDedektifIslem = new DevExpress.XtraEditors.DropDownButton();
@@ -367,7 +369,7 @@ partial class AnaForm
         // 
         // viewVaka
         // 
-        viewVaka.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colVakaBaslik, colVakaTur, colVakaAcilisTarihi, colVakaEkip, colVakaDedektif, colVakaSupheliSayisi, colVakaDelilSayisi, colVakaDurum });
+        viewVaka.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colVakaBaslik, colVakaTur, colVakaAcilisTarihi, colVakaEkip, colVakaDedektif, colVakaSupheliSayisi, colVakaDelilSayisi, colVakaCozen, colVakaBasarili, colVakaDurum });
         viewVaka.GridControl = gridVaka;
         viewVaka.Name = "viewVaka";
         viewVaka.OptionsBehavior.Editable = false;
@@ -455,6 +457,20 @@ partial class AnaForm
         colVakaDurum.Visible = true;
         colVakaDurum.VisibleIndex = 7;
         colVakaDurum.Width = 90;
+        // 
+        // colVakaCozen
+        // 
+        colVakaCozen.Caption = "Çözen";
+        colVakaCozen.FieldName = "CozenSayisi";
+        colVakaCozen.Name = "colVakaCozen";
+        colVakaCozen.Width = 70;
+        // 
+        // colVakaBasarili
+        // 
+        colVakaBasarili.Caption = "Başarılı";
+        colVakaBasarili.FieldName = "BasariliSayisi";
+        colVakaBasarili.Name = "colVakaBasarili";
+        colVakaBasarili.Width = 70;
         // 
         // pnlVakalar
         // 
@@ -926,6 +942,8 @@ partial class AnaForm
     private DevExpress.XtraGrid.Columns.GridColumn colVakaSupheliSayisi;
     private DevExpress.XtraGrid.Columns.GridColumn colVakaDelilSayisi;
     private DevExpress.XtraGrid.Columns.GridColumn colVakaDurum;
+    private DevExpress.XtraGrid.Columns.GridColumn colVakaCozen;
+    private DevExpress.XtraGrid.Columns.GridColumn colVakaBasarili;
     private DevExpress.XtraEditors.PanelControl pnlVakalar;
     private DevExpress.XtraEditors.SearchControl araDedektif;
     private DevExpress.XtraEditors.DropDownButton btnDedektifIslem;
