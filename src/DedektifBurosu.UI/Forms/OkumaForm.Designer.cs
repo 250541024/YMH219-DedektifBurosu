@@ -73,7 +73,6 @@ partial class OkumaForm
         chkMetin.GroupIndex = 1;
         chkMetin.Location = new Point(22, 2);
         chkMetin.Name = "chkMetin";
-        chkMetin.ShowFocusRectangle = DevExpress.Utils.DefaultBoolean.False;
         chkMetin.Size = new Size(130, 36);
         chkMetin.Text = "Olay Anlatımı";
         // 
@@ -82,7 +81,6 @@ partial class OkumaForm
         chkIfadeler.GroupIndex = 1;
         chkIfadeler.Location = new Point(158, 2);
         chkIfadeler.Name = "chkIfadeler";
-        chkIfadeler.ShowFocusRectangle = DevExpress.Utils.DefaultBoolean.False;
         chkIfadeler.Size = new Size(170, 36);
         chkIfadeler.Text = "İfadeler ve Sorgular";
         // 

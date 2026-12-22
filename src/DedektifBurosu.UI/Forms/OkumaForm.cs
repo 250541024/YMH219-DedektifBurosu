@@ -35,7 +35,11 @@ public partial class OkumaForm : XtraForm
         chkMetin.Text = ilkBolumAdi;
         chkMetin.SuzgecButonu();
         chkIfadeler.SuzgecButonu();
-        chkIfadeler.CheckedChanged += (_, _) => txtMetin.BolumleriYaz(chkIfadeler.Checked ? ifadeler : _bolumler);
+        chkIfadeler.CheckedChanged += (_, _) =>
+        {
+            txtMetin.BolumleriYaz(chkIfadeler.Checked ? ifadeler : _bolumler);
+            btnKapat.Focus(); // seçilen bölümün etrafında odak çerçevesi kalmasın
+        };
         pnlBolum.Visible = true;
     }
 }
