@@ -67,7 +67,7 @@ public static class DemoVeri
                 ("Sigorta bedeli neden hırsızlıktan bir ay önce artırıldı?",
                  "Değerleme raporu öyle gerektirdi. Zamanlamanın kötü göründüğünün farkındayım, ama raporu ben yazmadım."),
                 ("Poliçenin elimizdeki kopyası imzasız. İmzalı aslı nerede?",
-                 "Sigorta şirketinde olmalı. Arşivde arattırıyorum, bulunca size iletirim."),
+                 "Sigorta şirketinde olmalı. Bizim arşivde yok, bende de yalnızca bu kopya var."),
                 ("O gece evde olduğunuzu doğrulayacak biri var mı?",
                  "Hayır, yalnızdım. Telefonum açıktı ama arayan olmadı."))
         };
@@ -325,7 +325,7 @@ public static class DemoVeri
                 ("Avukatın ihtarnamesi elinize geçince ne yaptınız?",
                  "Kızdım, ama avukatıma verdim. Cevabını o yazacaktı."),
                 ("O gece restorandan hiç ayrıldınız mı?",
-                 "Gece yarısını geçene kadar masadaydım. Yanımdaki on kişiye sorabilirsiniz."),
+                 "Hayır. Gece yarısını geçene kadar on kişiyle aynı masadaydım."),
                 ("Nevzat Bey'in ölümü bu anlaşmazlığı nasıl etkiler?",
                  "İşimi kolaylaştırmaz. Şimdi de varisiyle uğraşacağım."))
         };
@@ -483,7 +483,7 @@ public static class DemoVeri
                 ("Hakkınızda icra takibi var.",
                  "Borcum var, saklamıyorum. Ama kendi babamı kaçırtacak biri değilim."),
                 ("Ankara'da olduğunuzu kim doğrular?",
-                 "Toplantıdaki herkes. İsterseniz isimlerini vereyim."))
+                 "Toplantıdaki herkes. Sabah boyunca onlarla birlikteydim."))
         };
         var eskiOrtak = new Supheli("Fehmi", "Durmaz", 60,
             "Haldun Bey'e açtığı tazminat davasını kaybetti; mahkeme çıkışında onu tehdit etti.", alibiVarMi: false)
@@ -557,7 +557,7 @@ public static class DemoVeri
                 ("Merve izindeyken onun bilgisayarında çalışırken görülüyorsunuz.",
                  "Bekleyen bir müşteri vardı, işini bitirdim. Bir iki kereyi geçmez."),
                 ("2,1 milyon liralık aracı peşin almışsınız.",
-                 "Babamdan miras kaldı dedim. Belgelerini getirebilirim."),
+                 "Babamdan miras kaldı dedim. Elimde bunu gösteren bir belge yok."),
                 ("Üç sahte hesabı kim açmış olabilir?",
                  "Bilmiyorum. Şubede hesap açabilen tek kişi ben değilim."))
         };
