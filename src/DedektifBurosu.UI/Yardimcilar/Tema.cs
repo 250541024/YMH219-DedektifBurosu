@@ -94,12 +94,13 @@ public static class Tema
             Name = "btnGeri",
             Text = "← Geri",
             ToolTip = "Önceki ekrana dön",
+            PaintStyle = DevExpress.XtraEditors.Controls.PaintStyles.Light, // çerçevesiz; yalnızca üzerine gelince belirir
             TabStop = false, // açılışta odak listede veya soru kutusunda kalsın
-            Location = new Point(form.LogicalToDeviceUnits(22), form.LogicalToDeviceUnits(10)),
-            Size = form.LogicalToDeviceUnits(new Size(80, 36))
+            Location = new Point(form.LogicalToDeviceUnits(12), form.LogicalToDeviceUnits(14)),
+            Size = form.LogicalToDeviceUnits(new Size(64, 36))
         };
         geri.Click += (_, _) => form.Close();
-        baslikPaneli.Padding = new Padding(form.LogicalToDeviceUnits(104), 0, 0, 0);
+        baslikPaneli.Padding = new Padding(form.LogicalToDeviceUnits(78), 0, 0, 0);
         baslikPaneli.Controls.Add(geri);
         return geri;
     }
