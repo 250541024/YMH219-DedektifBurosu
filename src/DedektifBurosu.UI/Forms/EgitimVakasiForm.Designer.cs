@@ -70,8 +70,6 @@ partial class EgitimVakasiForm
         // 
         // lblBilgi
         // 
-        lblBilgi.Appearance.ForeColor = Color.FromArgb(84, 94, 110);
-        lblBilgi.Appearance.Options.UseForeColor = true;
         lblBilgi.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
         lblBilgi.Dock = DockStyle.Top;
         lblBilgi.Padding = new Padding(24, 0, 8, 0);

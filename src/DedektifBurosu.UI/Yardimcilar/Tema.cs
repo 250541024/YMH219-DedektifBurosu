@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using DevExpress.LookAndFeel;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views.Grid;
@@ -7,20 +8,51 @@ namespace DedektifBurosu.UI.Yardimcilar;
 /// <summary>Programın ortak görünümü: renkler, yazı tipi, ana buton ve liste biçimi tek yerde tanımlanır.</summary>
 public static class Tema
 {
-    public static readonly Color MenuZemini = Color.FromArgb(23, 37, 60);
-    public static readonly Color MenuSecili = Color.FromArgb(48, 71, 108);
-    public static readonly Color MenuYazisi = Color.FromArgb(214, 222, 235);
-    public static readonly Color IkincilYazi = Color.FromArgb(84, 94, 110);
-    public static readonly Color AyrintiZemini = Color.FromArgb(246, 248, 251);
-    public static readonly Color SeciliSatir = Color.FromArgb(222, 236, 252);
-    public static readonly Color AcikVaka = Color.FromArgb(0, 84, 153);
-    public static readonly Color CozulenVaka = Color.FromArgb(24, 107, 62);
+    /// <summary>Karanlık mod açık mı? Aşağıdaki renkler buna göre değişir.</summary>
+    public static bool Karanlik { get; private set; }
 
-    public static void Uygula()
+    public static Color MenuZemini => Karanlik ? Color.FromArgb(18, 22, 30) : Color.FromArgb(23, 37, 60);
+    public static Color MenuSecili => Karanlik ? Color.FromArgb(44, 58, 82) : Color.FromArgb(48, 71, 108);
+    public static Color MenuYazisi => Color.FromArgb(214, 222, 235);
+    public static Color MetinYazisi => Karanlik ? Color.FromArgb(230, 233, 238) : Color.FromArgb(28, 32, 38);
+    public static Color IkincilYazi => Karanlik ? Color.FromArgb(166, 175, 188) : Color.FromArgb(84, 94, 110);
+    public static Color OkumaZemini => Karanlik ? Color.FromArgb(32, 34, 38) : Color.White;
+    public static Color AyrintiZemini => Karanlik ? Color.FromArgb(38, 41, 46) : Color.FromArgb(246, 248, 251);
+    public static Color SeciliSatir => Karanlik ? Color.FromArgb(38, 62, 92) : Color.FromArgb(222, 236, 252);
+    public static Color AcikVaka => Karanlik ? Color.FromArgb(125, 185, 242) : Color.FromArgb(0, 84, 153);
+    public static Color CozulenVaka => Karanlik ? Color.FromArgb(122, 204, 154) : Color.FromArgb(24, 107, 62);
+    public static Color Hata => Karanlik ? Color.FromArgb(244, 140, 140) : Color.FromArgb(176, 42, 42);
+    public static Color SoruZemini => Karanlik ? Color.FromArgb(38, 62, 92) : Color.FromArgb(217, 231, 247);
+    public static Color YanitZemini => Karanlik ? Color.FromArgb(50, 54, 61) : Color.FromArgb(241, 243, 247);
+
+    public static void Uygula(bool karanlik)
     {
         WindowsFormsSettings.DefaultFont = new Font("Segoe UI", 9.75F);
         WindowsFormsSettings.EnableFormSkins();
-        UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
+        ModuDegistir(karanlik);
+    }
+
+    /// <summary>Açık veya karanlık temaya geçer. Açık pencereler renklerini StyleChanged olayında yeniler.</summary>
+    public static void ModuDegistir(bool karanlik)
+    {
+        Karanlik = karanlik;
+        // Palet açıkça verilir; yalnızca SkinStyle.WXI denirse karanlık palet yerinde kalır.
+        UserLookAndFeel.Default.SetSkinStyle(karanlik ? SkinSvgPalette.WXI.Darkness : SkinSvgPalette.WXI.Default);
+    }
+
+    [DllImport("uxtheme.dll", CharSet = CharSet.Unicode)]
+    private static extern int SetWindowTheme(IntPtr pencere, string? tema, string? alt);
+
+    /// <summary>
+    /// Metin kutusunun renklerini verir. RichTextBox bir Windows bileşenidir ve DevExpress temasını
+    /// izlemez; kaydırma çubuğunun koyu görünmesi Windows'tan ayrıca istenir.
+    /// </summary>
+    public static void MetinRenkleri(this RichTextBox kutu, Color zemin)
+    {
+        kutu.BackColor = zemin;
+        kutu.ForeColor = MetinYazisi;
+        if (Karanlik)
+            SetWindowTheme(kutu.Handle, "DarkMode_Explorer", null);
     }
 
     /// <summary>Ekranın tek ana işlemini dolu renkli buton yapar; diğer butonlar sade kalır.</summary>
@@ -68,6 +100,7 @@ public static class Tema
             }
         }
         buton.CheckedChanged += (_, _) => Renklendir();
+        UserLookAndFeel.Default.StyleChanged += (_, _) => Renklendir();
         Renklendir();
     }
 

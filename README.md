@@ -94,6 +94,8 @@ Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe 
   ve duruma göre süzülür.
 - **Ekipler:** Ekiplerin kadrosu, eksikleri, açık ve çözdüğü vakalar listelenir. Ekip formunda
   her kadro yeri için ayrı bir kutu vardır; kutularda yalnızca o rütbedeki boşta dedektifler çıkar.
+- **Karanlık mod:** Sol menünün altındaki anahtarla açılıp kapanır; seçim sonraki açılışta
+  hatırlanır. Raporlar kâğıda basıldığı için her iki modda da açık renklidir.
 - **Kısayollar:** Ctrl+N yeni kayıt, Ctrl+F arama; listelerde Enter açar, F2 düzenler, Delete
   siler. Vaka dosyasında Esc pencereyi kapatır.
 - **Excel'e Aktar:** Listede o an görünen vakaları (arama ve filtreler dahil) `.xlsx` dosyasına
@@ -102,6 +104,9 @@ Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe 
   Seçilen satırın ayrıntısı ve o satırla ilgili butonlar sağdaki bölümde görünür. Bir delil
   sahte işaretlenince yüzdeler hemen yeniden hesaplanır. Kapanmış vakanın dosyası yalnızca
   okunabilir.
+- **İfade ve sorgu tutanağı:** Şüpheli seçilince ifadesi ve sorgu tutanağı (soru-yanıt) sağda
+  okunur, raporda da yer alır; şüpheli formundan yazılıp düzeltilir. Bunlar beyandır: delil
+  sayılmaz ve şüphe yüzdesini etkilemez.
 - **Vaka kapatma:** Dedektif suçluyu seçer (şüpheliler yüzdeye göre sıralıdır, kimse önceden
   seçili gelmez) ve isteğe bağlı not yazar. Kapanan vaka "Çözüldü" olur ve bir daha değiştirilemez.
 - **Rapor:** Vaka raporu XtraReports ile hazırlanır; önizleme penceresinden (`RaporForm`)

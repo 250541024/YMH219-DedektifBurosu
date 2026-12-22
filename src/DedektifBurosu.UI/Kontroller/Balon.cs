@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Text.RegularExpressions;
+using DedektifBurosu.UI.Yardimcilar;
 
 namespace DedektifBurosu.UI.Kontroller;
 
@@ -14,11 +15,6 @@ public class Balon : Control
 
     // "ÖZET" veya "ÖZET: Vakada..." gibi satırlar başlık sayılır.
     private static readonly Regex BaslikDeseni = new(@"^([A-ZÇĞİÖŞÜ][A-ZÇĞİÖŞÜ ]{3,})(?::\s*(.*))?$");
-
-    private static readonly Color SoruZemini = Color.FromArgb(217, 231, 247);
-    private static readonly Color YanitZemini = Color.FromArgb(241, 243, 247);
-    private static readonly Color AdYazisi = Color.FromArgb(84, 94, 110);
-    private static readonly Color MetinYazisi = Color.FromArgb(28, 32, 38);
 
     private readonly List<(string Metin, bool Koyu)> _satirlar = new();
     private readonly Font _koyu;
@@ -70,7 +66,7 @@ public class Balon : Control
     protected override void OnPaint(PaintEventArgs e)
     {
         e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-        using var zemin = new SolidBrush(SoruMu ? SoruZemini : YanitZemini);
+        using var zemin = new SolidBrush(SoruMu ? Tema.SoruZemini : Tema.YanitZemini);
         e.Graphics.FillRoundedRectangle(zemin, new Rectangle(0, 0, Width - 1, Height - 1), new Size(Bosluk, Bosluk));
         Yerlestir(e.Graphics, Width - 2 * Bosluk, ciz: true);
     }
@@ -88,14 +84,14 @@ public class Balon : Control
             y += boyut.Height;
         }
 
-        Satir(Konusan, _koyu, AdYazisi);
+        Satir(Konusan, _koyu, Tema.IkincilYazi);
         y += LogicalToDeviceUnits(3);
         foreach (var (metin, koyu) in _satirlar)
         {
             if (metin.Length == 0)
                 y += LogicalToDeviceUnits(9);
             else
-                Satir(metin, koyu ? _koyu : Font, MetinYazisi);
+                Satir(metin, koyu ? _koyu : Font, Tema.MetinYazisi);
         }
         return new Size(Math.Min(enGenis, genislik), y);
     }

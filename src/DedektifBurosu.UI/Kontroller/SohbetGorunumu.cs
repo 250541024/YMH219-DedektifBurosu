@@ -18,7 +18,7 @@ public class SohbetGorunumu : XtraScrollableControl
 
     public SohbetGorunumu()
     {
-        Appearance.BackColor = Color.White;
+        Appearance.BackColor = Tema.OkumaZemini;
         Appearance.Options.UseBackColor = true;
         _karsilama.Appearance.ForeColor = Tema.IkincilYazi;
         _karsilama.Appearance.TextOptions.HAlignment = HorzAlignment.Center;

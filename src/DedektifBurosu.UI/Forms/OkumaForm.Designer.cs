@@ -64,7 +64,6 @@ partial class OkumaForm
         // 
         // txtMetin
         // 
-        txtMetin.BackColor = Color.White;
         txtMetin.BorderStyle = System.Windows.Forms.BorderStyle.None;
         txtMetin.DetectUrls = false;
         txtMetin.Dock = DockStyle.Fill;
@@ -82,8 +81,6 @@ partial class OkumaForm
         pnlMetin.Dock = DockStyle.Fill;
         pnlMetin.Name = "pnlMetin";
         pnlMetin.Size = new Size(720, 520);
-        pnlMetin.Appearance.BackColor = Color.White;
-        pnlMetin.Appearance.Options.UseBackColor = true;
         pnlMetin.Padding = new Padding(24, 18, 10, 14);
         // 
         // btnKapat

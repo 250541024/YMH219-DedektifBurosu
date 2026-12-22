@@ -27,9 +27,6 @@ public partial class AnaForm : XtraForm
         InitializeComponent();
         this.ProgramIkonu();
         _buro = buro;
-        viewVaka.SadeGorunum();
-        viewEkip.SadeGorunum();
-        viewDedektif.SadeGorunum();
         viewVaka.BosListeYazisiGoster(BosVakaYazisi);
         viewEkip.BosListeYazisiGoster(() => viewEkip.FindFilterText != "" ? "Aramaya uyan ekip yok." : "Henüz ekip yok. \"Yeni Ekip\" ile ilk ekibi kurun.");
         viewDedektif.BosListeYazisiGoster(() => "Dedektif bulunamadı.");
@@ -39,8 +36,9 @@ public partial class AnaForm : XtraForm
         chkTumu.SuzgecButonu();
         chkAcik.SuzgecButonu();
         chkCozulen.SuzgecButonu();
-        lblOzet.ForeColor = Tema.IkincilYazi;
-        MenuRenkleri();
+        Renklendir();
+        tglKaranlik.IsOn = Tema.Karanlik;
+        tglKaranlik.Toggled += tglKaranlik_Toggled;
 
         btnVakaDuzenle.ImageOptions.SvgImage = btnEkipDuzenle.ImageOptions.SvgImage = btnDedektifDuzenle.ImageOptions.SvgImage = Simgeler.Duzenle;
         btnVakaKapat.ImageOptions.SvgImage = Simgeler.VakaKapat;
@@ -61,6 +59,25 @@ public partial class AnaForm : XtraForm
         Mesaj.Calistir(Yenile);
     }
 
+    // ---------- Karanlık mod ----------
+
+    private void tglKaranlik_Toggled(object? sender, EventArgs e) => Mesaj.Calistir(() =>
+    {
+        Tema.ModuDegistir(tglKaranlik.IsOn);
+        Renklendir();
+        TemaTercihi.Kaydet(tglKaranlik.IsOn);
+    });
+
+    /// <summary>Temadan gelmeyen kendi renklerimiz; mod değişince yeniden verilir.</summary>
+    private void Renklendir()
+    {
+        viewVaka.SadeGorunum();
+        viewEkip.SadeGorunum();
+        viewDedektif.SadeGorunum();
+        lblOzet.ForeColor = Tema.IkincilYazi;
+        MenuRenkleri();
+    }
+
     // ---------- Sol menü ----------
 
     private bool EgitimSayfasi => menu.SelectedElement == elmEgitim;
@@ -69,7 +86,8 @@ public partial class AnaForm : XtraForm
 
     private void MenuRenkleri()
     {
-        pnlMenu.BackColor = lblMarka.BackColor = Tema.MenuZemini;
+        pnlMenu.BackColor = lblMarka.BackColor = tglKaranlik.BackColor = Tema.MenuZemini;
+        tglKaranlik.ForeColor = Tema.MenuYazisi;
         lblMarka.ForeColor = Color.White;
         menu.Appearance.AccordionControl.BackColor = Tema.MenuZemini;
         var yazilar = menu.Appearance.Item;

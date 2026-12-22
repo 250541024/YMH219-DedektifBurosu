@@ -16,8 +16,6 @@ namespace DedektifBurosu.UI.Forms;
 /// </summary>
 public partial class EgitimVakasiForm : XtraForm
 {
-    private static readonly Color YanlisRengi = Color.FromArgb(176, 42, 42);
-
     private readonly BuroYonetimi _buro;
     private readonly string _baslik;
     private List<Vaka> _denemeler = [];
@@ -25,6 +23,7 @@ public partial class EgitimVakasiForm : XtraForm
     public EgitimVakasiForm(BuroYonetimi buro, string baslik)
     {
         InitializeComponent();
+        lblBilgi.ForeColor = Tema.IkincilYazi;
         this.ProgramIkonu();
         lblBaslik.BasligiSigdir();
         viewDeneme.SadeGorunum();
@@ -119,7 +118,7 @@ public partial class EgitimVakasiForm : XtraForm
     {
         if (e.Column != colSonuc || viewDeneme.GetRow(e.RowHandle) is not DenemeSatiri satir)
             return;
-        e.Appearance.ForeColor = satir.DogruMu switch { true => Tema.CozulenVaka, false => YanlisRengi, null => Tema.AcikVaka };
+        e.Appearance.ForeColor = satir.DogruMu switch { true => Tema.CozulenVaka, false => Tema.Hata, null => Tema.AcikVaka };
         e.Appearance.FontStyleDelta = FontStyle.Bold;
     }
 }

@@ -16,6 +16,7 @@ public partial class KayitFormu : XtraForm
     public KayitFormu()
     {
         InitializeComponent();
+        lblHata.ForeColor = Tema.Hata;
         btnKaydet.AnaButon();
     }
 

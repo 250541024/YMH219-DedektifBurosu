@@ -15,7 +15,7 @@ static class Program
         ApplicationConfiguration.Initialize();
 
         // DevExpress görünüm ayarları: tüm formlar aynı temayı kullanır.
-        Tema.Uygula();
+        Tema.Uygula(TemaTercihi.KaranlikMi());
         TurkceMetinler.Uygula();
 
         // Formlarda yakalanmayan hatalar uygulamayı kapatmak yerine mesaj olarak gösterilir.

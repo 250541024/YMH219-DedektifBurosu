@@ -60,8 +60,6 @@ partial class VakaAsistaniForm
         // 
         // lblBilgi
         // 
-        lblBilgi.Appearance.ForeColor = Color.FromArgb(84, 94, 110);
-        lblBilgi.Appearance.Options.UseForeColor = true;
         lblBilgi.Appearance.Options.UseTextOptions = true;
         lblBilgi.Appearance.TextOptions.Trimming = DevExpress.Utils.Trimming.EllipsisCharacter;
         lblBilgi.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;

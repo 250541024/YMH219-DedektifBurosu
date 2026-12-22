@@ -71,8 +71,6 @@ partial class VakaKapatForm
         // 
         // lblUyari
         // 
-        lblUyari.Appearance.ForeColor = Color.FromArgb(84, 94, 110);
-        lblUyari.Appearance.Options.UseForeColor = true;
         lblUyari.Appearance.Options.UseTextOptions = true;
         lblUyari.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
         lblUyari.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.Vertical;

@@ -16,6 +16,7 @@ public partial class VakaAsistaniForm : XtraForm
     public VakaAsistaniForm(VakaAsistani asistan, string vakaBasligi)
     {
         InitializeComponent();
+        lblBilgi.ForeColor = Tema.IkincilYazi;
         this.ProgramIkonu();
         _asistan = asistan;
         Text = $"Vaka Asistanı — {vakaBasligi}";

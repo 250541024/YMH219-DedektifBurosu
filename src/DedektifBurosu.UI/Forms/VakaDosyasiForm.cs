@@ -38,8 +38,9 @@ public partial class VakaDosyasiForm : XtraForm
         btnSupheliDuzenle.ToolTip = btnDelilDuzenle.ToolTip = "F2";
         btnSupheliSil.ToolTip = btnDelilSil.ToolTip = "Delete";
         lblBilgi.ForeColor = Tema.IkincilYazi;
-        pnlDetay.BackColor = pnlDetayMetin.BackColor = txtDetay.BackColor = lblDetayBaslik.BackColor =
+        pnlDetay.BackColor = pnlDetayMetin.BackColor = lblDetayBaslik.BackColor =
             pnlSupheliButon.BackColor = pnlDelilButon.BackColor = Tema.AyrintiZemini;
+        txtDetay.MetinRenkleri(Tema.AyrintiZemini);
         _servis = servis;
         _asistanOlustur = asistanOlustur;
         _vaka = servis.Getir(vakaId);

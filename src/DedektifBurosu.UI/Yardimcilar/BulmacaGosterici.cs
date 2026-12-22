@@ -45,7 +45,7 @@ public static class BulmacaGosterici
         };
 
         using var form = new OkumaForm($"Eğitim Vakasının Çözümü — {vaka.Baslik}", baslik, bolumler,
-                                       dogru ? Color.SeaGreen : Color.Firebrick);
+                                       dogru ? Tema.CozulenVaka : Tema.Hata);
         form.ShowDialog(sahip);
     }
 }

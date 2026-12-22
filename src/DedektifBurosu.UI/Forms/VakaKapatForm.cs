@@ -2,6 +2,7 @@ using DedektifBurosu.Business.Servisler;
 using DedektifBurosu.Entities.Exceptions;
 using DedektifBurosu.Entities.Vakalar;
 using DedektifBurosu.UI.Modeller;
+using DedektifBurosu.UI.Yardimcilar;
 
 namespace DedektifBurosu.UI.Forms;
 
@@ -22,6 +23,7 @@ public partial class VakaKapatForm : KayitFormu
             throw new GecersizIslemException("Vakayı kapatmak için önce şüpheli ekleyin.");
 
         InitializeComponent();
+        lblUyari.ForeColor = Tema.IkincilYazi;
         _servis = servis;
         _vakaId = vaka.Id;
 

@@ -34,6 +34,7 @@ partial class AnaForm
         elmDedektifler = new DevExpress.XtraBars.Navigation.AccordionControlElement();
         menu = new DevExpress.XtraBars.Navigation.AccordionControl();
         lblMarka = new DevExpress.XtraEditors.LabelControl();
+        tglKaranlik = new DevExpress.XtraEditors.ToggleSwitch();
         pnlMenu = new DevExpress.XtraEditors.PanelControl();
         lblSayfa = new DevExpress.XtraEditors.LabelControl();
         lblOzet = new DevExpress.XtraEditors.LabelControl();
@@ -108,6 +109,7 @@ partial class AnaForm
         popupDedektif = new DevExpress.XtraBars.PopupMenu(components);
         barManager = new DevExpress.XtraBars.BarManager(components);
         ((System.ComponentModel.ISupportInitialize)menu).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)tglKaranlik.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)pnlMenu).BeginInit();
         ((System.ComponentModel.ISupportInitialize)stkAna).BeginInit();
         ((System.ComponentModel.ISupportInitialize)pnlBaslik).BeginInit();
@@ -179,7 +181,7 @@ partial class AnaForm
         menu.Location = new Point(0, 84);
         menu.Name = "menu";
         menu.ScrollBarMode = DevExpress.XtraBars.Navigation.ScrollBarMode.Hidden;
-        menu.Size = new Size(240, 716);
+        menu.Size = new Size(240, 660);
         menu.ViewType = DevExpress.XtraBars.Navigation.AccordionControlViewType.Standard;
         menu.SelectedElementChanged += menu_SelectedElementChanged;
         // 
@@ -194,10 +196,21 @@ partial class AnaForm
         lblMarka.Size = new Size(220, 84);
         lblMarka.Text = "Dedektif Bürosu";
         // 
+        // tglKaranlik
+        // 
+        tglKaranlik.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        tglKaranlik.Location = new Point(15, 756);
+        tglKaranlik.Name = "tglKaranlik";
+        tglKaranlik.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+        tglKaranlik.Properties.OffText = "Karanlık mod";
+        tglKaranlik.Properties.OnText = "Karanlık mod";
+        tglKaranlik.Size = new Size(190, 28);
+        // 
         // pnlMenu
         // 
         pnlMenu.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
         pnlMenu.Controls.Add(menu);
+        pnlMenu.Controls.Add(tglKaranlik);
         pnlMenu.Controls.Add(lblMarka);
         pnlMenu.Dock = DockStyle.Left;
         pnlMenu.Name = "pnlMenu";
@@ -866,6 +879,7 @@ partial class AnaForm
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Dedektif Bürosu Vaka Otomasyonu";
         ((System.ComponentModel.ISupportInitialize)menu).EndInit();
+        ((System.ComponentModel.ISupportInitialize)tglKaranlik.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)pnlMenu).EndInit();
         ((System.ComponentModel.ISupportInitialize)stkAna).EndInit();
         ((System.ComponentModel.ISupportInitialize)pnlBaslik).EndInit();
@@ -914,6 +928,7 @@ partial class AnaForm
     private DevExpress.XtraBars.Navigation.AccordionControlElement elmDedektifler;
     private DevExpress.XtraBars.Navigation.AccordionControl menu;
     private DevExpress.XtraEditors.LabelControl lblMarka;
+    private DevExpress.XtraEditors.ToggleSwitch tglKaranlik;
     private DevExpress.XtraEditors.PanelControl pnlMenu;
     private DevExpress.XtraEditors.LabelControl lblSayfa;
     private DevExpress.XtraEditors.LabelControl lblOzet;

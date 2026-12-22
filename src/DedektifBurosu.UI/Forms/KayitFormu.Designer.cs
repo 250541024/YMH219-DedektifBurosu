@@ -53,8 +53,6 @@ partial class KayitFormu
         // lblHata
         // 
         lblHata.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        lblHata.Appearance.ForeColor = Color.Firebrick;
-        lblHata.Appearance.Options.UseForeColor = true;
         lblHata.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
         lblHata.Location = new Point(24, 6);
         lblHata.Name = "lblHata";
