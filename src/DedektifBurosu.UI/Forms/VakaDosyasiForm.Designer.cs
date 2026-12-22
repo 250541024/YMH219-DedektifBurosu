@@ -62,7 +62,6 @@ partial class VakaDosyasiForm
         lblDetayBaslik = new DevExpress.XtraEditors.LabelControl();
         txtDetay = new System.Windows.Forms.RichTextBox();
         pnlDetayMetin = new DevExpress.XtraEditors.PanelControl();
-        btnSorgu = new DevExpress.XtraEditors.SimpleButton();
         btnSupheliDuzenle = new DevExpress.XtraEditors.SimpleButton();
         btnSupheliSil = new DevExpress.XtraEditors.SimpleButton();
         btnSahte = new DevExpress.XtraEditors.SimpleButton();
@@ -452,14 +451,6 @@ partial class VakaDosyasiForm
         pnlDetayMetin.Size = new Size(380, 560);
         pnlDetayMetin.Padding = new Padding(20, 4, 6, 8);
         // 
-        // btnSorgu
-        // 
-        btnSorgu.Margin = new Padding(4, 3, 4, 3);
-        btnSorgu.Name = "btnSorgu";
-        btnSorgu.Size = new Size(130, 36);
-        btnSorgu.Text = "Sorgu Soruları";
-        btnSorgu.Click += btnSorgu_Click;
-        // 
         // btnSupheliDuzenle
         // 
         btnSupheliDuzenle.Margin = new Padding(4, 3, 4, 3);
@@ -502,7 +493,6 @@ partial class VakaDosyasiForm
         // 
         // pnlSupheliButon
         // 
-        pnlSupheliButon.Controls.Add(btnSorgu);
         pnlSupheliButon.Controls.Add(btnSupheliDuzenle);
         pnlSupheliButon.Controls.Add(btnSupheliSil);
         pnlSupheliButon.Dock = DockStyle.Bottom;
@@ -631,7 +621,6 @@ partial class VakaDosyasiForm
     private DevExpress.XtraEditors.LabelControl lblDetayBaslik;
     private System.Windows.Forms.RichTextBox txtDetay;
     private DevExpress.XtraEditors.PanelControl pnlDetayMetin;
-    private DevExpress.XtraEditors.SimpleButton btnSorgu;
     private DevExpress.XtraEditors.SimpleButton btnSupheliDuzenle;
     private DevExpress.XtraEditors.SimpleButton btnSupheliSil;
     private DevExpress.XtraEditors.SimpleButton btnSahte;

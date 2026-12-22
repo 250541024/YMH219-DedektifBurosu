@@ -69,33 +69,13 @@ public class VakaAsistani : YapayZekaSohbeti
         Son satırda bunun bir tahmin olduğunu ve kararın dedektife ait olduğunu belirt.
         """;
 
-    /// <summary>{0}: sorgulanacak şüphelinin adı.</summary>
-    private const string SorguIstegi = """
-        {0} adlı şüpheliyi sorgulayacak dedektif için 5 sorgu sorusu hazırla.
-        - Sorular bu kişinin motivasyonuna, alibisine, ona bağlı delillere ve tanık ifadelerindeki
-          ayrıntılara dayansın; her soru dosyadaki belirli bir bilgiye (saat, yer, belge, ifade) işaret etsin.
-        - Sorulardaki saatleri, yerleri ve kişi adlarını dosyada yazdığı gibi kullan; bir saatin kime
-          ait olduğunu karıştırma ve dosyada olmayan bir ayrıntıyı soruya koyma.
-        - Sorulan kişiye doğrudan "siz" diye hitap et. Soruları suçlayıcı değil, açıklama isteyen
-          bir dille yaz.
-        - Soruları 1'den 5'e "1. " biçiminde numaralandır; numaranın başına "- " koyma. Her sorunun altına "Amaç:" ile başlayan bir cümlede bu
-          sorunun neyi ortaya çıkarmaya çalıştığını yaz.
-        """;
-
-    private readonly List<string> _supheliler;
-
     public VakaAsistani(IYapayZekaServisi servis, Vaka vaka) : base(servis, VakaMetni(vaka))
     {
-        _supheliler = vaka.Supheliler.Select(s => s.TamAd).ToList();
         BulmacaModu = vaka.BulmacaMi && vaka.AcikMi;
-        EgitimVakasi = vaka.BulmacaMi;
     }
 
     /// <summary>Açık bulmacada asistan çözümü bilmeden kendi tahminini ve yüzdelerini verir.</summary>
     public bool BulmacaModu { get; }
-
-    /// <summary>Eğitim vakası sabit bir senaryodur: sorgu yapılmaz, şüpheliler yalnızca dosyadaki ifadeleriyle konuşur.</summary>
-    public bool EgitimVakasi { get; }
 
     protected override string Talimat => BulmacaModu ? SistemTalimati + BulmacaTalimati : SistemTalimati;
 
@@ -103,36 +83,7 @@ public class VakaAsistani : YapayZekaSohbeti
     public Task<string> AnalizEtAsync(CancellationToken iptal = default) =>
         SorAsync(BulmacaModu ? TahminIstegi : AnalizIstegi, iptal);
 
-    /// <summary>
-    /// Şüpheliyi sorgulamak için dosyadaki bilgilere dayanan 5 soru hazırlatır.
-    /// Sorular sohbete eklenir; dedektif ardından "2. soruyu açıkla" gibi devam edebilir.
-    /// </summary>
-    public Task<string> SorguSorulariAsync(string supheliAdi, CancellationToken iptal = default)
-    {
-        SupheliyiDogrula(supheliAdi);
-        return SorAsync(string.Format(SorguIstegi, supheliAdi), iptal);
-    }
-
     protected override string BosSoruUyarisi => "Asistana sormak için bir soru yazın.";
-
-    /// <summary>
-    /// Sorgu odasını açar: yapay zeka bu şüpheliyi canlandırır. Asistanla aynı vaka metnini
-    /// ve aynı servisi kullanır, yalnızca talimatı farklıdır.
-    /// </summary>
-    public SupheliSorgusu SorguBaslat(string supheliAdi)
-    {
-        SupheliyiDogrula(supheliAdi);
-        return new SupheliSorgusu(Servis, VakaDosyasi, supheliAdi);
-    }
-
-    private void SupheliyiDogrula(string supheliAdi)
-    {
-        // Eğitim vakasında yapay zekanın ürettiği cevaplar senaryoya yeni bilgi katabilir; sorgu kapalıdır.
-        if (EgitimVakasi)
-            throw new YapayZekaException("Eğitim vakalarında sorgu yapılmaz. Şüphelilerin ifadeleri vaka dosyasındadır; okumak için şüpheliyi seçin.");
-        if (!_supheliler.Contains(supheliAdi))
-            throw new YapayZekaException($"{supheliAdi} bu vakanın şüphelileri arasında yok.");
-    }
 
     /// <summary>
     /// Vakayı modelin okuyacağı düz metne çevirir. Açık bulmacada gizli çözüm metne hiç girmez,
@@ -172,7 +123,8 @@ public class VakaAsistani : YapayZekaSohbeti
             sb.AppendLine($"- {s.TamAd}, {s.Yas} yaşında. Motivasyon: {s.Motivasyon.TrimEnd('.')}. " +
                           $"Alibi: {(s.AlibiVarMi ? "alibisi olduğunu söylüyor" : "yok")}." +
                           (yuzdelerGizli ? "" : $" Şüphe yüzdesi: %{s.SupheYuzdesi:0.0}") +
-                          (s.Ifade is null ? "" : $" Kendi ifadesi: \"{s.Ifade}\""));
+                          (s.Ifade is null ? "" : $" Kendi ifadesi: \"{s.Ifade}\"") +
+                          (s.SorguTutanagi is null ? "" : $"\n  Sorgu tutanağı:\n{s.SorguTutanagi}"));
 
         sb.AppendLine();
         sb.AppendLine("DELİLLER");

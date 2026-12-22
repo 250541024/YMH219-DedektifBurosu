@@ -134,6 +134,10 @@ namespace DedektifBurosu.DataAccess.Migrations
                         .HasMaxLength(250)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("SorguTutanagi")
+                        .HasMaxLength(4000)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Soyad")
                         .IsRequired()
                         .HasMaxLength(50)

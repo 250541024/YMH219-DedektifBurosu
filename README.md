@@ -121,14 +121,10 @@ Vaka dosyasındaki **Vaka Asistanı** butonu, vakanın şüphelilerini, deliller
 ifadelerini Google Gemini modeline gönderir. Asistan vakayı özetler, ifadeler ve deliller
 arasındaki çelişkileri gösterir ve dedektife sonraki adımları önerir. Dedektif ayrıca serbest
 soru sorabilir; önceki sorular hatırlandığı için devam soruları da anlaşılır.
-Şüpheli seçilince görünen **Sorgu Soruları** butonu, seçili şüpheli için motivasyonuna, alibisine
-ve ona bağlı delillere dayanan 5 sorgu sorusunu amaçlarıyla birlikte hazırlar.
-Ardından **Sorguyu Başlat** ile sorgu odası açılır: yapay zeka şüpheliyi canlandırır ve sorulara
-onun ağzından, yalnızca dosyadaki bilgilere dayanarak yanıt verir. Bu bir canlandırmadır; yanıtlar
-vaka dosyasına kaydedilmez ve delil sayılmaz.
+Şüphelilerin ifadeleri ve sorgu tutanakları da asistanın okuduğu dosyanın parçasıdır.
 
-- Asistan ve sorgu odası aynı sohbet bileşenini (`SohbetGorunumu`) kullanır: sorular sağda,
-  yanıtlar solda balon olarak sıralanır; balona sağ tıklayınca metin kopyalanabilir.
+- Sohbet kendi bileşenimizle (`SohbetGorunumu`) gösterilir: sorular sağda, yanıtlar solda
+  balon olarak sıralanır; balona sağ tıklayınca metin kopyalanabilir.
 - Asistan yalnızca dosyadaki bilgilere dayanacak ve kimseyi kesin olarak suçlamayacak
   şekilde yönlendirilir; karar her zaman dedektife aittir.
 - İstek sürerken ekran donmaz (`async`/`await`); form kapatılırsa istek iptal edilir.
@@ -159,7 +155,7 @@ vakaları büronun açık/çözülen sayılarına ve dedektiflerin kapattığı 
 **Gerçek vaka** (`gercek/cinaralti-eczanesi.json`): Dosyada çözüm yoktur; suçlunun kim olduğunu
 kimse bilmez. Vaka normal bir vaka gibi açılır ve düzenlenebilir. Puanlama modeli şüphe
 yüzdelerini hesaplar; Vaka Asistanı dosyayı inceleyip her şüpheliye kendi tahmin yüzdesini
-ve gerekçesini verir; sorgu odasında şüpheliler sorgulanabilir. Bunlar tahmindir; suçluyu
+ve gerekçesini verir. Bunlar tahmindir; suçluyu
 seçip vakayı kapatmak dedektife aittir.
 
 **Eğitim vakası** (`egitim/` klasöründeki dokuz örnek: zehirlenme ve otel cinayeti, kundaklama,
@@ -168,8 +164,7 @@ açıklaması) da varsa vaka, dedektiflerin pratik yapması için bir eğitim va
 
 - Vaka açıkken şüphe yüzdeleri ve delil puanları gizlenir; şüpheli ve delil listesi
   değiştirilemez. Dedektif yalnızca yanıltıcı bulduğu delilleri sahte işaretleyebilir.
-- Eğitim vakası sabit bir senaryodur: şüpheliler sorgulanmaz (Sorgu Soruları ve sorgu odası
-  kapalıdır). Her şüphelinin önceden alınmış ifadesi dosyadadır; şüpheli seçilince sağda okunur.
+- Eğitim vakası sabit bir senaryodur. Her şüphelinin önceden alınmış ifadesi dosyadadır; şüpheli seçilince sağda okunur.
 - Bir delil seçilince açıklamasının ve tanık ifadesinin tamamı sağda okunur. Ara rapor, olay
   anlatımı ve tanık ifadeleriyle birlikte yazdırılabilir.
 - Vaka Asistanı gizli çözümü bilmez. **Tahmin Et** butonuyla dosyayı kendisi inceler, her
@@ -239,6 +234,7 @@ erDiagram
         string Motivasyon
         bool AlibiVarMi
         string Ifade
+        string SorguTutanagi
     }
     Deliller {
         int Id PK

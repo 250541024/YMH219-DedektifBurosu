@@ -62,19 +62,40 @@ public static class DemoVeri
             "Müzenin borçları var; tablonun sigorta bedeli çok yüksek.", alibiVarMi: false)
         {
             Ifade = "Sigorta bedelini değerleme raporuna göre yükselttik, bunda gizli bir şey yok. Müzenin borcu " +
-                    "olduğu doğru, ama ben bu müzeye yirmi yılımı verdim. O gece evdeydim, haberi sabah aldım."
+                    "olduğu doğru, ama ben bu müzeye yirmi yılımı verdim. O gece evdeydim, haberi sabah aldım.",
+            SorguTutanagi = Sorgu(
+                ("Sigorta bedeli neden hırsızlıktan bir ay önce artırıldı?",
+                 "Değerleme raporu öyle gerektirdi. Zamanlamanın kötü göründüğünün farkındayım, ama raporu ben yazmadım."),
+                ("Poliçenin elimizdeki kopyası imzasız. İmzalı aslı nerede?",
+                 "Sigorta şirketinde olmalı. Arşivde arattırıyorum, bulunca size iletirim."),
+                ("O gece evde olduğunuzu doğrulayacak biri var mı?",
+                 "Hayır, yalnızdım. Telefonum açıktı ama arayan olmadı."))
         };
         var bekci = new Supheli("Hasan", "Demir", 48,
             "Maaşına haciz gelmiş, paraya ihtiyacı var.", alibiVarMi: true)
         {
             Ifade = "Bütün gece kulübedeydim, kamera da bunu gösterir. Hastaydım, o yüzden salonları dolaşmaya " +
-                    "çıkmadım; bu benim hatam. Ama ne bir ses duydum ne de tabloya elimi sürdüm."
+                    "çıkmadım; bu benim hatam. Ama ne bir ses duydum ne de tabloya elimi sürdüm.",
+            SorguTutanagi = Sorgu(
+                ("Gece turuna neden çıkmadınız?",
+                 "Ateşim vardı, ayakta duramıyordum. Yerime bakacak kimse de yoktu, söylemeye çekindim."),
+                ("Maaşınızdaki haciz ne zamandır sürüyor?",
+                 "Altı aydır. Bir arkadaşıma kefil olmuştum, o ödemeyince borç bana kaldı."),
+                ("Kulübenin kaydı bulanık. Görüntüdekinin siz olduğunuzdan nasıl emin olacağız?",
+                 "Başka kim olacak? O gece binada benden başka görevli yoktu."))
         };
         var restorator = new Supheli("Elif", "Yıldız", 35,
             "Tablonun birebir kopyasını yapabilecek tek kişi.", alibiVarMi: false)
         {
             Ifade = "Geçen ay tablonun bakımını ben yaptım, çerçevesini söküp taktım; izim oradan kalmış olabilir. " +
-                    "O gece evdeydim, yalnızdım. Burak Tunç'la hep aynı işlere teklif veririz, beni hiç sevmez."
+                    "O gece evdeydim, yalnızdım. Burak Tunç'la hep aynı işlere teklif veririz, beni hiç sevmez.",
+            SorguTutanagi = Sorgu(
+                ("Parmak iziniz çerçevenin iç kenarında. Oraya nasıl geldi?",
+                 "Bakım sırasında çerçeveyi söküp taktım. İç kenarına dokunmadan o iş yapılmaz."),
+                ("Burak Tunç sizi gece ikiye doğru müzenin arka sokağında gördüğünü söylüyor.",
+                 "Yanılıyor ya da yalan söylüyor, evdeydim. O karanlıkta kimi seçebilmiş?"),
+                ("Tablonun bir kopyasını hiç yaptınız mı?",
+                 "Yıllar önce, öğrenciyken bir deneme yapmıştım. Şimdi nerede olduğunu bile bilmiyorum."))
         };
         tablo.SupheliEkle(mudur);
         tablo.SupheliEkle(bekci);
@@ -115,19 +136,40 @@ public static class DemoVeri
             "Şirket hesaplarındaki açığın ortaya çıkmasından korkuyor.", alibiVarMi: false)
         {
             Ifade = "Tuncay'la otoparkta beş dakika konuştum, hafta sonu yapacağımız bir maç için. Hesaplarda açık " +
-                    "falan yok, olsa benim haberim olurdu. Ondan sonra eve gittim, yalnız yaşıyorum."
+                    "falan yok, olsa benim haberim olurdu. Ondan sonra eve gittim, yalnız yaşıyorum.",
+            SorguTutanagi = Sorgu(
+                ("Otopark kaydında Tuncay'la konuşuyorsunuz. Konu neydi?",
+                 "Hafta sonu maç vardı, onu konuştuk. Beş dakika sürmedi."),
+                ("Çekmecesinden 2,3 milyon liralık açığı gösteren imzalı bir not çıktı.",
+                 "O notu ilk kez sizden duyuyorum. Bir hesap hatası olmalı; bana böyle bir şey söylemedi."),
+                ("Eve gittiğinizi kim doğrulayabilir?",
+                 "Kimse. Yalnız yaşıyorum dedim ya."))
         };
         var esi = new Supheli("Derya", "Koç", 39,
             "Boşanma davası sürüyor; kocasının hayat sigortasının lehdarı.", alibiVarMi: true)
         {
             Ifade = "O akşam kız kardeşimdeydim, sabaha kadar oradaydım. Evet tartışıyorduk ama onun kaybolmasını " +
-                    "hiç istemezdim. Sigortayı yıllar önce o yaptırdı, ben unutmuştum bile."
+                    "hiç istemezdim. Sigortayı yıllar önce o yaptırdı, ben unutmuştum bile.",
+            SorguTutanagi = Sorgu(
+                ("Komşunuz o akşam evinizden bağırış sesleri duymuş.",
+                 "Ben evde değildim, kız kardeşimdeydim. Tuncay eve uğradıysa kiminle tartıştığını bilmiyorum."),
+                ("Hayat sigortasından para alacak kişi sizsiniz.",
+                 "Poliçeyi yıllar önce Tuncay yaptırdı. Siz sormasanız aklıma bile gelmezdi."),
+                ("Tuncay'ı en son ne zaman gördünüz?",
+                 "O sabah, evden çıkarken. Pek konuşmadık."))
         };
         var tefeci = new Supheli("Bora", "Sezer", 41,
             "Tuncay'dan 400 bin lira kumar borcu alacağı var ve süresi dolmuştu.", alibiVarMi: false)
         {
             Ifade = "Parasını istedim, o kadar. Kafede sesimizi yükselttik, sonra o çıktı gitti. Beni ilgilendiren " +
-                    "alacağım; kaybolan biri borç ödemez, ona bir şey olmasını ben niye isteyeyim?"
+                    "alacağım; kaybolan biri borç ödemez, ona bir şey olmasını ben niye isteyeyim?",
+            SorguTutanagi = Sorgu(
+                ("Garson, Tuncay'ı tehdit ettiğinizi söylüyor.",
+                 "Alacağımı istedim, üç gün süre verdim. Buna tehdit denmez."),
+                ("Arabasının kapısındaki parmak izi için ne diyeceksiniz?",
+                 "Bir ara arabasına yaslanıp konuşmuşuzdur. Ne zaman olduğunu hatırlamıyorum."),
+                ("Tuncay kafeden çıkınca ne yaptınız?",
+                 "Bir çay daha içip kalktım. Peşinden gitmedim."))
         };
         muhasebeci.SupheliEkle(ortak);
         muhasebeci.SupheliEkle(esi);
@@ -176,19 +218,40 @@ public static class DemoVeri
             "Şirkete var olmayan hizmetler için fatura kesmiş.", alibiVarMi: false)
         {
             Ifade = "Ben hizmeti verdim, faturasını kestim. Şirketin kayıtları eksikse bu benim suçum değil. " +
-                    "Gizem Hanım her işi onayladı, sorun olsa o fark ederdi."
+                    "Gizem Hanım her işi onayladı, sorun olsa o fark ederdi.",
+            SorguTutanagi = Sorgu(
+                ("Depo bakımını ve yazılım desteğini kim yaptı?",
+                 "Taşeron çalıştırdım. İsimlerini şu an hatırlamıyorum."),
+                ("Ödemeler geldiği gün kişisel hesabınıza aktarılmış.",
+                 "Şirket benim, para da benim. Bunda ne var?"),
+                ("Gizem Uçar'ın masasındaki hazır onay listesini siz mi getirdiniz?",
+                 "İşi kolaylaştırmak için getirdim. Her tedarikçi yapar bunu."))
         };
         var satinAlma = new Supheli("Gizem", "Uçar", 29,
             "Faturaları onaylayan kişi.", alibiVarMi: false)
         {
             Ifade = "Onayları sistemde ben verdim, ama Volkan Bey her seferinde müdürün haberi olduğunu söyledi. " +
-                    "Yeni başlamıştım, sorgulayamadım. Tek kuruş almadım."
+                    "Yeni başlamıştım, sorgulayamadım. Tek kuruş almadım.",
+            SorguTutanagi = Sorgu(
+                ("Müdürün haberi olup olmadığını neden ona sormadınız?",
+                 "Yeni başlamıştım. Volkan Bey şirketin eski çalışanıydı, sözüne güvendim."),
+                ("Volkan Er'le sık sık öğle yemeğine çıkıyormuşsunuz.",
+                 "Evet, çıkardık. İyi davranıyordu, arkadaşım sandım."),
+                ("Onayladığınız işlerin yapıldığını kontrol ettiniz mi?",
+                 "Hayır. Depoya inip bakmadım, buna çok pişmanım."))
         };
         var finans = new Supheli("Halil", "Duman", 53,
             "Ödemeleri onaylayan son kişi; denetimden önce arşive girdiği konuşuluyor.", alibiVarMi: false)
         {
             Ifade = "Ödemeler benim önüme gelmeden yapılmış. Arşive o gün başka bir dosya için girdim, " +
-                    "klasörlere dokunmadım."
+                    "klasörlere dokunmadım.",
+            SorguTutanagi = Sorgu(
+                ("Arşiv kamerası denetimden önceki akşam odaya girdiğinizi gösteriyor.",
+                 "Girdim. Başka bir dosyaya bakıyordum, denetimle ilgisi yoktu."),
+                ("1,8 milyon liralık ödeme nasıl gözünüzden kaçtı?",
+                 "Sekiz aya yayılmış. Bana toplu özet geliyordu, faturalar tek tek önüme gelmiyordu."),
+                ("Bazı klasörlerin yeri değişmiş.",
+                 "Ben dokunmadım. Benden sonra giren olduysa onu bilemem."))
         };
         fatura.SupheliEkle(tedarikci);
         fatura.SupheliEkle(satinAlma);
@@ -231,25 +294,53 @@ public static class DemoVeri
             "Tek varis; kumar ve kredi kartı borçları yüzünden icralık.", alibiVarMi: false)
         {
             Ifade = "Amcamı o akşam ziyaret ettim, borç istemek için, saklamıyorum. Ama saat on gibi çıktım, " +
-                    "o sağdı. Heykelde izim varsa normal, o odaya yüz kere girdim."
+                    "o sağdı. Heykelde izim varsa normal, o odaya yüz kere girdim.",
+            SorguTutanagi = Sorgu(
+                ("Bahçe kapısı kamerası sizi 23.10'da yalıya girerken gösteriyor.",
+                 "O saatte çoktan çıkmıştım. O kameranın saati bozuk, evdeki herkes bilir."),
+                ("Heykeldeki iz silinmeye çalışılmış.",
+                 "Heykeli defalarca elime aldım. Silmeye çalışan ben olsam izimi bırakır mıydım?"),
+                ("Amcanız istediğiniz borcu verdi mi?",
+                 "\"Düşüneceğim\" dedi. Ben de üstelemedim, çıktım."))
         };
         var asistan = new Supheli("Melis", "Karaca", 29,
             "Yeni vasiyet taslağı imzalanırsa servetin yarısı ona kalacaktı.", alibiVarMi: false)
         {
             Ifade = "Vasiyetten haberim yoktu, Nevzat Bey'in bana bunu söylemesi için bir sebep yoktu. O gece " +
-                    "evdeydim, yalnızdım. İskeleye hiç gitmedim."
+                    "evdeydim, yalnızdım. İskeleye hiç gitmedim.",
+            SorguTutanagi = Sorgu(
+                ("Yeni vasiyet taslağında servetin yarısı size bırakılıyor.",
+                 "Bunu siz söyleyene kadar bilmiyordum. Çok şaşırdım."),
+                ("Bir balıkçı gece yarısına doğru iskelede, elinde dosya olan bir kadın görmüş.",
+                 "Ben değildim. O gece evden çıkmadım, ama bunu kanıtlayamam."),
+                ("Çalışma odasına kimler girebiliyordu?",
+                 "İşim gereği ben girerdim, Sibel Hanım da girerdi. Evraklarını ise kendisi kaldırırdı."))
         };
         var ortagi = new Supheli("Rıza", "Tunalı", 58,
             "Müzayede şirketi yüzünden Nevzat Bey'le dava aşamasına gelmişlerdi.", alibiVarMi: true)
         {
             Ifade = "Davamız vardı, evet, ama ben işimi mahkemede hallederim. O gece Etiler'de bir restoranda " +
-                    "on kişiyle yemekteydim, hesap fişi de bende."
+                    "on kişiyle yemekteydim, hesap fişi de bende.",
+            SorguTutanagi = Sorgu(
+                ("Avukatın ihtarnamesi elinize geçince ne yaptınız?",
+                 "Kızdım, ama avukatıma verdim. Cevabını o yazacaktı."),
+                ("O gece restorandan hiç ayrıldınız mı?",
+                 "Gece yarısını geçene kadar masadaydım. Yanımdaki on kişiye sorabilirsiniz."),
+                ("Nevzat Bey'in ölümü bu anlaşmazlığı nasıl etkiler?",
+                 "İşimi kolaylaştırmaz. Şimdi de varisiyle uğraşacağım."))
         };
         var kahya = new Supheli("Sibel", "Öztürk", 47,
             "On iki yıllık işinden çıkarılacağını öğrenmişti.", alibiVarMi: false)
         {
             Ifade = "Tartıştık çünkü on iki yılın sonunda kapı önüne konuyordum. Ama ben saat dokuzda odama " +
-                    "çekildim, sabah onu ben buldum. Ellerim titriyordu, polisi ben aradım."
+                    "çekildim, sabah onu ben buldum. Ellerim titriyordu, polisi ben aradım.",
+            SorguTutanagi = Sorgu(
+                ("\"Bunu size ödeteceğim\" dediniz mi?",
+                 "Dedim. Tazminatımı kastettim, hakkımı mahkemede arayacaktım."),
+                ("Gece bir ses duydunuz mu?",
+                 "Hayır. Odam alt katta, arka tarafta. Yorgundum, erkenden uyudum."),
+                ("Sabah odaya girince nelere dokundunuz?",
+                 "Omzuna dokundum, sonra telefona koştum. Başka hiçbir şeye elimi sürmedim."))
         };
         cinayet.SupheliEkle(yegen);
         cinayet.SupheliEkle(asistan);
@@ -298,19 +389,40 @@ public static class DemoVeri
             "Kumar yüzünden 250 bin lira borcu var; kasanın şifresini biliyor.", alibiVarMi: true)
         {
             Ifade = "Borcum var, doğru, ama o gece arkadaşımın düğünündeydim, yüz kişi gördü. Akşam dükkânın " +
-                    "önünden geçtim, telefonumu almak için uğradım, hepsi bu."
+                    "önünden geçtim, telefonumu almak için uğradım, hepsi bu.",
+            SorguTutanagi = Sorgu(
+                ("Mahalle bekçisi saat ona doğru kepengi yokladığınızı görmüş.",
+                 "Telefonumu içeride unutmuştum, açık mı diye baktım. Kapalıydı, düğüne döndüm."),
+                ("250 bin lira borcu nasıl ödeyecektiniz?",
+                 "Maaşımdan, taksit taksit. Tarık Bey'den avans da isteyecektim."),
+                ("Kasanın şifresini kimseye söylediniz mi?",
+                 "Hayır. Ama Gökhan sistemi kurarken yanımızdaydı, tuşlara basarken görmüş olabilir."))
         };
         var teknisyen = new Supheli("Gökhan", "Ural", 38,
             "Kamera ve alarm sistemini kuran kişi; sisteme uzaktan erişebiliyor.", alibiVarMi: false)
         {
             Ifade = "Sistemi ben kurdum, o yüzden kasada izim olması normal. Kameralar sık sık bağlantı " +
-                    "kaybeder, o gece de öyle olmuş olmalı. Ben evde uyuyordum."
+                    "kaybeder, o gece de öyle olmuş olmalı. Ben evde uyuyordum.",
+            SorguTutanagi = Sorgu(
+                ("Aracınız gece 01.05'te dükkânın önünde görünüyor.",
+                 "Yanlış görmüşsünüzdür, ben evde uyuyordum. O araçtan İstanbul'da çok var."),
+                ("Kameralar sizin kullanıcı hesabınızla kapatılmış.",
+                 "Şifremi biri öğrenmiş olabilir. Bu işlerde olur böyle şeyler."),
+                ("Kasadaki iziniz taze. Dükkâna en son ne zaman gittiniz?",
+                 "İki ay önce, kurulumda. Belki bir kez daha uğramışımdır, hatırlamıyorum."))
         };
         var sahibininEsi = new Supheli("Nalan", "Sezgin", 52,
             "Soygundan bir ay önce mücevher sigortasının bedelini iki katına çıkardı.", alibiVarMi: true)
         {
             Ifade = "Sigortayı fiyatlar arttığı için yükselttik, bunu eşim de biliyordu. O gece evdeydik, " +
-                    "telefonla haber verdiklerinde ikimiz de uyuyorduk."
+                    "telefonla haber verdiklerinde ikimiz de uyuyorduk.",
+            SorguTutanagi = Sorgu(
+                ("Sigorta bedelini neden iki katına çıkardınız?",
+                 "Altın fiyatı arttı. Eski bedel zararımızı karşılamazdı."),
+                ("Kasanın şifresini en son ne zaman kullandınız?",
+                 "Aylar oldu. Dükkâna pek uğramam, kasayı eşim açar."),
+                ("O gece evden çıkan oldu mu?",
+                 "Hayır, ikimiz de evdeydik. Haberi telefonla aldık."))
         };
         soygun.SupheliEkle(tezgahtar);
         soygun.SupheliEkle(teknisyen);
@@ -351,19 +463,40 @@ public static class DemoVeri
             "O sabah ilk kez izin aldı; kuzeninin galerisi var.", alibiVarMi: false)
         {
             Ifade = "Annem hastaydı, o yüzden izin aldım. Telefonumun şarjı bitmişti, sabah hastanedeydim. " +
-                    "Haldun Bey'e on yıldır hizmet ediyorum, ona kötülük edecek son kişi benim."
+                    "Haldun Bey'e on yıldır hizmet ediyorum, ona kötülük edecek son kişi benim.",
+            SorguTutanagi = Sorgu(
+                ("Minibüs, kuzeninizin galerisinden kiralanmış.",
+                 "Bunu sizden öğreniyorum. Kuzenim her gün araç kiralar, bana tek tek anlatmaz."),
+                ("Telefonunuz 06.30 ile 09.00 arasında kapalıydı.",
+                 "Şarjı bitmişti. Hastanede priz bulunca açtım."),
+                ("Annenizin hastanede kaydı var mı?",
+                 "Sıra beklerken kendine geldi, kayıt açtırmadan çıktık."))
         };
         var ogul = new Supheli("Alp", "Akyol", 30,
             "Kumar borçları var; babası hisselerini satmasına izin vermiyor.", alibiVarMi: true)
         {
             Ifade = "Babamla kavgalıydık ama o benim babam. O sabah Ankara'daydım, toplantıdaydım. " +
-                    "Fidyeyi ödemek için elimden geleni yapıyorum."
+                    "Fidyeyi ödemek için elimden geleni yapıyorum.",
+            SorguTutanagi = Sorgu(
+                ("Fidye mesajında babanızın kalp ilacı geçiyor. Bunu kimler biliyordu?",
+                 "Ailemiz ve evde çalışanlar. Dışarıdan birinin bilmesi mümkün değil."),
+                ("Hakkınızda icra takibi var.",
+                 "Borcum var, saklamıyorum. Ama kendi babamı kaçırtacak biri değilim."),
+                ("Ankara'da olduğunuzu kim doğrular?",
+                 "Toplantıdaki herkes. İsterseniz isimlerini vereyim."))
         };
         var eskiOrtak = new Supheli("Fehmi", "Durmaz", 60,
             "Haldun Bey'e açtığı tazminat davasını kaybetti; mahkeme çıkışında onu tehdit etti.", alibiVarMi: false)
         {
             Ifade = "Kızgındım, mahkemede bağırdım, doğru. Ama ben adam kaçıracak biri değilim. O sabah " +
-                    "evdeydim, yalnız yaşıyorum."
+                    "evdeydim, yalnız yaşıyorum.",
+            SorguTutanagi = Sorgu(
+                ("\"Bunun hesabını sana başka türlü sorarım\" derken ne kastettiniz?",
+                 "Kararı üst mahkemeye taşıyacaktım. O anın siniriyle ağzımdan öyle çıktı."),
+                ("O sabah evde olduğunuzu gören var mı?",
+                 "Hayır. Yalnız yaşıyorum, sabahları da geç kalkarım."),
+                ("Haldun Bey'in sabah kaçta evden çıktığını biliyor muydunuz?",
+                 "Ortakken bilirdim. Ayrıldığımızdan beri mahkeme dışında görüşmedik."))
         };
         kacirma.SupheliEkle(sofor);
         kacirma.SupheliEkle(ogul);
@@ -406,25 +539,53 @@ public static class DemoVeri
             "İşlemlerin çoğu onun kullanıcı adıyla yapılmış.", alibiVarMi: false)
         {
             Ifade = "Şifremi Serhat'la paylaştım, büyük hataydı. Ama ben tek kuruş almadım. İşlemlerin bir " +
-                    "kısmı ben izindeyken yapılmış, bunu kayıtlarda görebilirsiniz."
+                    "kısmı ben izindeyken yapılmış, bunu kayıtlarda görebilirsiniz.",
+            SorguTutanagi = Sorgu(
+                ("Çekimlerin 212'si sizin kullanıcı adınızla yapılmış.",
+                 "Kullanıcı adı benim, ama o işlemlerin hepsini ben yapmadım."),
+                ("Şifrenizi Serhat Oral'dan başka bilen var mıydı?",
+                 "Benim söylediğim kimse yok. Ama bir kâğıda yazmıştım, masamda gören olmuş olabilir."),
+                ("İzinden dönünce olağandışı bir şey fark ettiniz mi?",
+                 "Bilgisayarım açık bırakılmıştı. Serhat'a sordum, \"Acil bir iş vardı\" dedi."))
         };
         var operasyon = new Supheli("Serhat", "Oral", 35,
             "Merve'nin şifresini biliyor; son bir yılda pahalı bir araba aldı.", alibiVarMi: false)
         {
             Ifade = "Merve'nin şifresini bir iki kez kullandım, o kadar. Arabayı babamın mirasıyla aldım. " +
-                    "Hesapları açan ben değilim."
+                    "Hesapları açan ben değilim.",
+            SorguTutanagi = Sorgu(
+                ("Merve izindeyken onun bilgisayarında çalışırken görülüyorsunuz.",
+                 "Bekleyen bir müşteri vardı, işini bitirdim. Bir iki kereyi geçmez."),
+                ("2,1 milyon liralık aracı peşin almışsınız.",
+                 "Babamdan miras kaldı dedim. Belgelerini getirebilirim."),
+                ("Üç sahte hesabı kim açmış olabilir?",
+                 "Bilmiyorum. Şubede hesap açabilen tek kişi ben değilim."))
         };
         var subeMuduru = new Supheli("Hakan", "Sevinç", 48,
             "İşlemleri onaylayan son kişi; şube hedeflerini tutturmak için baskı altında.", alibiVarMi: false)
         {
             Ifade = "Günde yüzlerce işlem onaylıyorum, küçük tutarlara tek tek bakmak mümkün değil. " +
-                    "Benim imzam her işlemde var ama bu benim yaptığım anlamına gelmez."
+                    "Benim imzam her işlemde var ama bu benim yaptığım anlamına gelmez.",
+            SorguTutanagi = Sorgu(
+                ("Müşterinin kızına neden kimseye söylememesini istediniz?",
+                 "Panik çıkmasın istedim. Önce şubede araştırıp sonra bildirecektim."),
+                ("Neden iki hafta beklediniz?",
+                 "Kayıtların incelenmesini bekliyordum. Geç kaldığımı kabul ediyorum."),
+                ("On dört ay boyunca hiçbir şey dikkatinizi çekmedi mi?",
+                 "Tutarlar küçüktü. Onay ekranında yüzlerce satırın arasında kayboluyor."))
         };
         var bilgiIslem = new Supheli("Cansu", "Bilen", 31,
             "Sistem kayıtlarına erişebiliyor; bazı kayıtların silindiği görüldü.", alibiVarMi: false)
         {
             Ifade = "Kayıtlar otomatik temizlikte silinmiş olabilir, bunu raporladım. Benim müşteri " +
-                    "hesaplarına erişimim yok."
+                    "hesaplarına erişimim yok.",
+            SorguTutanagi = Sorgu(
+                ("Sahte hesapların açılış kayıtları yönetici hesabıyla silinmiş.",
+                 "Otomatik temizlik de o hesapla çalışır. Elle silindiği kesin mi?"),
+                ("Temizlik neden yalnızca bu üç hesabın kaydını silmiş?",
+                 "Buna cevabım yok. Bana da tuhaf geldi."),
+                ("Silinen kayıtları kime bildirdiniz?",
+                 "Müdür beye yazdım. Bir yanıt almadım."))
         };
         zimmet.SupheliEkle(gise);
         zimmet.SupheliEkle(operasyon);
@@ -460,6 +621,10 @@ public static class DemoVeri
         soygun.Kapat(teknisyen, "Çalınan altınların bir kısmı teknisyenin kiraladığı depoda bulundu.", bugun.AddDays(-22).AddHours(11));
         db.SaveChanges();
     }
+
+    /// <summary>Soru ve yanıtları tutanak metnine çevirir.</summary>
+    private static string Sorgu(params (string Soru, string Yanit)[] konusma) =>
+        string.Join("\n\n", konusma.Select(k => $"Soru: {k.Soru}\nYanıt: {k.Yanit}"));
 
     private static Ekip EkipKur(string ad, params Dedektif[] kadro)
     {

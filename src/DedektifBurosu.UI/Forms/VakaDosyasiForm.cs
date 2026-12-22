@@ -93,11 +93,9 @@ public partial class VakaDosyasiForm : XtraForm
         _yukleniyor = false;
 
         // Kullanılamayan işlemler gri durmaz, hiç görünmez.
-        // Eğitim vakası sabit bir senaryodur; düzenlenmez ve şüphelileri sorgulanmaz, ifadeleri dosyadadır.
-        // Sorgu soruları yalnızca okur; kapalı büro vakasında da kullanılabilir.
+        // Eğitim vakası sabit bir senaryodur; düzenlenmez.
         btnSupheliYeni.Visible = btnSupheliDuzenle.Visible = btnSupheliSil.Visible =
             btnDelilYeni.Visible = btnDelilDuzenle.Visible = btnDelilSil.Visible = Duzenlenebilir;
-        btnSorgu.Visible = !_vaka.BulmacaMi;
         btnSahte.Visible = btnVakaKapat.Visible = _vaka.AcikMi;
         btnVakaKapat.Text = _vaka.BulmacaMi ? "Suçluyu Seç" : "Vakayı Kapat";
         btnBulmaca.Visible = OkumaButonuVar;
@@ -225,14 +223,6 @@ public partial class VakaDosyasiForm : XtraForm
     private void btnRapor_Click(object sender, EventArgs e) => Mesaj.Calistir(() => RaporGosterici.Goster(new VakaRaporu(_vaka)));
 
     // ---------- Şüpheli işlemleri ----------
-
-    /// <summary>Seçili şüpheli için yapay zekaya sorgu soruları hazırlatır.</summary>
-    private void btnSorgu_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
-    {
-        var satir = viewSupheli.SeciliSatir<SupheliSatiri>("şüpheli");
-        using var form = new VakaAsistaniForm(_asistanOlustur(_vaka.Id), _vaka.Baslik, satir.TamAd);
-        form.ShowDialog(this);
-    });
 
     private void btnSupheliYeni_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
     {

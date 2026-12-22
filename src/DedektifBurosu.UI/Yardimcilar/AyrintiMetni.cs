@@ -19,6 +19,8 @@ public static class AyrintiMetni
         };
         if (supheli.Ifade is not null)
             bolumler.Add(new("Şüphelinin ifadesi", $"\"{supheli.Ifade}\""));
+        if (supheli.SorguTutanagi is not null)
+            bolumler.Add(new("Sorgu tutanağı", supheli.SorguTutanagi));
         bolumler.Add(new("İlgili deliller", supheli.Deliller.Count == 0
             ? "Bu şüpheliyle ilişkili delil yok."
             : string.Join("\n", supheli.Deliller.OrderBy(d => d.BulunmaTarihi).Select(d => $"• {d.TurAdi}: {d.Aciklama}"))));

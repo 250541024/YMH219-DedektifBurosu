@@ -30,7 +30,6 @@ partial class VakaAsistaniForm
         lblBaslik = new DevExpress.XtraEditors.LabelControl();
         lblBilgi = new DevExpress.XtraEditors.LabelControl();
         btnAnaliz = new DevExpress.XtraEditors.SimpleButton();
-        btnSorguBaslat = new DevExpress.XtraEditors.SimpleButton();
         stkUst = new DevExpress.Utils.Layout.StackPanel();
         pnlUst = new DevExpress.XtraEditors.PanelControl();
         sohbet = new DedektifBurosu.UI.Kontroller.SohbetGorunumu();
@@ -80,19 +79,9 @@ partial class VakaAsistaniForm
         btnAnaliz.Text = "Vakayı Analiz Et";
         btnAnaliz.Click += btnAnaliz_Click;
         // 
-        // btnSorguBaslat
-        // 
-        btnSorguBaslat.Margin = new Padding(4, 3, 4, 3);
-        btnSorguBaslat.Name = "btnSorguBaslat";
-        btnSorguBaslat.Size = new Size(140, 36);
-        btnSorguBaslat.Text = "Sorguyu Başlat";
-        btnSorguBaslat.Visible = false;
-        btnSorguBaslat.Click += btnSorguBaslat_Click;
-        // 
         // stkUst
         // 
         stkUst.Controls.Add(btnAnaliz);
-        stkUst.Controls.Add(btnSorguBaslat);
         stkUst.Dock = DockStyle.Right;
         stkUst.LayoutDirection = DevExpress.Utils.Layout.StackPanelLayoutDirection.RightToLeft;
         stkUst.Name = "stkUst";
@@ -175,7 +164,6 @@ partial class VakaAsistaniForm
     private DevExpress.XtraEditors.LabelControl lblBaslik;
     private DevExpress.XtraEditors.LabelControl lblBilgi;
     private DevExpress.XtraEditors.SimpleButton btnAnaliz;
-    private DevExpress.XtraEditors.SimpleButton btnSorguBaslat;
     private DevExpress.Utils.Layout.StackPanel stkUst;
     private DevExpress.XtraEditors.PanelControl pnlUst;
     private DedektifBurosu.UI.Kontroller.SohbetGorunumu sohbet;

@@ -39,12 +39,15 @@ partial class SupheliForm
         chkAlibi = new DevExpress.XtraEditors.CheckEdit();
         lblIfade = new DevExpress.XtraEditors.LabelControl();
         txtIfade = new DevExpress.XtraEditors.MemoEdit();
+        lblSorgu = new DevExpress.XtraEditors.LabelControl();
+        txtSorgu = new DevExpress.XtraEditors.MemoEdit();
         ((System.ComponentModel.ISupportInitialize)txtAd.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtSoyad.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)spnYas.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtMotivasyon.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)chkAlibi.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtIfade.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)txtSorgu.Properties).BeginInit();
         SuspendLayout();
         // 
         // lblAd
@@ -144,14 +147,30 @@ partial class SupheliForm
         txtIfade.Location = new Point(150, 274);
         txtIfade.Name = "txtIfade";
         txtIfade.Properties.MaxLength = 2000;
-        txtIfade.Size = new Size(290, 110);
+        txtIfade.Size = new Size(290, 90);
         txtIfade.TabIndex = 5;
+        // 
+        // lblSorgu
+        // 
+        lblSorgu.Location = new Point(24, 388);
+        lblSorgu.Name = "lblSorgu";
+        lblSorgu.Size = new Size(90, 16);
+        lblSorgu.TabIndex = 56;
+        lblSorgu.Text = "Sorgu tutanağı";
+        // 
+        // txtSorgu
+        // 
+        txtSorgu.Location = new Point(150, 380);
+        txtSorgu.Name = "txtSorgu";
+        txtSorgu.Properties.MaxLength = 4000;
+        txtSorgu.Size = new Size(290, 120);
+        txtSorgu.TabIndex = 6;
         // 
         // SupheliForm
         // 
         AutoScaleDimensions = new SizeF(7F, 16F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(480, 500);
+        ClientSize = new Size(480, 616);
         Controls.Add(lblAd);
         Controls.Add(txtAd);
         Controls.Add(lblSoyad);
@@ -164,6 +183,8 @@ partial class SupheliForm
         Controls.Add(chkAlibi);
         Controls.Add(lblIfade);
         Controls.Add(txtIfade);
+        Controls.Add(lblSorgu);
+        Controls.Add(txtSorgu);
         Name = "SupheliForm";
         Text = "Şüpheli";
         ((System.ComponentModel.ISupportInitialize)txtAd.Properties).EndInit();
@@ -172,6 +193,7 @@ partial class SupheliForm
         ((System.ComponentModel.ISupportInitialize)txtMotivasyon.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)chkAlibi.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)txtIfade.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)txtSorgu.Properties).EndInit();
         ResumeLayout(false);
         PerformLayout();
     }
@@ -190,4 +212,6 @@ partial class SupheliForm
     private DevExpress.XtraEditors.CheckEdit chkAlibi;
     private DevExpress.XtraEditors.LabelControl lblIfade;
     private DevExpress.XtraEditors.MemoEdit txtIfade;
+    private DevExpress.XtraEditors.LabelControl lblSorgu;
+    private DevExpress.XtraEditors.MemoEdit txtSorgu;
 }

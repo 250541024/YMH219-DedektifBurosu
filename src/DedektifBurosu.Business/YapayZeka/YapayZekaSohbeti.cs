@@ -5,7 +5,7 @@ namespace DedektifBurosu.Business.YapayZeka;
 /// <summary>
 /// Vaka dosyası üzerine yapay zeka ile yapılan bir sohbetin ortak kısmı: vaka metnini ilk mesajla
 /// gönderir, soru-yanıt geçmişini tutar, yanıtı temizler. Modelin nasıl davranacağını
-/// (Talimat) alt sınıflar belirler: VakaAsistani yardımcı asistan, SupheliSorgusu şüpheli rolü.
+/// (Talimat) alt sınıf belirler.
 /// </summary>
 public abstract class YapayZekaSohbeti
 {

@@ -26,6 +26,7 @@ public partial class SupheliForm : KayitFormu
         AlanEsle("Yaş", spnYas);
         AlanEsle("Motivasyon", txtMotivasyon);
         AlanEsle("Şüpheli ifadesi", txtIfade);
+        AlanEsle("Sorgu tutanağı", txtSorgu);
 
         Text = supheli is null ? "Yeni Şüpheli" : $"Şüpheli Düzenle — {supheli.TamAd}";
         txtAd.Text = supheli?.Ad;
@@ -34,7 +35,11 @@ public partial class SupheliForm : KayitFormu
         txtMotivasyon.Text = supheli?.Motivasyon;
         chkAlibi.Checked = supheli?.AlibiVarMi ?? false;
         txtIfade.Text = supheli?.Ifade;
+        txtSorgu.Text = supheli?.SorguTutanagi?.ReplaceLineEndings();
     }
+
+    /// <summary>Kutu satır sonlarını Windows biçiminde tutar; kayıtta tek biçim kullanılır.</summary>
+    private string SorguMetni => txtSorgu.Text.ReplaceLineEndings("\n");
 
     protected override void Kaydet()
     {
@@ -43,14 +48,15 @@ public partial class SupheliForm : KayitFormu
         if (_id is int id)
         {
             _servis.SupheliGuncelle(_vakaId, id, txtAd.Text, txtSoyad.Text, yas, txtMotivasyon.Text,
-                                    chkAlibi.Checked, txtIfade.Text);
+                                    chkAlibi.Checked, txtIfade.Text, SorguMetni);
             KayitId = id;
         }
         else
         {
             var supheli = new Supheli(txtAd.Text, txtSoyad.Text, yas, txtMotivasyon.Text, chkAlibi.Checked)
             {
-                Ifade = txtIfade.Text
+                Ifade = txtIfade.Text,
+                SorguTutanagi = SorguMetni
             };
             _servis.SupheliEkle(_vakaId, supheli);
             KayitId = supheli.Id;

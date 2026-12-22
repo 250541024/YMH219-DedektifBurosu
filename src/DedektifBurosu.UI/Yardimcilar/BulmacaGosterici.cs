@@ -12,10 +12,11 @@ public static class BulmacaGosterici
             return;
 
         string yonerge = vaka.BulmacaMi
-            ? "Bu bir eğitim vakası; çözümü önceden biliniyor. Sorgu yapılmaz; şüphelilerin ifadeleri, deliller ve " +
+            ? "Bu bir eğitim vakası; çözümü önceden biliniyor. Şüphelilerin ifadeleri, deliller ve " +
               "tanık ifadeleri vaka dosyasında. Bir satırı seçince " +
               "tamamı sağda görünür. Suçluyu bulduğunuzda \"Suçluyu Seç\" butonuna basın."
-            : "Şüpheliler ve deliller vaka dosyasında. Vakayı Asistan ve sorgu odasıyla inceleyebilir, " +
+            : "Şüpheliler ve deliller vaka dosyasında. Bir şüpheliyi seçince ifadesi ve varsa sorgu tutanağı sağda görünür. " +
+              "Vakayı Asistan ile inceleyebilir, " +
               "kararınızı verdiğinizde \"Vakayı Kapat\" ile suçluyu seçebilirsiniz.";
         using var form = new OkumaForm($"Olay Anlatımı — {vaka.Baslik}", vaka.Baslik,
                                        new() { new("", vaka.OlayAnlatimi), new("Ne yapmalı?", yonerge) });

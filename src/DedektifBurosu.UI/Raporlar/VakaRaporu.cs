@@ -69,6 +69,19 @@ public class VakaRaporu : BuroRaporu
             }
         }
 
+        var sorgulananlar = vaka.Supheliler.Where(s => s.SorguTutanagi is not null).OrderBy(s => s.TamAd).ToList();
+        if (sorgulananlar.Count > 0)
+        {
+            Bosluk(16);
+            Yaz("SORGU TUTANAKLARI", 11, bold: true);
+            foreach (var s in sorgulananlar)
+            {
+                Bosluk(6);
+                Yaz(s.TamAd, bold: true);
+                Yaz(s.SorguTutanagi!);
+            }
+        }
+
         Bosluk(16);
         Yaz("DELİLLER", 11, bold: true);
         // Her delil kendi özetini yazar (Ozetle): tür adı ve türe özel ayrıntılar delilden gelir.

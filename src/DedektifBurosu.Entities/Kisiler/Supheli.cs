@@ -11,6 +11,7 @@ public class Supheli : Kisi
 {
     private string _motivasyon = string.Empty;
     private string? _ifade;
+    private string? _sorguTutanagi;
     private double _supheYuzdesi;
     private readonly List<Delil> _deliller = new();
 
@@ -26,12 +27,22 @@ public class Supheli : Kisi
 
     /// <summary>
     /// Şüphelinin soruşturmada alınmış ifadesi (kendi anlatımı). Dosyadan yüklenir ya da
-    /// şüpheli formunda yazılır; boş olabilir. Eğitim vakasında sorgu yapılmaz, şüpheliler yalnızca bu ifadeyle konuşur.
+    /// şüpheli formunda yazılır; boş olabilir.
     /// </summary>
     public string? Ifade
     {
         get => _ifade;
         set => _ifade = string.IsNullOrWhiteSpace(value) ? null : Dogrula.BosOlamaz(value, "Şüpheli ifadesi", 2000);
+    }
+
+    /// <summary>
+    /// Dedektifin soruları ve şüphelinin yanıtları. İfade gibi bir beyandır: delil sayılmaz,
+    /// şüphe yüzdesini etkilemez. Boş olabilir.
+    /// </summary>
+    public string? SorguTutanagi
+    {
+        get => _sorguTutanagi;
+        set => _sorguTutanagi = string.IsNullOrWhiteSpace(value) ? null : Dogrula.BosOlamaz(value, "Sorgu tutanağı", 4000);
     }
 
     /// <summary>Şüphelinin doğrulanmış bir alibisi varsa skoru yarıya iner.</summary>

@@ -15,6 +15,7 @@ public class SupheliYapilandirmasi : IEntityTypeConfiguration<Supheli>
         builder.Property(s => s.Soyad).HasMaxLength(50).IsRequired();
         builder.Property(s => s.Motivasyon).HasMaxLength(250).IsRequired();
         builder.Property(s => s.Ifade).HasMaxLength(2000);
+        builder.Property(s => s.SorguTutanagi).HasMaxLength(4000);
 
         // Şüphe yüzdesi her açılışta delillerden yeniden hesaplanır; saklanmaz.
         builder.Ignore(s => s.SupheYuzdesi);

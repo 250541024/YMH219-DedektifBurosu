@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using DedektifBurosu.Business.YapayZeka;
 using DedektifBurosu.UI.Yardimcilar;
 using DevExpress.XtraEditors;
@@ -14,14 +13,11 @@ public partial class VakaAsistaniForm : XtraForm
     private readonly VakaAsistani _asistan;
     private readonly CancellationTokenSource _iptal = new();
 
-    /// <param name="sorgulanacakSupheli">Verilirse form açılır açılmaz bu kişi için sorgu soruları istenir.</param>
-    public VakaAsistaniForm(VakaAsistani asistan, string vakaBasligi, string? sorgulanacakSupheli = null)
+    public VakaAsistaniForm(VakaAsistani asistan, string vakaBasligi)
     {
-        _sorgulanacakSupheli = sorgulanacakSupheli;
         InitializeComponent();
         this.ProgramIkonu();
         _asistan = asistan;
-        _vakaBasligi = vakaBasligi;
         Text = $"Vaka Asistanı — {vakaBasligi}";
         btnSor.AnaButon();
         sohbet.Karsilama = "Vakanın genel değerlendirmesi için \"Vakayı Analiz Et\" butonuna basın veya " +
@@ -38,35 +34,6 @@ public partial class VakaAsistaniForm : XtraForm
         }
         ActiveControl = txtSoru;
     }
-
-    private readonly string? _sorgulanacakSupheli;
-    private readonly string _vakaBasligi;
-    private List<string> _hazirSorular = new();
-
-    protected override async void OnShown(EventArgs e)
-    {
-        base.OnShown(e);
-        if (_sorgulanacakSupheli is not string ad)
-            return;
-
-        string? sorular = null;
-        await IstekGonder($"{ad} için sorgu soruları hazırla", async iptal => sorular = await _asistan.SorguSorulariAsync(ad, iptal));
-        if (sorular is null)
-            return;
-
-        // "1. ..." ile başlayan satırlar sorgu odasında hazır soru olarak listelenir. Model bazen
-        // "- 1." veya "1)" yazar; bu biçimler de tanınır.
-        _hazirSorular = Regex.Matches(sorular, @"^\s*(?:[-–•*]\s*)?([1-9])\s*[.):]\s+(.+?)\s*$", RegexOptions.Multiline)
-                             .Select(m => m.Groups[2].Value).ToList();
-        btnSorguBaslat.Visible = true;
-    }
-
-    /// <summary>Yapay zekanın şüpheliyi canlandırdığı sorgu odasını açar.</summary>
-    private void btnSorguBaslat_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
-    {
-        using var form = new SorguOdasiForm(_asistan.SorguBaslat(_sorgulanacakSupheli!), _vakaBasligi, _hazirSorular);
-        form.ShowDialog(this);
-    });
 
     private async void btnAnaliz_Click(object sender, EventArgs e) =>
         await IstekGonder(_asistan.BulmacaModu ? "Tahmin et" : "Vakayı analiz et", iptal => _asistan.AnalizEtAsync(iptal));
@@ -116,7 +83,7 @@ public partial class VakaAsistaniForm : XtraForm
 
     private void Mesgul(bool mesgul)
     {
-        btnAnaliz.Enabled = btnSor.Enabled = txtSoru.Enabled = btnSorguBaslat.Enabled = !mesgul;
+        btnAnaliz.Enabled = btnSor.Enabled = txtSoru.Enabled = !mesgul;
         UseWaitCursor = mesgul;
         if (!mesgul)
             txtSoru.Focus();

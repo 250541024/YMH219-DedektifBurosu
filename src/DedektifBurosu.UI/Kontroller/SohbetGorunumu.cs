@@ -6,7 +6,7 @@ using DevExpress.XtraEditors;
 namespace DedektifBurosu.UI.Kontroller;
 
 /// <summary>
-/// Vaka Asistanı ve sorgu odasının ortak sohbet alanı: dedektifin soruları sağda, yanıtlar
+/// Vaka Asistanı'nın sohbet alanı: dedektifin soruları sağda, yanıtlar
 /// solda balon olarak sıralanır. Boşken ortada ne yapılacağını anlatan yazı durur.
 /// </summary>
 [DesignerCategory("Code")]
