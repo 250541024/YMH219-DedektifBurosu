@@ -1,6 +1,7 @@
 using DedektifBurosu.Entities.Deliller;
 using DedektifBurosu.Entities.Enums;
 using DedektifBurosu.Entities.Kisiler;
+using DedektifBurosu.Entities.Vakalar;
 
 namespace DedektifBurosu.UI.Yardimcilar;
 
@@ -17,13 +18,26 @@ public static class AyrintiMetni
             new("", $"{supheli.Yas} yaşında, {(supheli.AlibiVarMi ? "alibisi var" : "alibisi yok")}"),
             new("Motivasyon", supheli.Motivasyon)
         };
-        if (supheli.Ifade is not null)
-            bolumler.Add(new("Şüphelinin ifadesi", $"\"{supheli.Ifade}\""));
-        if (supheli.SorguTutanagi is not null)
-            bolumler.Add(new("Sorgu tutanağı", supheli.SorguTutanagi));
         bolumler.Add(new("İlgili deliller", supheli.Deliller.Count == 0
             ? "Bu şüpheliyle ilişkili delil yok."
             : string.Join("\n", supheli.Deliller.OrderBy(d => d.BulunmaTarihi).Select(d => $"• {d.TurAdi}: {d.Aciklama}"))));
+        return bolumler;
+    }
+
+    /// <summary>Vakadaki bütün beyanlar: önce şüphelilerin ifadeleri ve sorguları, sonra tanıklar.</summary>
+    public static List<Bolum> Ifadeler(Vaka vaka)
+    {
+        var bolumler = new List<Bolum>();
+        foreach (var supheli in vaka.Supheliler.OrderBy(s => s.TamAd))
+        {
+            if (supheli.Ifade is not null)
+                bolumler.Add(new($"Şüpheli {supheli.TamAd}: ifadesi", $"\"{supheli.Ifade}\""));
+            if (supheli.SorguTutanagi is not null)
+                bolumler.Add(new($"Şüpheli {supheli.TamAd}: sorgu tutanağı", supheli.SorguTutanagi));
+        }
+        foreach (var tanik in vaka.Deliller.OfType<TanikIfadesi>().OrderBy(t => t.BulunmaTarihi))
+            bolumler.Add(new($"Tanık {tanik.TanikAdi}" + (tanik.Supheli is null ? "" : $": {tanik.Supheli.TamAd} hakkında") +
+                             (tanik.SahteMi ? " (sahte işaretlendi)" : ""), $"\"{tanik.Ifade}\""));
         return bolumler;
     }
 

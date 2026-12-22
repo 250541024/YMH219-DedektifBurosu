@@ -36,6 +36,7 @@ partial class VakaDosyasiForm
         stkUst = new DevExpress.Utils.Layout.StackPanel();
         pnlUst = new DevExpress.XtraEditors.PanelControl();
         lblSupheliler = new DevExpress.XtraEditors.LabelControl();
+        btnIfadeler = new DevExpress.XtraEditors.SimpleButton();
         btnSupheliYeni = new DevExpress.XtraEditors.SimpleButton();
         pnlSuphelilerBaslik = new DevExpress.XtraEditors.PanelControl();
         pnlSupheliler = new DevExpress.XtraEditors.PanelControl();
@@ -197,6 +198,15 @@ partial class VakaDosyasiForm
         lblSupheliler.Size = new Size(90, 25);
         lblSupheliler.Text = "Şüpheliler";
         // 
+        // btnIfadeler
+        // 
+        btnIfadeler.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnIfadeler.Location = new Point(456, 7);
+        btnIfadeler.Name = "btnIfadeler";
+        btnIfadeler.Size = new Size(170, 34);
+        btnIfadeler.Text = "İfadeler ve Sorgular";
+        btnIfadeler.Click += btnIfadeler_Click;
+        // 
         // btnSupheliYeni
         // 
         btnSupheliYeni.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -210,6 +220,7 @@ partial class VakaDosyasiForm
         // 
         pnlSuphelilerBaslik.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
         pnlSuphelilerBaslik.Controls.Add(lblSupheliler);
+        pnlSuphelilerBaslik.Controls.Add(btnIfadeler);
         pnlSuphelilerBaslik.Controls.Add(btnSupheliYeni);
         pnlSuphelilerBaslik.Dock = DockStyle.Top;
         pnlSuphelilerBaslik.Name = "pnlSuphelilerBaslik";
@@ -595,6 +606,7 @@ partial class VakaDosyasiForm
     private DevExpress.Utils.Layout.StackPanel stkUst;
     private DevExpress.XtraEditors.PanelControl pnlUst;
     private DevExpress.XtraEditors.LabelControl lblSupheliler;
+    private DevExpress.XtraEditors.SimpleButton btnIfadeler;
     private DevExpress.XtraEditors.SimpleButton btnSupheliYeni;
     private DevExpress.XtraEditors.PanelControl pnlSuphelilerBaslik;
     private DevExpress.XtraEditors.PanelControl pnlSupheliler;
