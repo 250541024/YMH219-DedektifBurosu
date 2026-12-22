@@ -225,6 +225,10 @@ erDiagram
         int SucluSupheliId FK
         datetime KapanisTarihi
         string KapanisNotu
+        string OlayAnlatimi
+        int BulmacaGercekSucluId
+        string BulmacaCozumAciklamasi
+        string BulmacaCozumYolu
     }
     Supheliler {
         int Id PK
@@ -234,6 +238,7 @@ erDiagram
         int Yas
         string Motivasyon
         bool AlibiVarMi
+        string Ifade
     }
     Deliller {
         int Id PK
@@ -272,7 +277,7 @@ erDiagram
 
 ## Proje Durumu
 
-Proje 9–20 Aralık 2026 arasında aşamalı olarak geliştirilmektedir.
+Proje 9–22 Aralık 2026 arasında aşamalı olarak geliştirilmektedir.
 
 - [x] Çözüm iskeleti ve katmanlar
 - [x] Varlık sınıfları (OOP yapısı)

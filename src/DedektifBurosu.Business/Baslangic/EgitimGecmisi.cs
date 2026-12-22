@@ -45,8 +45,9 @@ public static class EgitimGecmisi
         int secilen = dogru ? gercekSuclu
             : vaka.Supheliler.Where(s => s.Id != gercekSuclu).OrderByDescending(s => s.Deliller.Count).First().Id;
 
-        // Kapanış günleri birbirinden farklıdır; açılıştan önce ve bugünden sonra olamaz.
-        DateTime tarih = vaka.AcilisTarihi.Date.AddDays(1 + sira * 7 % 13).AddHours(9 + sira % 9);
+        // Vaka, son delil bulunduktan sonra kapanır; kapanış açılıştan önce ve bugünden sonra olamaz.
+        DateTime sonDelil = vaka.Deliller.Max(d => d.BulunmaTarihi);
+        DateTime tarih = sonDelil.Date.AddDays(1 + sira * 7 % 13).AddHours(9 + sira % 9);
         if (tarih > DateTime.Now)
             tarih = DateTime.Now.AddHours(-(sira + 1));
         if (tarih < vaka.AcilisTarihi)

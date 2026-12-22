@@ -47,13 +47,35 @@ public static class DemoVeri
         // ---------- 1) Kayıp Tablo Vakası (açık, sunumun ana vakası) ----------
         var tablo = new Vaka("Kayıp Tablo Vakası", VakaTuru.Hirsizlik, bugun.AddDays(-4));
         tablo.EkipAta(atlas);
+        tablo.OlayAnlatimi =
+            "Şehir Sanat Müzesi'nin en değerli eseri olan \"Boğazda Sabah\" tablosu, müze sabah açılırken yerinde " +
+            "bulunamadı. Tablo çerçevesinden dikkatle çıkarılmış, boş çerçeve duvarda bırakılmıştı. Kapılarda zorlama " +
+            "izi yoktu, alarm da gece boyunca çalmamıştı.\n\n" +
+            "Müze müdürü Kemal Aras, müzenin borçlarıyla uğraşıyor; tablonun sigorta bedeli hırsızlıktan bir ay önce " +
+            "artırılmış. Gece bekçisi Hasan Demir'in maaşında haciz var; o gece binada görevli tek kişi oydu. " +
+            "Restoratör Elif Yıldız ise geçen ay tablonun bakımını yaptı ve onun birebir kopyasını yapabilecek " +
+            "tek kişi olarak biliniyor.\n\n" +
+            "Çerçevede bir parmak izi bulundu, ancak izin o geceden mi kaldığı, daha önce mi oluştuğu yoksa birini " +
+            "suçlamak için mi bırakıldığı belli değil. Ekip, delillerin hangisine güvenilebileceğine karar vermeli.";
 
         var mudur = new Supheli("Kemal", "Aras", 56,
-            "Müzenin borçları var; tablonun sigorta bedeli çok yüksek.", alibiVarMi: false);
+            "Müzenin borçları var; tablonun sigorta bedeli çok yüksek.", alibiVarMi: false)
+        {
+            Ifade = "Sigorta bedelini değerleme raporuna göre yükselttik, bunda gizli bir şey yok. Müzenin borcu " +
+                    "olduğu doğru, ama ben bu müzeye yirmi yılımı verdim. O gece evdeydim, haberi sabah aldım."
+        };
         var bekci = new Supheli("Hasan", "Demir", 48,
-            "Maaşına haciz gelmiş, paraya ihtiyacı var.", alibiVarMi: true);
+            "Maaşına haciz gelmiş, paraya ihtiyacı var.", alibiVarMi: true)
+        {
+            Ifade = "Bütün gece kulübedeydim, kamera da bunu gösterir. Hastaydım, o yüzden salonları dolaşmaya " +
+                    "çıkmadım; bu benim hatam. Ama ne bir ses duydum ne de tabloya elimi sürdüm."
+        };
         var restorator = new Supheli("Elif", "Yıldız", 35,
-            "Tablonun birebir kopyasını yapabilecek tek kişi.", alibiVarMi: false);
+            "Tablonun birebir kopyasını yapabilecek tek kişi.", alibiVarMi: false)
+        {
+            Ifade = "Geçen ay tablonun bakımını ben yaptım, çerçevesini söküp taktım; izim oradan kalmış olabilir. " +
+                    "O gece evdeydim, yalnızdım. Burak Tunç'la hep aynı işlere teklif veririz, beni hiç sevmez."
+        };
         tablo.SupheliEkle(mudur);
         tablo.SupheliEkle(bekci);
         tablo.SupheliEkle(restorator);
@@ -78,7 +100,7 @@ public static class DemoVeri
         var muhasebeci = new Vaka("Kayıp Muhasebeci", VakaTuru.KayipKisi, bugun.AddDays(-6));
         muhasebeci.EkipAta(pusula);
         muhasebeci.OlayAnlatimi =
-            "Yener İnşaat'ın 46 yaşındaki muhasebecisi Tuncay Yener, cuma akşamı şirketten çıktıktan sonra " +
+            "Yener İnşaat'ın 46 yaşındaki muhasebecisi Tuncay Yener, akşam şirketten çıktıktan sonra " +
             "bir daha görülmedi. Telefonu aynı gece saat 23.40'ta Haydarpaşa civarında kapandı; arabası iki gün " +
             "sonra Kadıköy'de bir sokakta, kapıları kilitlenmemiş halde bulundu.\n\n" +
             "Kaybolmadan bir hafta önce Tuncay, şirketin hesaplarında 2,3 milyon liralık açık bulduğunu yakın " +
@@ -131,7 +153,7 @@ public static class DemoVeri
         muhasebeci.DelilEkle(new TanikIfadesi(
             "Kafe garsonunun ifadesi.", bugun.AddDays(-3),
             tanikAdi: "Emre Taş",
-            ifade: "Saat on bir civarı iki adam köşedeki masada kavga etti. İri olan, \"Pazartesiye kadar " +
+            ifade: "Saat on bir civarı iki adam köşedeki masada kavga etti. İri olan, \"Üç güne kadar " +
                    "getirmezsen görürsün\" dedi. Zayıf olan, yani kaybolan bey, hesabı ödemeden çıktı gitti.",
             iliski: TanikIliskisi.Tanimiyor, gorusMesafesiMetre: 8), tefeci);
         db.Vakalar.Add(muhasebeci);
@@ -144,7 +166,7 @@ public static class DemoVeri
             "1,8 milyon liralık ödeme yapıldığı görüldü. Faturalarda depo bakımı ve yazılım desteği yazıyor, ancak " +
             "şirkette bu işlerin yapıldığına dair hiçbir kayıt yok.\n\n" +
             "Er Danışmanlık'ın sahibi Volkan Er, şirketin eski çalışanı. Faturaların hepsini satın alma uzmanı " +
-            "Gizem Uçar onaylamış; Gizem, onayları müdürünün talimatıyla verdiğini söylüyor. Finans müdürü " +
+            "Gizem Uçar onaylamış; Gizem, Volkan Er'in kendisine müdürün haberi olduğunu söylediğini anlatıyor. Finans müdürü " +
             "Halil Duman ise ödemelerin kendi bilgisi dışında yapıldığını iddia ediyor. Denetimden bir gün önce " +
             "arşiv odasındaki bazı klasörlerin yerinin değiştiği de fark edildi.\n\n" +
             "Ekip; faturaları kimin hazırladığını, ödemelerin nereye gittiğini ve onay zincirinde kimin " +
@@ -193,7 +215,7 @@ public static class DemoVeri
         var cinayet = new Vaka("Bebek Yalısında Cinayet", VakaTuru.Cinayet, bugun.AddDays(-3));
         cinayet.EkipAta(mercek);
         cinayet.OlayAnlatimi =
-            "Emekli koleksiyoncu Nevzat Erdem (68), salı sabahı Bebek'teki yalısının çalışma odasında ölü " +
+            "Emekli koleksiyoncu Nevzat Erdem (68), sabah saatlerinde Bebek'teki yalısının çalışma odasında ölü " +
             "bulundu. Otopsiye göre ölüm, gece 23.00 ile 00.30 arasında başa alınan sert bir darbeyle " +
             "gerçekleşti. Cinayet aleti, odadaki bronz at heykeli; heykel halının üzerinde, silinmeye " +
             "çalışılmış halde bulundu. Kasa açık değildi, odadan bir şey alınmamıştı.\n\n" +
@@ -263,7 +285,7 @@ public static class DemoVeri
         var soygun = new Vaka("Nişantaşı Kuyumcu Soygunu", VakaTuru.Hirsizlik, bugun.AddDays(-30));
         soygun.EkipAta(kartal);
         soygun.OlayAnlatimi =
-            "Nişantaşı'ndaki Sezgin Kuyumculuk'un kasası pazar gecesi açılarak yaklaşık 3 kilo altın ve 40 pırlanta " +
+            "Nişantaşı'ndaki Sezgin Kuyumculuk'un kasası gece yarısından sonra açılarak yaklaşık 3 kilo altın ve 40 pırlanta " +
             "yüzük çalındı. Kapı ve vitrin zorlanmamıştı; kasa kendi şifresiyle açılmıştı. Dükkânın güvenlik " +
             "kameraları gece 01.12'de kapanmış, alarm ise hiç çalmamıştı.\n\n" +
             "Kasanın şifresini dükkân sahibi Tarık Sezgin, eşi Nalan Sezgin ve tezgâhtar Ozan Kılıç biliyor. " +
@@ -317,7 +339,7 @@ public static class DemoVeri
         var kacirma = new Vaka("Beykoz'da Kaçırılan İş İnsanı", VakaTuru.KayipKisi, bugun.AddDays(-5));
         kacirma.EkipAta(kartal);
         kacirma.OlayAnlatimi =
-            "Lojistik şirketi sahibi Haldun Akyol (58), pazartesi sabahı 07.18'de Beykoz'daki evinin önünde " +
+            "Lojistik şirketi sahibi Haldun Akyol (58), sabah 07.18'de Beykoz'daki evinin önünde " +
             "aracına binerken beyaz bir minibüse zorla bindirildi. Minibüsün plakasının sahte olduğu anlaşıldı. " +
             "Aynı akşam aileye gönderilen mesajda 10 milyon lira fidye istendi ve Haldun Bey'in kalp ilacını " +
             "düzenli almazsa \"fazla dayanamayacağı\" yazıldı. Bu ilacı aile ve evdeki çalışanlar dışında kimse bilmiyor.\n\n" +
@@ -413,7 +435,7 @@ public static class DemoVeri
             orijinalMi: true, imzaliMi: false), gise);
         zimmet.DelilEkle(new Belge(
             "İzin çizelgesi; çekimlerin 38'i Merve Duru izindeyken yapılmış.", bugun.AddDays(-6),
-            orijinalMi: true, imzaliMi: true), gise);
+            orijinalMi: true, imzaliMi: true), null);
         zimmet.DelilEkle(new Belge(
             "Araç satış sözleşmesi; Serhat Oral 2,1 milyon liralık aracı peşin ödemiş.", bugun.AddDays(-6),
             orijinalMi: false, imzaliMi: true), operasyon);

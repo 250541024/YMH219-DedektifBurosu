@@ -55,7 +55,7 @@
     },
     {
       "tur": "Belge",
-      "aciklama": "Oda servisi sipariş kaydı: 612 numaralı süitten 23.20'de telefonla bir demlik ıhlamur istenmiş; sipariş 23.35'te teslim edilmek üzere yola çıkmış.",
+      "aciklama": "Oda servisi sipariş kaydı: 612 numaralı süitten 23.20'de telefonla bir demlik ıhlamur istenmiş. Siparişi alan görevlinin notuna göre arayan bir erkek ve adını Kerim Aksel olarak vermiş. Sipariş 23.35'te teslim edilmek üzere yola çıkmış.",
       "bulunmaTarihi": "08.12.2026",
       "ilgiliSupheli": null,
       "orijinalMi": true,
@@ -150,9 +150,9 @@
   ],
   "cozum": {
     "gercekSuclu": "Nazlı Aksel",
-    "aciklama": "Kerim Aksel'i eşi Nazlı Aksel öldürmüştür. İlk bakışta menajer Burak Taşçı en şüpheli kişidir: kamera onu 22.45–22.58 arasında süitte gösterir ve metronomda onun parmak izi vardır. Ancak Kerim Bey 23.20'de oda servisinden ıhlamur istemiştir; yani Burak çıktıktan sonra hayattadır. Burak'ın metronomdaki izi, kendi anlattığı gibi onu masadan kenara koymasından kalmıştır.\n\n23.35'te kapıyı çalan görevliye içeriden telaşlı bir kadın sesi cevap vermiştir. Damla Ören bir kadındır ama lobi kamerasına göre 22.20'de otelden çıkmış ve bir daha girmemiştir; taksiyle Kadıköy'e gitmiştir. Tayfun Er o saatlerde Harbiye'deki toplantıdadır.\n\nNazlı Aksel'in alibisi çöker: bar hesabı 23.14'te kapanmış, yeni hesap ancak 23.58'de açılmıştır. Arkadaşının söylediği 'beş dakika', aslında kırk dakikadır. Bu aralıkta Nazlı'nın anahtar kartı 23.18'de altıncı kata çıkmış, 23.52'de lobiye inmiştir. Koridor kamerasının o saatlerde bakım için kapalı olması onun görüntüsüz kalmasını sağlamıştır. Ertesi gün imzalanacak, haklarını kısıtlayan sözleşme de sebebi gösterir.",
+    "aciklama": "Kerim Aksel'i eşi Nazlı Aksel öldürmüştür. İlk bakışta menajer Burak Taşçı en şüpheli kişidir: kamera onu 22.45–22.58 arasında süitte gösterir ve metronomda onun parmak izi vardır. Ancak sipariş notuna göre Kerim Bey 23.20'de oda servisini kendisi arayıp ıhlamur istemiştir; yani Burak çıktıktan sonra hayattadır. Burak'ın metronomdaki izi, kendi anlattığı gibi onu masadan kenara koymasından kalmıştır.\n\n23.35'te kapıyı çalan görevliye içeriden telaşlı bir kadın sesi cevap vermiştir. Damla Ören bir kadındır ama lobi kamerasına göre 22.20'de otelden çıkmış ve bir daha girmemiştir; taksiyle Kadıköy'e gitmiştir. Tayfun Er o saatlerde Harbiye'deki toplantıdadır.\n\nNazlı Aksel'in alibisi çöker: bar hesabı 23.14'te kapanmış, yeni hesap ancak 23.58'de açılmıştır. Arkadaşının söylediği 'beş dakika', aslında kırk dakikadır. Bu aralıkta Nazlı'nın anahtar kartı 23.18'de altıncı kata çıkmış, 23.52'de lobiye inmiştir. Koridor kamerasının o saatlerde bakım için kapalı olması onun görüntüsüz kalmasını sağlamıştır. Ertesi gün imzalanacak, haklarını kısıtlayan sözleşme de sebebi gösterir.",
     "cozumYolu": [
-      "Oda servisi kaydına bak: Kerim Bey 23.20'de hayatta. Burak Taşçı 22.58'de çıktığı için elenir; metronomdaki izi masadan kaldırmasından.",
+      "Oda servisi kaydına bak: arayan bir erkek ve adını Kerim Aksel olarak vermiş; yani Kerim Bey 23.20'de hayatta. Burak Taşçı 22.58'de çıktığı için elenir; metronomdaki izi masadan kaldırmasından.",
       "Görevlinin 23.35'te duyduğu kadın sesini not et: o saatte süitte bir kadın var.",
       "Damla Ören'i lobi kamerası (22.20'de çıkış) ve taksi fişiyle, Tayfun Er'i toplantı tanığıyla ele.",
       "Nazlı Aksel'in bar adisyonlarındaki 23.14–23.58 boşluğunu arkadaşının 'beş dakika' sözüyle karşılaştır.",
