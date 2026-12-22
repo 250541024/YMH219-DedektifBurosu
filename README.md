@@ -108,6 +108,8 @@ puanları toplanır: iki tanık bulanık bir kamera kaydını geçer, üç tanı
   hatırlanır. Raporlar kâğıda basıldığı için her iki modda da açık renklidir.
 - **Kısayollar:** Ctrl+N yeni kayıt, Ctrl+F arama; listelerde Enter açar, F2 düzenler, Delete
   siler. Vaka dosyasında Esc pencereyi kapatır.
+- **Geri:** Vaka dosyası, eğitim vakası, Vaka Asistanı ve rapor pencerelerinin sol üstündeki
+  **← Geri** butonu bir önceki ekrana döner.
 - **Excel'e Aktar:** Listede o an görünen vakaları (arama ve filtreler dahil) `.xlsx` dosyasına
   yazar.
 - **Vaka dosyası:** Şüpheliler şüphe yüzdesi çubuklarıyla, deliller puanlarıyla listelenir.

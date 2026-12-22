@@ -18,6 +18,7 @@ public partial class RaporForm : XtraForm
     {
         InitializeComponent();
         this.ProgramIkonu();
+        this.GeriButonu(pnlUst);
         lblBaslik.BasligiSigdir();
         _rapor = rapor;
         Text = $"Rapor — {rapor.DisplayName}";

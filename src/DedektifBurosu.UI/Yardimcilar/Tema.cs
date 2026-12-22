@@ -83,6 +83,27 @@ public static class Tema
         baslik.SizeChanged += (_, _) => Sigdir();
     }
 
+    /// <summary>
+    /// Başlık bölümünün sol üstüne "← Geri" butonu koyar, başlığı sağa kaydırır. Buton pencereyi
+    /// kapatır ve bir önceki ekrana dönülür.
+    /// </summary>
+    public static SimpleButton GeriButonu(this XtraForm form, PanelControl baslikPaneli)
+    {
+        var geri = new SimpleButton
+        {
+            Name = "btnGeri",
+            Text = "← Geri",
+            ToolTip = "Önceki ekrana dön",
+            TabStop = false, // açılışta odak listede veya soru kutusunda kalsın
+            Location = new Point(form.LogicalToDeviceUnits(22), form.LogicalToDeviceUnits(10)),
+            Size = form.LogicalToDeviceUnits(new Size(80, 36))
+        };
+        geri.Click += (_, _) => form.Close();
+        baslikPaneli.Padding = new Padding(form.LogicalToDeviceUnits(104), 0, 0, 0);
+        baslikPaneli.Controls.Add(geri);
+        return geri;
+    }
+
     /// <summary>Süzgeç butonu: seçiliyken açık mavi zeminlidir, sayfanın ana butonuyla yarışmaz.</summary>
     public static void SuzgecButonu(this CheckButton buton)
     {

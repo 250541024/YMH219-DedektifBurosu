@@ -29,6 +29,7 @@ public partial class VakaDosyasiForm : XtraForm
         _olayAnlatiminiGoster = olayAnlatiminiGoster;
         InitializeComponent();
         this.ProgramIkonu();
+        this.GeriButonu(pnlUst);
         lblBaslik.BasligiSigdir();
         viewSupheli.SadeGorunum();
         viewDelil.SadeGorunum();

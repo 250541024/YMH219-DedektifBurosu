@@ -25,6 +25,7 @@ public partial class EgitimVakasiForm : XtraForm
         InitializeComponent();
         lblBilgi.ForeColor = Tema.IkincilYazi;
         this.ProgramIkonu();
+        CancelButton = this.GeriButonu(pnlUst); // Esc de geri döner
         lblBaslik.BasligiSigdir();
         viewDeneme.SadeGorunum();
         btnAc.AnaButon();
