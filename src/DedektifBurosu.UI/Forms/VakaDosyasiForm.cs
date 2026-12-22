@@ -98,9 +98,6 @@ public partial class VakaDosyasiForm : XtraForm
         // Eğitim vakası sabit bir senaryodur; düzenlenmez.
         btnSupheliYeni.Visible = btnSupheliDuzenle.Visible = btnSupheliSil.Visible =
             btnDelilYeni.Visible = btnDelilDuzenle.Visible = btnDelilSil.Visible = Duzenlenebilir;
-        btnIfadeler.Visible = AyrintiMetni.Ifadeler(_vaka).Count > 0;
-        // "Yeni Şüpheli" gizliyken onun yerine geçer.
-        btnIfadeler.Left = (Duzenlenebilir ? btnSupheliYeni.Left - LogicalToDeviceUnits(8) : btnSupheliYeni.Right) - btnIfadeler.Width;
         btnSahte.Visible = btnVakaKapat.Visible = _vaka.AcikMi;
         btnVakaKapat.Text = _vaka.BulmacaMi ? "Suçluyu Seç" : "Vakayı Kapat";
         btnBulmaca.Visible = OkumaButonuVar;
@@ -198,8 +195,9 @@ public partial class VakaDosyasiForm : XtraForm
         BulmacaGosterici.SonucuGoster(this, _vaka);
     });
 
-    /// <summary>Olay anlatımı olan vakada veya kapanmış eğitim vakasında okuma butonu görünür.</summary>
-    private bool OkumaButonuVar => _vaka.OlayAnlatimi is not null || _vaka.CozumGorunurMu;
+    /// <summary>Okunacak olay anlatımı, ifade veya çözüm varsa okuma butonu görünür.</summary>
+    private bool OkumaButonuVar => _vaka.OlayAnlatimi is not null || _vaka.CozumGorunurMu ||
+                                   AyrintiMetni.Ifadeler(_vaka).Count > 0;
 
     /// <summary>Olay anlatımını, kapanmış eğitim vakasında ise çözümü gösterir.</summary>
     private void btnBulmaca_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
@@ -226,13 +224,6 @@ public partial class VakaDosyasiForm : XtraForm
     });
 
     private void btnRapor_Click(object sender, EventArgs e) => Mesaj.Calistir(() => RaporGosterici.Goster(new VakaRaporu(_vaka)));
-
-    /// <summary>Vakadaki bütün ifadeleri ve sorgu tutanaklarını tek pencerede gösterir.</summary>
-    private void btnIfadeler_Click(object sender, EventArgs e) => Mesaj.Calistir(() =>
-    {
-        using var form = new OkumaForm($"İfadeler ve Sorgular — {_vaka.Baslik}", "İfadeler ve Sorgular", AyrintiMetni.Ifadeler(_vaka));
-        form.ShowDialog(this);
-    });
 
     // ---------- Şüpheli işlemleri ----------
 

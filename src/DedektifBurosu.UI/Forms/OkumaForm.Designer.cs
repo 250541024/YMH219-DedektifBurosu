@@ -29,14 +29,19 @@ partial class OkumaForm
     {
         lblBaslik = new DevExpress.XtraEditors.LabelControl();
         pnlUst = new DevExpress.XtraEditors.PanelControl();
+        chkMetin = new DevExpress.XtraEditors.CheckButton();
+        chkIfadeler = new DevExpress.XtraEditors.CheckButton();
+        pnlBolum = new DevExpress.XtraEditors.PanelControl();
         txtMetin = new System.Windows.Forms.RichTextBox();
         pnlMetin = new DevExpress.XtraEditors.PanelControl();
         btnKapat = new DevExpress.XtraEditors.SimpleButton();
         pnlAlt = new DevExpress.XtraEditors.PanelControl();
         ((System.ComponentModel.ISupportInitialize)pnlUst).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)pnlBolum).BeginInit();
         ((System.ComponentModel.ISupportInitialize)pnlMetin).BeginInit();
         ((System.ComponentModel.ISupportInitialize)pnlAlt).BeginInit();
         pnlUst.SuspendLayout();
+        pnlBolum.SuspendLayout();
         pnlMetin.SuspendLayout();
         pnlAlt.SuspendLayout();
         SuspendLayout();
@@ -61,6 +66,35 @@ partial class OkumaForm
         pnlUst.Dock = DockStyle.Top;
         pnlUst.Name = "pnlUst";
         pnlUst.Size = new Size(720, 62);
+        // 
+        // chkMetin
+        // 
+        chkMetin.Checked = true;
+        chkMetin.GroupIndex = 1;
+        chkMetin.Location = new Point(22, 2);
+        chkMetin.Name = "chkMetin";
+        chkMetin.ShowFocusRectangle = DevExpress.Utils.DefaultBoolean.False;
+        chkMetin.Size = new Size(130, 36);
+        chkMetin.Text = "Olay Anlatımı";
+        // 
+        // chkIfadeler
+        // 
+        chkIfadeler.GroupIndex = 1;
+        chkIfadeler.Location = new Point(158, 2);
+        chkIfadeler.Name = "chkIfadeler";
+        chkIfadeler.ShowFocusRectangle = DevExpress.Utils.DefaultBoolean.False;
+        chkIfadeler.Size = new Size(170, 36);
+        chkIfadeler.Text = "İfadeler ve Sorgular";
+        // 
+        // pnlBolum
+        // 
+        pnlBolum.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+        pnlBolum.Controls.Add(chkMetin);
+        pnlBolum.Controls.Add(chkIfadeler);
+        pnlBolum.Dock = DockStyle.Top;
+        pnlBolum.Name = "pnlBolum";
+        pnlBolum.Size = new Size(720, 48);
+        pnlBolum.Visible = false;
         // 
         // txtMetin
         // 
@@ -108,6 +142,7 @@ partial class OkumaForm
         ClientSize = new Size(720, 640);
         Controls.Add(pnlMetin);
         Controls.Add(pnlAlt);
+        Controls.Add(pnlBolum);
         Controls.Add(pnlUst);
         Name = "OkumaForm";
         AcceptButton = btnKapat;
@@ -118,9 +153,11 @@ partial class OkumaForm
         MinimumSize = new Size(520, 400);
         Text = "Okuma";
         ((System.ComponentModel.ISupportInitialize)pnlUst).EndInit();
+        ((System.ComponentModel.ISupportInitialize)pnlBolum).EndInit();
         ((System.ComponentModel.ISupportInitialize)pnlMetin).EndInit();
         ((System.ComponentModel.ISupportInitialize)pnlAlt).EndInit();
         pnlUst.ResumeLayout(false);
+        pnlBolum.ResumeLayout(false);
         pnlMetin.ResumeLayout(false);
         pnlAlt.ResumeLayout(false);
         ResumeLayout(false);
@@ -130,6 +167,9 @@ partial class OkumaForm
 
     private DevExpress.XtraEditors.LabelControl lblBaslik;
     private DevExpress.XtraEditors.PanelControl pnlUst;
+    private DevExpress.XtraEditors.CheckButton chkMetin;
+    private DevExpress.XtraEditors.CheckButton chkIfadeler;
+    private DevExpress.XtraEditors.PanelControl pnlBolum;
     private System.Windows.Forms.RichTextBox txtMetin;
     private DevExpress.XtraEditors.PanelControl pnlMetin;
     private DevExpress.XtraEditors.SimpleButton btnKapat;

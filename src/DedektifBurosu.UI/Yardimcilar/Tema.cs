@@ -122,7 +122,9 @@ public static class Tema
             }
         }
         buton.CheckedChanged += (_, _) => Renklendir();
-        UserLookAndFeel.Default.StyleChanged += (_, _) => Renklendir();
+        void TemaDegisti(object? sender, EventArgs e) => Renklendir();
+        UserLookAndFeel.Default.StyleChanged += TemaDegisti;
+        buton.Disposed += (_, _) => UserLookAndFeel.Default.StyleChanged -= TemaDegisti; // kapanan pencerenin butonu bellekte kalmasın
         Renklendir();
     }
 

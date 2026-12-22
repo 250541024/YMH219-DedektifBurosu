@@ -8,18 +8,20 @@ public static class BulmacaGosterici
 {
     public static void OlayAnlatiminiGoster(IWin32Window sahip, Vaka vaka)
     {
-        if (vaka.OlayAnlatimi is null)
+        var ifadeler = AyrintiMetni.Ifadeler(vaka);
+        if (vaka.OlayAnlatimi is null && ifadeler.Count == 0)
             return;
 
         string yonerge = vaka.BulmacaMi
-            ? "Bu bir eğitim vakası; çözümü önceden biliniyor. Vaka dosyasında \"İfadeler ve Sorgular\" " +
-              "butonu herkesin anlattığını gösterir. Bir delili seçince " +
+            ? "Bu bir eğitim vakası; çözümü önceden biliniyor. Yukarıdaki \"İfadeler ve Sorgular\" " +
+              "bölümü herkesin anlattığını gösterir. Bir delili seçince " +
               "tamamı sağda görünür. Suçluyu bulduğunuzda \"Suçluyu Seç\" butonuna basın."
-            : "Şüpheliler ve deliller vaka dosyasında. \"İfadeler ve Sorgular\" butonu herkesin anlattığını gösterir. " +
+            : "Şüpheliler ve deliller vaka dosyasında. Yukarıdaki \"İfadeler ve Sorgular\" bölümü herkesin anlattığını gösterir. " +
               "Vakayı Asistan ile inceleyebilir, " +
               "kararınızı verdiğinizde \"Vakayı Kapat\" ile suçluyu seçebilirsiniz.";
         using var form = new OkumaForm($"Olay Anlatımı — {vaka.Baslik}", vaka.Baslik,
-                                       new() { new("", vaka.OlayAnlatimi), new("Ne yapmalı?", yonerge) });
+                                       new() { new("", vaka.OlayAnlatimi ?? "Bu vakanın olay anlatımı yazılmamış."), new("Ne yapmalı?", yonerge) });
+        form.IfadeleriEkle("Olay Anlatımı", ifadeler);
         form.ShowDialog(sahip);
     }
 
@@ -46,6 +48,7 @@ public static class BulmacaGosterici
 
         using var form = new OkumaForm($"Eğitim Vakasının Çözümü — {vaka.Baslik}", baslik, bolumler,
                                        dogru ? Tema.CozulenVaka : Tema.Hata);
+        form.IfadeleriEkle("Çözüm", AyrintiMetni.Ifadeler(vaka));
         form.ShowDialog(sahip);
     }
 }

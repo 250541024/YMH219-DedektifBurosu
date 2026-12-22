@@ -116,8 +116,8 @@ puanları toplanır: iki tanık bulanık bir kamera kaydını geçer, üç tanı
   Seçilen satırın ayrıntısı ve o satırla ilgili butonlar sağdaki bölümde görünür. Bir delil
   sahte işaretlenince yüzdeler hemen yeniden hesaplanır. Kapanmış vakanın dosyası yalnızca
   okunabilir.
-- **İfadeler ve Sorgular:** Vaka dosyasındaki bu buton şüphelilerin ifadelerini, sorgu
-  tutanaklarını (soru-yanıt) ve tanık ifadelerini tek pencerede gösterir. Şüphelinin ifadesi ve
+- **İfadeler ve Sorgular:** **Olay Anlatımı** penceresinin üstündeki bu bölüm şüphelilerin
+  ifadelerini, sorgu tutanaklarını (soru-yanıt) ve tanık ifadelerini gösterir. Şüphelinin ifadesi ve
   tutanağı raporda da yer alır; şüpheli formundan yazılıp düzeltilir. Bunlar beyandır: delil
   sayılmaz ve şüphe yüzdesini etkilemez.
 - **Vaka kapatma:** Dedektif suçluyu seçer (şüpheliler yüzdeye göre sıralıdır, kimse önceden
@@ -182,7 +182,7 @@ açıklaması) da varsa vaka, dedektiflerin pratik yapması için bir eğitim va
 
 - Vaka açıkken şüphe yüzdeleri ve delil puanları gizlenir; şüpheli ve delil listesi
   değiştirilemez. Dedektif yalnızca yanıltıcı bulduğu delilleri sahte işaretleyebilir.
-- Eğitim vakası sabit bir senaryodur. Her şüphelinin önceden alınmış ifadesi **İfadeler ve Sorgular** butonuyla okunur.
+- Eğitim vakası sabit bir senaryodur. Her şüphelinin önceden alınmış ifadesi **Olay Anlatımı** penceresindeki **İfadeler ve Sorgular** bölümünde okunur.
 - Bir delil seçilince açıklamasının ve tanık ifadesinin tamamı sağda okunur. Ara rapor, olay
   anlatımı ve tanık ifadeleriyle birlikte yazdırılabilir.
 - Vaka Asistanı gizli çözümü bilmez. **Tahmin Et** butonuyla dosyayı kendisi inceler, her
