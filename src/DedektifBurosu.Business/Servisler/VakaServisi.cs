@@ -113,7 +113,7 @@ public class VakaServisi : ServisTabani
         Degistir(vakaId, (_, vaka) => vaka.SupheliEkle(supheli));
 
     public void SupheliGuncelle(int vakaId, int supheliId, string ad, string soyad, int yas,
-                                string motivasyon, bool alibiVarMi) =>
+                                string motivasyon, bool alibiVarMi, string? ifade) =>
         Degistir(vakaId, (_, vaka) =>
         {
             if (!vaka.AcikMi)
@@ -126,6 +126,7 @@ public class VakaServisi : ServisTabani
             supheli.Yas = yas;
             supheli.Motivasyon = motivasyon;
             supheli.AlibiVarMi = alibiVarMi;
+            supheli.Ifade = ifade;
         });
 
     /// <summary>Şüpheliyi siler; ona bağlı deliller vakada ilişkisiz olarak kalır.</summary>

@@ -37,11 +37,14 @@ partial class SupheliForm
         txtMotivasyon = new DevExpress.XtraEditors.TextEdit();
         lblAlibi = new DevExpress.XtraEditors.LabelControl();
         chkAlibi = new DevExpress.XtraEditors.CheckEdit();
+        lblIfade = new DevExpress.XtraEditors.LabelControl();
+        txtIfade = new DevExpress.XtraEditors.MemoEdit();
         ((System.ComponentModel.ISupportInitialize)txtAd.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtSoyad.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)spnYas.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)txtMotivasyon.Properties).BeginInit();
         ((System.ComponentModel.ISupportInitialize)chkAlibi.Properties).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)txtIfade.Properties).BeginInit();
         SuspendLayout();
         // 
         // lblAd
@@ -128,11 +131,27 @@ partial class SupheliForm
         chkAlibi.Size = new Size(290, 34);
         chkAlibi.TabIndex = 4;
         // 
+        // lblIfade
+        // 
+        lblIfade.Location = new Point(24, 282);
+        lblIfade.Name = "lblIfade";
+        lblIfade.Size = new Size(90, 16);
+        lblIfade.TabIndex = 55;
+        lblIfade.Text = "İfade";
+        // 
+        // txtIfade
+        // 
+        txtIfade.Location = new Point(150, 274);
+        txtIfade.Name = "txtIfade";
+        txtIfade.Properties.MaxLength = 2000;
+        txtIfade.Size = new Size(290, 110);
+        txtIfade.TabIndex = 5;
+        // 
         // SupheliForm
         // 
         AutoScaleDimensions = new SizeF(7F, 16F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(480, 374);
+        ClientSize = new Size(480, 500);
         Controls.Add(lblAd);
         Controls.Add(txtAd);
         Controls.Add(lblSoyad);
@@ -143,6 +162,8 @@ partial class SupheliForm
         Controls.Add(txtMotivasyon);
         Controls.Add(lblAlibi);
         Controls.Add(chkAlibi);
+        Controls.Add(lblIfade);
+        Controls.Add(txtIfade);
         Name = "SupheliForm";
         Text = "Şüpheli";
         ((System.ComponentModel.ISupportInitialize)txtAd.Properties).EndInit();
@@ -150,6 +171,7 @@ partial class SupheliForm
         ((System.ComponentModel.ISupportInitialize)spnYas.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)txtMotivasyon.Properties).EndInit();
         ((System.ComponentModel.ISupportInitialize)chkAlibi.Properties).EndInit();
+        ((System.ComponentModel.ISupportInitialize)txtIfade.Properties).EndInit();
         ResumeLayout(false);
         PerformLayout();
     }
@@ -166,4 +188,6 @@ partial class SupheliForm
     private DevExpress.XtraEditors.TextEdit txtMotivasyon;
     private DevExpress.XtraEditors.LabelControl lblAlibi;
     private DevExpress.XtraEditors.CheckEdit chkAlibi;
+    private DevExpress.XtraEditors.LabelControl lblIfade;
+    private DevExpress.XtraEditors.MemoEdit txtIfade;
 }

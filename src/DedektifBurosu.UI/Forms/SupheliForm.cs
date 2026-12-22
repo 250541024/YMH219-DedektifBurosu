@@ -25,6 +25,7 @@ public partial class SupheliForm : KayitFormu
         AlanEsle("Soyad", txtSoyad);
         AlanEsle("Yaş", spnYas);
         AlanEsle("Motivasyon", txtMotivasyon);
+        AlanEsle("Şüpheli ifadesi", txtIfade);
 
         Text = supheli is null ? "Yeni Şüpheli" : $"Şüpheli Düzenle — {supheli.TamAd}";
         txtAd.Text = supheli?.Ad;
@@ -32,6 +33,7 @@ public partial class SupheliForm : KayitFormu
         spnYas.Value = supheli?.Yas ?? 30;
         txtMotivasyon.Text = supheli?.Motivasyon;
         chkAlibi.Checked = supheli?.AlibiVarMi ?? false;
+        txtIfade.Text = supheli?.Ifade;
     }
 
     protected override void Kaydet()
@@ -40,12 +42,16 @@ public partial class SupheliForm : KayitFormu
 
         if (_id is int id)
         {
-            _servis.SupheliGuncelle(_vakaId, id, txtAd.Text, txtSoyad.Text, yas, txtMotivasyon.Text, chkAlibi.Checked);
+            _servis.SupheliGuncelle(_vakaId, id, txtAd.Text, txtSoyad.Text, yas, txtMotivasyon.Text,
+                                    chkAlibi.Checked, txtIfade.Text);
             KayitId = id;
         }
         else
         {
-            var supheli = new Supheli(txtAd.Text, txtSoyad.Text, yas, txtMotivasyon.Text, chkAlibi.Checked);
+            var supheli = new Supheli(txtAd.Text, txtSoyad.Text, yas, txtMotivasyon.Text, chkAlibi.Checked)
+            {
+                Ifade = txtIfade.Text
+            };
             _servis.SupheliEkle(_vakaId, supheli);
             KayitId = supheli.Id;
         }

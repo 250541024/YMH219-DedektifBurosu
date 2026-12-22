@@ -25,8 +25,8 @@ public class Supheli : Kisi
     }
 
     /// <summary>
-    /// Şüphelinin soruşturmada alınmış ifadesi (kendi anlatımı). Dosyadan yüklenen vakalarda
-    /// gelir; boş olabilir. Eğitim vakasında sorgu yapılmaz, şüpheliler yalnızca bu ifadeyle konuşur.
+    /// Şüphelinin soruşturmada alınmış ifadesi (kendi anlatımı). Dosyadan yüklenir ya da
+    /// şüpheli formunda yazılır; boş olabilir. Eğitim vakasında sorgu yapılmaz, şüpheliler yalnızca bu ifadeyle konuşur.
     /// </summary>
     public string? Ifade
     {
