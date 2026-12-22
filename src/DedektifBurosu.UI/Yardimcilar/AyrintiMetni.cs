@@ -35,7 +35,8 @@ public static class AyrintiMetni
             Belge b => $"Belge: {(b.OrijinalMi ? "orijinal" : "kopya")}, {(b.ImzaliMi ? "imzalı" : "imzasız")}",
             KameraKaydi k => $"Kamera: {k.KameraKonumu}, {k.Kalite.GorunenAd()} kalite",
             TanikIfadesi t => $"Tanık: {t.TanikAdi} (şüpheliyle ilişkisi: {t.Iliski.GorunenAd()}, " +
-                              $"{t.GorusMesafesiMetre:0} m uzaktan)",
+                              $"{t.GorusMesafesiMetre:0} m uzaktan)" +
+                              (t.Supheli is null ? "" : $"\nTutumu: şüphelinin {(t.LehineMi ? "lehine" : "aleyhine")} konuşuyor"),
             _ => ""
         };
         string bilgiler = $"İlgili şüpheli: {delil.Supheli?.TamAd ?? "İlişkisiz"}\n" +

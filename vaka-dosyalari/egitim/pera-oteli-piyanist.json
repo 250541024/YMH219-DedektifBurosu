@@ -95,6 +95,7 @@
       "tanikAdi": "Esra Bilgiç",
       "iliski": "Arkadaş",
       "gorusMesafesiMetre": 1,
+      "lehineMi": true,
       "ifade": "Nazlı bütün gece bizimleydi. Bir ara lavaboya gitti, beş dakika bile sürmedi. Çok neşeliydi, kocasıyla ilgili hiçbir şey konuşmadı."
     },
     {
@@ -137,6 +138,7 @@
       "tanikAdi": "Gül Arıkan",
       "iliski": "Tanımıyor",
       "gorusMesafesiMetre": 4,
+      "lehineMi": true,
       "ifade": "Tayfun Bey kapanış toplantısında 22.00'den 00.40'a kadar karşımda oturdu. Toplantı tutanağını da imzaladı, hiç dışarı çıkmadı."
     },
     {

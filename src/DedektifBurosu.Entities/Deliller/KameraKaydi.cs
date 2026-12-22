@@ -30,12 +30,12 @@ public class KameraKaydi : Delil
         KameraKonumu = kameraKonumu;
     }
 
-    /// <summary>Düşük kalite: 35, orta: 65, yüksek: 95.</summary>
+    /// <summary>Düşük kalite: 30, orta: 65, yüksek: 95.</summary>
     public override double GuvenilirlikHesapla() => Kalite switch
     {
         GoruntuKalitesi.Yuksek => 95,
         GoruntuKalitesi.Orta => 65,
-        _ => 35
+        _ => 30
     };
 
     public override string Ozetle() => $"{base.Ozetle()} ({KameraKonumu}, {Kalite.GorunenAd()} kalite)";

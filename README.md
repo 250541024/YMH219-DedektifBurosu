@@ -44,7 +44,7 @@ Bağımlılık yönü: `UI → Business → DataAccess → Entities`
 Kisi (abstract)                 Delil (abstract)
 ├── Supheli                     ├── Parmakizi      → netlik yüzdesi
 └── Dedektif : IRaporlanabilir  ├── Belge          → orijinal mi, imzalı mı
-                                ├── TanikIfadesi   → şüpheliyle ilişki, görüş mesafesi
+                                ├── TanikIfadesi   → şüpheliyle ilişki, görüş mesafesi, lehte/aleyhte
 Vaka : IRaporlanabilir          └── KameraKaydi    → görüntü kalitesi
  ├── List<Supheli>
  └── List<Delil>
@@ -72,6 +72,16 @@ değil, rütbesi ne olursa olsun tek bir dedektife verilir.
 **Şüphe puanlaması:** Şüphelinin skoru, ona bağlı delillerin güvenilirlik toplamıdır.
 Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe yüzdesi,
 şüphelinin skorunun tüm şüphelilerin toplam skoruna oranıdır.
+
+| Delil | Puan |
+|---|---|
+| Kamera kaydı | Yüksek kalite 95, orta 65, düşük 30 |
+| Parmak izi | Netlik yüzdesi kadar |
+| Belge | 30; orijinalse +40, imzalıysa +30 |
+| Tanık ifadesi | En fazla 20; ilişki ve mesafeye göre azalır, şüphelinin lehine konuşan tanık 0 |
+
+Tanık ifadesi beyandır, bu yüzden somut delilden hafiftir. Aleyhte konuşan tanık sayısı arttıkça
+puanları toplanır: iki tanık bulanık bir kamera kaydını geçer, üç tanık orta kaliteye yaklaşır.
 
 ### İş Katmanı
 
@@ -116,7 +126,7 @@ Alibisi varsa skor yarıya iner, sahte işaretlenen delil 0 puan alır. Şüphe 
   vakalarındaki başarısını gösterir. İki rapor da `BuroRaporu` temel sınıfından türer ve
   başlığını `IRaporlanabilir` nesnesinden alır.
 - **Delil formu:** Alt bölümü seçilen türe göre değişir (ör. parmak izinde netlik, tanıkta
-  ilişki ve görüş mesafesi).
+  ilişki, görüş mesafesi ve lehte konuşup konuşmadığı).
 - **`KayitFormu`:** Ekleme ve düzenleme formlarının temel sınıfı. Geçersiz alanı işaretler
   ve nedenini yazar; alt formlar yalnızca kendi `Kaydet()` metodunu tanımlar.
 
@@ -254,7 +264,7 @@ erDiagram
 
 - **TPH (Table-Per-Hierarchy):** Dört delil türü tek `Deliller` tablosunda saklanır.
   `DelilTuru` sütunu satırın hangi sınıfa ait olduğunu belirtir; türe özel sütunlar
-  (`NetlikYuzdesi`, `OrijinalMi`, `Iliski`, `Kalite` …) diğer türlerde boş kalır.
+  (`NetlikYuzdesi`, `OrijinalMi`, `Iliski`, `LehineMi`, `Kalite` …) diğer türlerde boş kalır.
 - **Kisi** soyut sınıfının tablosu yoktur; `Supheliler` ve `Dedektifler` ortak
   sütunları (Ad, Soyad, Yas) kendi tablolarında taşır.
 - **Silme kuralları:** Vaka silinince şüphelileri ve delilleri de silinir; şüpheli

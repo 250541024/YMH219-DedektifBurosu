@@ -112,6 +112,7 @@
       "tanikAdi": "Elif Turan",
       "iliski": "Tanımıyor",
       "gorusMesafesiMetre": 2,
+      "lehineMi": true,
       "ifade": "16 Kasım akşamı fuarın gala yemeği vardı. Burak Bey saat 22.00'den gece yarısını yarım saat geçene kadar bizim masadaydı, yanında bilgisayarı yoktu, telefonuyla da pek ilgilenmedi; müşterilerle sohbet etti. Gece yarısından sonra otele birlikte servisle döndük."
     },
     {
@@ -130,6 +131,7 @@
       "tanikAdi": "Gülsüm Doğru",
       "iliski": "Akraba",
       "gorusMesafesiMetre": 3,
+      "lehineMi": true,
       "ifade": "Selin akşamları hep evde, benimle. O gecelerde de evdeydi, odasında bilgisayarda dizi izliyordu. Kızım hayatında kimseden bir kuruş almamıştır."
     },
     {

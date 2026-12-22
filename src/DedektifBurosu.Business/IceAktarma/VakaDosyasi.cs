@@ -26,7 +26,7 @@ public record VakaDosyasi(
         string? Tur, string? Aciklama, string? BulunmaTarihi, string? IlgiliSupheli,
         double? NetlikYuzdesi,
         bool? OrijinalMi, bool? ImzaliMi,
-        string? TanikAdi, string? Iliski, double? GorusMesafesiMetre, string? Ifade,
+        string? TanikAdi, string? Iliski, double? GorusMesafesiMetre, bool? LehineMi, string? Ifade,
         string? KameraKonumu, string? Kalite);
 
     public record CozumBilgisi(string? GercekSuclu, string? Aciklama, List<string>? CozumYolu);
@@ -127,7 +127,7 @@ public record VakaDosyasi(
             "Belge" => new Belge(aciklama, tarih, Gerekli(d.OrijinalMi, "orijinalMi"), Gerekli(d.ImzaliMi, "imzaliMi")),
             "Tanık İfadesi" => new TanikIfadesi(aciklama, tarih, Zorunlu(d.TanikAdi, "tanikAdi"),
                                                 Zorunlu(d.Ifade, "ifade"), Sec<TanikIliskisi>(d.Iliski, "iliski"),
-                                                Gerekli(d.GorusMesafesiMetre, "gorusMesafesiMetre")),
+                                                Gerekli(d.GorusMesafesiMetre, "gorusMesafesiMetre"), d.LehineMi ?? false),
             "Kamera Kaydı" => new KameraKaydi(aciklama, tarih, Sec<GoruntuKalitesi>(d.Kalite, "kalite"),
                                               Zorunlu(d.KameraKonumu, "kameraKonumu")),
             var tur => throw new VakaDosyasiException($"\"{tur}\" diye bir delil türü yok.")

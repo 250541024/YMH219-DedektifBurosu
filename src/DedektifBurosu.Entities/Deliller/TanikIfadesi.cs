@@ -9,7 +9,7 @@ namespace DedektifBurosu.Entities.Deliller;
 /// </summary>
 public class TanikIfadesi : Delil
 {
-    private const double TemelPuan = 90;
+    private const double TemelPuan = 20;
 
     private string _tanikAdi = string.Empty;
     private string _ifade = string.Empty;
@@ -37,26 +37,33 @@ public class TanikIfadesi : Delil
         set => _gorusMesafesiMetre = Dogrula.Aralikta(value, 0, 1000, "Görüş mesafesi");
     }
 
+    /// <summary>Tanık şüpheliyi savunuyor mu (ör. "yanımdaydı")? Doğru söyleyip söylemediğini değil, ne anlattığını belirtir.</summary>
+    public bool LehineMi { get; set; }
+
     public override string TurAdi => "Tanık İfadesi";
 
     protected TanikIfadesi() { }
 
     public TanikIfadesi(string aciklama, DateTime bulunmaTarihi, string tanikAdi, string ifade,
-                        TanikIliskisi iliski, double gorusMesafesiMetre)
+                        TanikIliskisi iliski, double gorusMesafesiMetre, bool lehineMi = false)
         : base(aciklama, bulunmaTarihi)
     {
         TanikAdi = tanikAdi;
         Ifade = ifade;
         Iliski = iliski;
         GorusMesafesiMetre = gorusMesafesiMetre;
+        LehineMi = lehineMi;
     }
 
     /// <summary>
-    /// 90 × ilişki çarpanı × mesafe çarpanı.
+    /// 20 × ilişki çarpanı × mesafe çarpanı; lehte konuşan tanık şüpheyi artırmaz, 0 puan alır.
+    /// Beyan somut delilden hafiftir: tek tanık bulanık kameranın bile altında kalır, aleyhte konuşan
+    /// tanık sayısı arttıkça puanları toplanır.
     /// Şüpheliyi tanımayan, yakından gören tanık en güvenilirdir;
     /// şüphelinin rakibi olan tanığın sözü en az ağırlığı taşır.
     /// </summary>
-    public override double GuvenilirlikHesapla() => TemelPuan * IliskiCarpani() * MesafeCarpani();
+    public override double GuvenilirlikHesapla() =>
+        LehineMi ? 0 : TemelPuan * IliskiCarpani() * MesafeCarpani();
 
     private double IliskiCarpani() => Iliski switch
     {
@@ -76,5 +83,5 @@ public class TanikIfadesi : Delil
     };
 
     public override string Ozetle() =>
-        $"{base.Ozetle()} (tanık: {TanikAdi}, ilişki: {Iliski.GorunenAd()}, {GorusMesafesiMetre:0} m)";
+        $"{base.Ozetle()} (tanık: {TanikAdi}, ilişki: {Iliski.GorunenAd()}, {GorusMesafesiMetre:0} m{(LehineMi ? ", şüphelinin lehine" : "")})";
 }

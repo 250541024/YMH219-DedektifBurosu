@@ -103,7 +103,7 @@ public class VakaRaporu : BuroRaporu
             {
                 Bosluk(6);
                 Yaz($"{tanik.TanikAdi} (ilgili şüpheli: {tanik.Supheli?.TamAd ?? "yok"}, " +
-                            $"ilişki: {tanik.Iliski.GorunenAd()}, {tanik.GorusMesafesiMetre:0} m)", bold: true);
+                            $"ilişki: {tanik.Iliski.GorunenAd()}, {tanik.GorusMesafesiMetre:0} m{(tanik.LehineMi ? ", şüphelinin lehine" : "")})", bold: true);
                 Yaz($"\"{tanik.Ifade}\"");
             }
         }

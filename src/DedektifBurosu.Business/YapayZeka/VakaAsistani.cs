@@ -144,7 +144,7 @@ public class VakaAsistani : YapayZekaSohbeti
         {
             sb.AppendLine();
             sb.AppendLine("Puanlama: Şüphelinin skoru ona bağlı delillerin puan toplamıdır; alibisi varsa yarıya iner, " +
-                          "sahte delil 0 puan alır. Şüphe yüzdesi bu skorların oranıdır.");
+                          "sahte delil ve şüphelinin lehine konuşan tanık 0 puan alır. Şüphe yüzdesi bu skorların oranıdır.");
         }
 
         // Eğitim vakası kapandıysa çözüm artık gizli değildir; asistan dedektife açıklayabilir.

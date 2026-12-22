@@ -268,6 +268,9 @@ namespace DedektifBurosu.DataAccess.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("LehineMi")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("TanikAdi")
                         .IsRequired()
                         .HasMaxLength(100)
