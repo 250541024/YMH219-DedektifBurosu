@@ -289,9 +289,12 @@ erDiagram
 4. Başlangıç projesi olarak `DedektifBurosu.UI` seçili olmalıdır; **F5** ile çalıştırın.
 5. Vaka Asistanı için Gemini API anahtarını ayarlayın (yukarıdaki bölüm).
 
+**Kurulum dosyası:** `kurulum/DedektifBurosu.iss`, Inno Setup 6 ile `DedektifBurosu-Setup.exe` dosyasını
+üretir; komutlar dosyanın başındadır. Kurulan program için .NET veya DevExpress kurmak gerekmez.
+
 ## Proje Durumu
 
-Proje 9–22 Aralık 2026 arasında aşamalı olarak geliştirilmektedir.
+Proje 9–22 Aralık 2026 arasında aşamalı olarak geliştirilmiştir.
 
 - [x] Çözüm iskeleti ve katmanlar
 - [x] Varlık sınıfları (OOP yapısı)

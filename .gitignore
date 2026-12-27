@@ -491,3 +491,6 @@ DevExpress_License.txt
 *.db
 *.db-shm
 *.db-wal
+# Yayın ve kurulum çıktıları
+yayin/
+yayin-kurulum/

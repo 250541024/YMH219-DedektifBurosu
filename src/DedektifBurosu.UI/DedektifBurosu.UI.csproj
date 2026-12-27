@@ -41,7 +41,7 @@
     <Compile Update="Forms\VakaAsistaniForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\SorguOdasiForm.cs">
+    <Compile Update="Forms\EgitimVakasiForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\OkumaForm.cs">
