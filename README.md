@@ -280,6 +280,11 @@ erDiagram
 
 ## Kurulum ve Çalıştırma
 
+Programı yalnızca kullanmak için [DedektifBurosu-Setup.exe](https://github.com/250541024/YMH219-DedektifBurosu/releases/latest/download/DedektifBurosu-Setup.exe)
+dosyasını indirip çalıştırın (64 bit Windows 10/11). Kurulum adımları raporun 5. bölümündedir.
+
+Kaynak koddan çalıştırmak için:
+
 1. **DevExpress 26.1** kurulu olmalıdır (30 günlük deneme sürümü yeterlidir:
    devexpress.com/products/try). Kurulum, DevExpress NuGet paketlerini yerel
    kaynak olarak bilgisayara ekler.
