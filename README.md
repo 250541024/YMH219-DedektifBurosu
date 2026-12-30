@@ -16,6 +16,8 @@ yüzdesi** çıkarır. Vaka kapatılınca kapanış raporu üretilir.
 | Ad Soyad | Berkay Tatar |
 | Numara | 250541024 |
 
+Proje raporu: [docs/rapor/DedektifBurosu-Rapor.pdf](docs/rapor/DedektifBurosu-Rapor.pdf)
+
 ## Kullanılan Teknolojiler
 
 - Visual Studio 2026, C#, .NET 10 (Windows Forms)
